@@ -625,3 +625,9 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - Versión page4; controles Matrix/atribución permanecen nativos.
 
 - QA: regresión completa aprobada y browser comprobó enlace a vista separada, título/botón Go back y regreso al cabezal. Enlace comunidades de vista separada vuelve a página normal para no apuntar a tarjetas ocultas.
+
+
+## 51. Recorrido único y limitación de filtros propios — 2026-12-01
+- Tino informa botones no funcionan y rechaza tarjeta; pide controles de Matrix en tarjeta elegante y resultados en otra página con Go back. Se aclara que formulario externo conectado a filtros no está disponible con iframe actual; no fabricar selects sin efecto ni prometer API gratuita/pagada sin verificar condiciones.
+- Mejora concreta: eliminar etiquetas visuales que parecían botones y enlace duplicado. Un único Search properties es enlace nativo a vista separada ?view=map#property-search, sin preventDefault ni apertura debajo del hero. Go back enlace nativo al buscador normal; sin dependencia de referrer/historial.
+- Tarjeta más discreta, título menor, bordes sobrios y tipos como texto descriptivo. Indica Choose your filters on the next page para no aparentar filtro aplicado. Controles reales siguen en Matrix. Versión direct5.
