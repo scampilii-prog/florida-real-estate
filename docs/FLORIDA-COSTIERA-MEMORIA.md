@@ -636,3 +636,12 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 ## 52. Regresar con Atrás de Chrome, sin botón en página — 2026-12-01
 - Tino aclara que Go back significa flecha nativa Atrás del navegador, como OneHome. Se elimina botón Go back del contenido. Enlace Search properties navega en misma pestaña con href normal a ?view=map; sin replaceState/location.replace, sin target blank y sin interceptar Back, conserva historial del navegador.
 - No cambia alcance de filtros propios pendiente ni controles externos Matrix.
+
+
+## 53. Cobertura antes de diseño: investigación y bloqueo de acceso propio — 2026-12-01
+- Tino rechaza fuente que omita inventario regional; conservar OneHome. No prometer todos los listings ni que cobertura vista en Matrix equivale a permiso IDX. No seguir iterando apariencia como sustituto de conectar filtros reales.
+- MIAMI FAQs oficial limita feed a Miami MLS/indicador A. Puede haber feed de cortesía Bridge, sujeto a acuerdo/aprobación; no garantiza cobertura Stellar/SWFL.
+- Stellar oficial https://www.stellarmls.com/reciprocals-datashares confirma que listings por acceso recíproco NO están disponibles en IDX de la web. Gulf Coast MLS citado en su sección data share es Alabama, NO Florida Gulf Coast MLS de Fort Myers. Evitar confusión.
+- https://www.stellarmls.com/data-delivery ofrece IDX personalizado vía Bridge o MLS Grid, exige acuerdo broker/vendor-desarrollador/Stellar y aplicación funcional. El acceso propio activo y aprobaciones de Tino no se han confirmado. No afirmar API gratuita ni cobertura total para Fort Myers. https://www.stellarmls.com/distribution distingue sindicación/IDX y exclusión Internet Yes/No.
+- Soporte de datos confirmado datadelivery@stellarmls.com: necesita verificar dataset licenciado para Sarasota/Charlotte/Lee, inclusión efectiva Southwest Florida/Florida Gulf Coast y costes aplicables a cuenta/broker. No se envió mensaje ni solicitó acuerdo ni compró servicio.
+- Pregunta pendiente enviada a Tino: suscripción propia activa Stellar vs acceso recíproco de MIAMI vs no seguro. Con respuesta, revisar su cuenta/capturas y datasets autorizados antes de desarrollar interfaz de filtros propia.
