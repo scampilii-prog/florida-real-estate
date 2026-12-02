@@ -666,3 +666,9 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - Captura usuario 9:08:08 PM en producción muestra marco nuevo y barra Sign up with Sabatino pero contenido gris vacío al usar id2e102111. Prueba evidencia carga incompleta del proveedor; no atribuir a caché ni CSS ni cobertura sin evidencia.
 - Se restaura iframe y enlace completo anteriores idfb56bea, que usuario había mostrado funcionando con mapa/listings/búsqueda. Se conserva marco compacto frame6, ayuda desplegable y navegación normal Atrás Chrome. Nuevo registro Florida Costiera id2e102111 no se elimina ni se altera en Matrix.
 - Pendiente diagnóstico nuevoformulario: abrir directo nuevo enlace desde navegador usuario y comparar con Preview; no tratarlo como buscador terminado. Prueba cloud 403 impide QA del mapa externo.
+
+
+## 57. Preferencia confirmada por IDX Search con Criteria/Location — 2026-12-01
+- Usuario compara 9:11:36 (My Portal en español, controles pequeños) contra 9:10:02 (IDX Search en inglés con barras azules Criteria/Location) y dice anterior más bonito. Se toma segunda captura, formulario IDX Search de nuevo registro Florida Costiera id2e102111, como preferencia.
+- Captura 9:10:02 muestra nuevo formulario cargado en producción: gris previo no demuestra fallo permanente. Reversión a fb56bea prematura. Se restituye id2e102111 en iframe y enlace completo conservando marco compacto/ayuda plegada. Sin cambios a campos externos ni idioma/configuración Matrix.
+- Seguir verificando carga/resultados/área real; no afirmar cobertura completa ni filtros propios. No confundir My Portal con IDX Search ni revertir por captura aislada durante carga.
