@@ -645,3 +645,11 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - https://www.stellarmls.com/data-delivery ofrece IDX personalizado vía Bridge o MLS Grid, exige acuerdo broker/vendor-desarrollador/Stellar y aplicación funcional. El acceso propio activo y aprobaciones de Tino no se han confirmado. No afirmar API gratuita ni cobertura total para Fort Myers. https://www.stellarmls.com/distribution distingue sindicación/IDX y exclusión Internet Yes/No.
 - Soporte de datos confirmado datadelivery@stellarmls.com: necesita verificar dataset licenciado para Sarasota/Charlotte/Lee, inclusión efectiva Southwest Florida/Florida Gulf Coast y costes aplicables a cuenta/broker. No se envió mensaje ni solicitó acuerdo ni compró servicio.
 - Pregunta pendiente enviada a Tino: suscripción propia activa Stellar vs acceso recíproco de MIAMI vs no seguro. Con respuesta, revisar su cuenta/capturas y datasets autorizados antes de desarrollar interfaz de filtros propia.
+
+
+## 54. Tino confirma Stellar recíproco MIAMI; LoKation requiere aclaración — 2026-12-01
+- Respuesta expresa de Tino: entra a Stellar desde MIAMI; no asumir suscripción propia Stellar ni permisos IDX Stellar.
+- LoKation oficial https://lokationre.com/florida/ FAQ confirma BoldTrail $99 setup/$50 mensual, sin contrato; bio pages incluidas se distinguen del IDX opcional. https://lokationre.zendesk.com/hc/en-us/articles/47429144508308-What-CRM-Does-LoKation-Provide confirma website IDX y soporte Get Support en Sphere.
+- BoldTrail oficial https://boldtrail.com/boldtrail-onboarding/ exige solicitud de feed y aprobación MLS; plataforma no garantiza por sí sola todos los listings o membresía del agente.
+- Falta respuesta específica LoKation: elegibilidad de Tino con solo MIAMI; datasets exactos Stellar y Southwest Florida/Florida Gulf Coast para Sarasota/Charlotte/Lee; costes membresía/licencia/aprobación además de $99/$50; posibilidad de URL de búsqueda atribuida a Tino con filtros y navegación misma pestaña desde Florida Costiera; alternativa ya incluida sin coste adicional.
+- Consulta preparada para soporte en respuesta de chat, NO enviada; no autorizar suscripción, nueva membresía, acuerdo ni cambio DNS sin instrucción de Tino. No se modificó el frontend en esta investigación.
