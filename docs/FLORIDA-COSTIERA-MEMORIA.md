@@ -660,3 +660,9 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - Tino proporcionó iframe público https://sef.mlsmatrix.com/Matrix/public/IDX.aspx?idx=2e102111 y pidió ajustarlo elegante. Sustituye enlace previo fb56bea en iframe y acceso completo del sitio por el nuevo registro. No se rediseñan ni controlan campos externos; no se promete búsqueda propia ni todo inventario Stellar/SWFL.
 - Browser cloud devuelve 403 al nuevo enlace; error registrado, sin evasión. Preview del usuario funciona; prueba pública incógnita y embebida con nuevo id aún pendiente.
 - Cambios de marco: título/márgenes compactos, sin borde dorado del panel, espacio mayor para proveedor, altura responsive explícita; guía How to use the search desplegable cerrada inicialmente; accesos completos y nueve comunidades se conservan. Carga eager en vista dedicada para evitar demora por lazy cuando se abre panel. Frame6. Atrás de Chrome y enlace normal misma pestaña se conservan, sin botón Go back en contenido.
+
+
+## 56. Recuperar mapa funcional tras blanco de nuevo IDX — 2026-12-01
+- Captura usuario 9:08:08 PM en producción muestra marco nuevo y barra Sign up with Sabatino pero contenido gris vacío al usar id2e102111. Prueba evidencia carga incompleta del proveedor; no atribuir a caché ni CSS ni cobertura sin evidencia.
+- Se restaura iframe y enlace completo anteriores idfb56bea, que usuario había mostrado funcionando con mapa/listings/búsqueda. Se conserva marco compacto frame6, ayuda desplegable y navegación normal Atrás Chrome. Nuevo registro Florida Costiera id2e102111 no se elimina ni se altera en Matrix.
+- Pendiente diagnóstico nuevoformulario: abrir directo nuevo enlace desde navegador usuario y comparar con Preview; no tratarlo como buscador terminado. Prueba cloud 403 impide QA del mapa externo.
