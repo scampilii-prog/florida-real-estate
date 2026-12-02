@@ -607,3 +607,13 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 
 - Confirmación final: Cloudflare Pages Deploy successful y structural-audit success para commit 0634212b6cbad8e5df589867c484ba1ab5de6b74. Integración publicada; falta prueba del iframe en producción desde navegador del usuario.
 - Captura 8:24:46 PM: Tino necesita categorías marcadas Unifamiliar; Condo/Co-Op/Villa/Townhouse; Terreno Comercial/Negocio/Agricultural/Industrial; Residencial Alquiler. Residencial Terreno/Muelles para Barcos aparece desmarcada: se aclaró diferencia para lotes de viviendas. Esta selección de sesión NO se ha guardado como predeterminada del IDX ni puede afirmarse transferida al iframe. Registrar preferencia y configurar en Matrix cuando haya acceso real; no fabricar parámetros.
+
+
+## 49. Entrada elegante gratuita, Matrix bajo demanda — 2026-12-01
+- Tino rechaza aspecto del formulario externo; aprueba conservar solución gratuita con entrada propia compacta y botón que despliega Matrix en misma página. No se contrató API/servicio ni se prometió rediseñar controles externos o transferir filtros.
+- Search Properties: tarjeta con título Your next place starts here, región Fort Myers–Sarasota, tres etiquetas descriptivas (no filtros ficticios), acceso nueve comunidades y control Search properties. Native details cerrado al cargar; al abrir muestra guía y proveedor, cambia texto a Close property search; teclado/tacto nativos. iframe lazy.
+- Las nueve tarjetas/OneHome y Home se conservan; CSS responsive y versión compact2 en ambas páginas. Pendientes originales de encuadre inicial y categorías predeterminadas Matrix siguen vigentes. Captura de Tino 8:26:05 confirma iframe funcional desde producción en su navegador.
+
+- Ajuste autorizado durante la misma revisión: tarjeta de entrada dentro de foto del cabezal de Search Properties, derecha del título, apilada en móvil. Botón Search properties abre panel debajo de foto, scroll y foco al control Close property search; cerrar devuelve foco a entrada. JS solo controla elementos propios, no DOM externo Matrix. Sin formulario ficticio, suscripciones ni filtros transferidos. CSS/JS hero3.
+
+- QA hero3: regresión check-website14 aprobada; prueba browser confirma panel cerrado inicialmente, clic abre y enfoca Close property search, cerrar oculta y devuelve foco. Se corrigió regla compartida que pintaba h2 blanco sobre tarjeta blanca. Matrix mantiene 403 cloud conocido; captura usuario en producción confirma acceso real.
