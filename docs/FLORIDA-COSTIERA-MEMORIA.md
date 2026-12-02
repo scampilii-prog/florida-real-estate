@@ -574,3 +574,15 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - Tino muestra barra de exportación anterior junto al título de herramienta 03. Se identifica cada barra con Results for + nombre de su calculadora; PDF/email validan el section.tool-box contenedor, detienen navegación ajena y conservan su propio alcance.
 - Prueba inicial de los siete enlaces durante desplazamiento mostró destinos inconsistentes en varios clics. Se desactiva scroll suave global solo en Calculators y se instala salto directo explícito a cada ID con compensación del encabezado fijo y foco sin scroll. No cambia el orden de herramientas.
 - Nuevo calculator-navigation.js; CSS/exportador versión 20261109-navigation1. Se conservan guías, ayuda, PDF/email y todas las fórmulas.
+
+
+## 46. Buscador Home/Search Properties — borrador, proveedor pendiente — 2026-12-01
+- Tino pide buscador similar a New Construction en Home y/o Search Properties, con preferencias completas y resultados en la misma pestaña. Prototipo HTML compartido preparado en ambas: compra/alquiler, ciudad/ZIP, tipo, precio, habitaciones, baños y opciones de tamaño/año/lote/garaje/HOA/piscina/agua/comunidad/estado/plazo/financiación.
+- Prototipo usa únicamente colecciones públicas ya existentes: no inventa parámetros OneHome ni resultados filtrados. Revisión de preferencias, copiar resumen, email preparado y abrir colección en la misma pestaña. NO publicado en producción: se busca proveedor IDX público autorizado con filtros reales antes de sustituir el flujo aprobado.
+- Comprobación en OneHome de una colección pública: muestra propiedades; New Search solicita Connect or Sign In. Un enlace posterior facilitado por Tino contenía identificador de contacto/email y otro agente; NO incorporar ese enlace ni sus valores al código, documentos ni web pública.
+- Se priorizó LoKation por la indicación de gratuidad de Tino. Sus capturas finales confirman BoldTrail con prueba de 30 días, instalación $99 y $50/mes; Home Search App se anuncia a $15/mes. No se contrató nada ni se alteró la cuenta.
+- Alternativa gratuita documentada MIAMI: Matrix → nombre → Settings → IDX Configuration → IDX Enabled → Save → copiar URL pública del iframe/preview. Falta recibir URL pública propia de Tino, comprobar cobertura real de Rotonda/Englewood/Venice/Punta Gorda/Sarasota y filtros/atribución antes de integrar. No prometer cobertura MLS total o permisos universales del broker.
+- Fuentes oficiales: https://miamirealtors.zendesk.com/hc/en-us/articles/18969951704091-Free-IDX-Frameable-Link-from-Matrix y https://lokationre.zendesk.com/hc/en-us/articles/47429144508308-What-CRM-Does-LoKation-Provide .
+- Borrador: assets/property-search-template.html, core.js, js, css y collections.json. Pruebas check-property-search.mjs y regresión general local aprobadas; sin nueva publicación de este buscador ni QA visual aún. Home/Search conservan sus contenidos y enlaces existentes en la versión pública.
+
+- Preparación conservada en la rama draft/property-search-idx-20261201. Retomar allí cuando llegue el enlace IDX público; no sustituir main con el flujo provisional de colecciones.

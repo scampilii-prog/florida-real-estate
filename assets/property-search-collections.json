@@ -1,0 +1,125 @@
+{
+  "checked": "2026-12-01",
+  "mode": "shared-collections",
+  "directFilterTransfer": false,
+  "areas": [
+    {
+      "name": "Rotonda West",
+      "key": "rotonda",
+      "aliases": [
+        "rotonda west",
+        "rotonda"
+      ],
+      "zips": [
+        "33947"
+      ],
+      "url": "https://portal.onehome.com/en-US/share/2930501t89184"
+    },
+    {
+      "name": "Boca Grande",
+      "key": "boca",
+      "aliases": [
+        "boca grande",
+        "gasparilla island"
+      ],
+      "zips": [
+        "33921"
+      ],
+      "url": "https://portal.onehome.com/en-US/share/2930487I77513"
+    },
+    {
+      "name": "Cape Haze & Placida",
+      "key": "cape",
+      "aliases": [
+        "cape haze",
+        "placida",
+        "cape haze & placida"
+      ],
+      "zips": [
+        "33946"
+      ],
+      "url": "https://portal.onehome.com/en-US/share/2930491J56251"
+    },
+    {
+      "name": "Englewood & Manasota Key",
+      "key": "englewood",
+      "aliases": [
+        "englewood",
+        "manasota key",
+        "englewood & manasota key"
+      ],
+      "zips": [
+        "34223",
+        "34224"
+      ],
+      "url": "https://portal.onehome.com/en-US/share/2930496d56861"
+    },
+    {
+      "name": "Venice",
+      "key": "venice",
+      "aliases": [
+        "venice"
+      ],
+      "zips": [
+        "34285",
+        "34292"
+      ],
+      "url": "https://portal.onehome.com/en-US/share/2930502K33528"
+    },
+    {
+      "name": "Nokomis & Casey Key",
+      "key": "nokomis",
+      "aliases": [
+        "nokomis",
+        "casey key",
+        "nokomis & casey key"
+      ],
+      "zips": [
+        "34275"
+      ],
+      "url": "https://portal.onehome.com/en-US/share/2930507L78648"
+    },
+    {
+      "name": "Punta Gorda Isles",
+      "key": "punta",
+      "aliases": [
+        "punta gorda isles",
+        "punta gorda",
+        "pgi"
+      ],
+      "zips": [
+        "33950"
+      ],
+      "url": "https://portal.onehome.com/en-US/share/2930510k82865"
+    },
+    {
+      "name": "Sarasota & Siesta Key",
+      "key": "sarasota",
+      "aliases": [
+        "sarasota",
+        "siesta key",
+        "sarasota & siesta key"
+      ],
+      "zips": [
+        "34242"
+      ],
+      "url": "https://portal.onehome.com/en-US/share/2930512R13063"
+    },
+    {
+      "name": "Wellen Park",
+      "key": "wellen",
+      "aliases": [
+        "wellen park",
+        "west villages"
+      ],
+      "zips": [],
+      "url": "https://portal.onehome.com/en-US/properties/list?token=eyJPU04iOiJTVEVMTEFSIiwiYWdlbnRpZCI6IjUzNTgzNiIsInNldGlkIjogIjMxNDU3MDMiLCJzZXRUeXBlIjogIlBST1BFUlRZIiwic2F2ZWRTZWFyY2hJZCI6ICJlZWNmODNjYi03MGUwLTM1OWItOWJiYy02MTY2Zjk2ZDVjODgiLCJlbWFpbCI6ICIiLCAiVmlld01vZGUiOiAiMyJ9&searchId=eecf83cb-70e0-359b-9bbc-6166f96d5c88"
+    }
+  ],
+  "ambiguousZips": {
+    "34293": [
+      "Venice",
+      "Wellen Park"
+    ]
+  }
+}
