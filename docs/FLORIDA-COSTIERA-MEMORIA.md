@@ -672,3 +672,9 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - Usuario compara 9:11:36 (My Portal en español, controles pequeños) contra 9:10:02 (IDX Search en inglés con barras azules Criteria/Location) y dice anterior más bonito. Se toma segunda captura, formulario IDX Search de nuevo registro Florida Costiera id2e102111, como preferencia.
 - Captura 9:10:02 muestra nuevo formulario cargado en producción: gris previo no demuestra fallo permanente. Reversión a fb56bea prematura. Se restituye id2e102111 en iframe y enlace completo conservando marco compacto/ayuda plegada. Sin cambios a campos externos ni idioma/configuración Matrix.
 - Seguir verificando carga/resultados/área real; no afirmar cobertura completa ni filtros propios. No confundir My Portal con IDX Search ni revertir por captura aislada durante carga.
+
+
+## 58. Búsqueda principal a página completa del proveedor — 2026-12-01
+- Tino muestra resultados de nuevo IDX cargados dentro del iframe y pregunta si conviene página completa. Aprueba recomendación con hazlo como tu creas.
+- Search properties sobre foto de Search Properties y Open property search de tarjeta Home pasan a href público directo https://sef.mlsmatrix.com/Matrix/public/IDX.aspx?idx=2e102111 con target _self. Enlace nativo, misma pestaña, sin redirección intermedia ni replace/historial artificial: usuario vuelve con Atrás de Chrome. Pista explícita Full-page search. Use your browser’s Back button to return.
+- Se conserva página Search Properties con nueve comunidades, OneHome, foto/tarjeta y vista embebida legacy ?view=map para enlaces previos; principal ya no obliga iframe. No modificar configuración Matrix ni prometer cambiar controles/cobertura. Prueba de resultados del proveedor confirmada por captura usuario 9:16:39; acceso proveedor cloud sigue limitado.
