@@ -631,3 +631,8 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - Tino informa botones no funcionan y rechaza tarjeta; pide controles de Matrix en tarjeta elegante y resultados en otra página con Go back. Se aclara que formulario externo conectado a filtros no está disponible con iframe actual; no fabricar selects sin efecto ni prometer API gratuita/pagada sin verificar condiciones.
 - Mejora concreta: eliminar etiquetas visuales que parecían botones y enlace duplicado. Un único Search properties es enlace nativo a vista separada ?view=map#property-search, sin preventDefault ni apertura debajo del hero. Go back enlace nativo al buscador normal; sin dependencia de referrer/historial.
 - Tarjeta más discreta, título menor, bordes sobrios y tipos como texto descriptivo. Indica Choose your filters on the next page para no aparentar filtro aplicado. Controles reales siguen en Matrix. Versión direct5.
+
+
+## 52. Regresar con Atrás de Chrome, sin botón en página — 2026-12-01
+- Tino aclara que Go back significa flecha nativa Atrás del navegador, como OneHome. Se elimina botón Go back del contenido. Enlace Search properties navega en misma pestaña con href normal a ?view=map; sin replaceState/location.replace, sin target blank y sin interceptar Back, conserva historial del navegador.
+- No cambia alcance de filtros propios pendiente ni controles externos Matrix.
