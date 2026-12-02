@@ -617,3 +617,11 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - Ajuste autorizado durante la misma revisión: tarjeta de entrada dentro de foto del cabezal de Search Properties, derecha del título, apilada en móvil. Botón Search properties abre panel debajo de foto, scroll y foco al control Close property search; cerrar devuelve foco a entrada. JS solo controla elementos propios, no DOM externo Matrix. Sin formulario ficticio, suscripciones ni filtros transferidos. CSS/JS hero3.
 
 - QA hero3: regresión check-website14 aprobada; prueba browser confirma panel cerrado inicialmente, clic abre y enfoca Close property search, cerrar oculta y devuelve foco. Se corrigió regla compartida que pintaba h2 blanco sobre tarjeta blanca. Matrix mantiene 403 cloud conocido; captura usuario en producción confirma acceso real.
+
+
+## 50. Vista separada con Go back — 2026-12-01
+- Tino solicita abrir también buscador en otra página y volver con clic. Se conserva apertura debajo de foto y se añade enlace Open on a separate page en tarjeta del cabezal. Navega misma pestaña a /search-properties.html?view=map#property-search.
+- Vista separada reutiliza mismo iframe/markup, muestra título Property search & map y Go back, oculta hero y tarjetas solo en esa vista. No duplica ni elimina las nueve comunidades. Go back usa historial únicamente si se llegó desde misma página sin query; acceso directo tiene enlace seguro a search-properties.html. Sin ventana nueva ni valores de filtros inventados.
+- Versión page4; controles Matrix/atribución permanecen nativos.
+
+- QA: regresión completa aprobada y browser comprobó enlace a vista separada, título/botón Go back y regreso al cabezal. Enlace comunidades de vista separada vuelve a página normal para no apuntar a tarjetas ocultas.
