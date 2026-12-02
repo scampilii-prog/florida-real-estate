@@ -1635,12 +1635,6 @@
   },
   {
     "page": "search-properties.html",
-    "slot": "content-3",
-    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Charlotte%20Harbor%20Pres%20SP01.jpg?width=900",
-    "retained": true
-  },
-  {
-    "page": "search-properties.html",
     "slot": "content-4",
     "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Caspersen%20Beach%2C%20Manasota%20Key%2C%20Florida.jpg?width=900",
     "retained": true

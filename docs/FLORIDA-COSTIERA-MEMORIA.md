@@ -708,3 +708,7 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 
 ## 63. Alquileres Rotonda — 2026-12-02
 - Usuario vuelve a autorizar For Rent por localidad. Enlace https://portal.onehome.com/en-US/share/5017106K74852 verificado público sin login: 6 Results, seis For Rent ZIP33947, casas y unidades Multi-Family. No afirmar filtro exclusivo condos. Dos botones Rotonda For Sale/For Rent, misma pestaña, contenedor con wrap y separación. Otras ocho pendientes. IDX no eliminado todavía. Publicación requiere verificar despliegue.
+
+## 64. Grupo Boca Grande, Cape Haze & Placida — 2026-12-02
+- Usuario autoriza unir las dos tarjetas en una: ZIP33921 y33946. Enlace venta https://portal.onehome.com/en-US/share/5017236t02839 verificado público: encabezado colección dice4 listings pero resultados muestra3, tres For Sale en33946. No afirmar cuatro resultados ni propiedades Boca Grande. Se conecta For Sale, se retira tarjeta Cape duplicada y conserva acceso a guía Cape Haze/Placida dentro del grupo y guía Boca desde título. Son ocho grupos ahora. Alquiler del grupo pendiente enlace; no botón ficticio. Usuario pide verificar internamente y poner enlaces directamente en botones, sin enviarle pruebas ni pasos repetidos.
+- Enlace alquiler recibido y verificado público: https://portal.onehome.com/en-US/share/5017248u82780 muestra1 For Rent ZIP33946; conectado al botón del grupo. Inventario de fotos actualizado retirando solo asignación de tarjeta suprimida; archivo original conservado.
