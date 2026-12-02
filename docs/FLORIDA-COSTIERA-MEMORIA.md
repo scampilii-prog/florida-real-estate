@@ -697,3 +697,11 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 
 ## 61. Invitación costera solo en presentación — 2026-12-01
 - Tino aprueba mantener Which stretch of coast feels like home? debajo de las nueve comunidades en Search Properties normal y quitarlo únicamente de ?view=map. Controlador de vista oculta #coast-inquiry solo al abrir el mapa. No se elimina markup ni formulario compartido; otras páginas intactas. Se conserva Ask Sabatino for a tailored search y contacto del header. JS map9.
+
+
+## 62. Rotonda: enlace compartido de nueve ventas activas — 2026-12-02
+- Prioridad actual solo ventas Single Family y Condo/Co-Op/Villa/Townhouse por ZIP; alquiler después. Usuario acepta renombrar zonas según cobertura real y enfocar atención personal cerca de Rotonda, mapa general regional sigue disponible. No rediseñar otras ocho antes de verificar enlaces.
+- Registro Matrix Rotonda West idx67a82113 creado/habilitado. Prueba pública aplicada por agente: dos tipos y ZIP33947 producen 9 resultados. Nueva apertura y prueba usuario incógnito tras Save vuelven a 0 Filters/ZIPvacío: NO conectar como búsqueda prefiltrada, no repetir copiado view-source ni Save Preview como solución. Login seguro MIAMI ofrecido y declinado; usuario opera su sesión con capturas.
+- OneHome antiguo Rotonda share2930501t89184 abre en incógnito 38 resultados con Sold/Off Market; aviso previo era conflicto de sesión Preview Account, no ausencia de propiedades. New Search público exige conexión.
+- En Matrix Search RE1/RE2, usuario dejó Active y ZIP33947, dos tipos. 48 iniciales tenían C/CS, luego solo9 A. Select All y Share Link generó https://portal.onehome.com/en-US/share/5017042r58457. Browser agente verificó sin login: 9 Results, todos For Sale, ZIP33947, atribución Sabatino. Reemplaza únicamente href de tarjeta Rotonda en search-properties.html; conserva misma pestaña y texto View Properties/traducciones, añade aria-label específico. Otras ocho intactas.
+- Es colección de propiedades seleccionadas, NO verificada como búsqueda dinámica que incorpora listings nuevos. No garantizar todos los listings, renovación automática o permanencia ilimitada. Usuario pregunta repetir para cada zona: sí, preparar criterios activos+ZIPs y compartir/verificar individualmente.
