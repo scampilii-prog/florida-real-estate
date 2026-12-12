@@ -1,5 +1,5 @@
 /* Florida Costiera: the only owner of header geometry and appearance. */
-html{scrollbar-gutter:stable;--fc-header-height:94px;--fc-translate-offset:0px;scroll-padding-top:calc(var(--fc-header-height) + var(--fc-translate-offset) + 16px)}
+html{scrollbar-gutter:auto;--fc-header-height:94px;--fc-translate-offset:0px;scroll-padding-top:calc(var(--fc-header-height) + var(--fc-translate-offset) + 16px)}
 .fc-header-host{display:contents}
 .fc-header-spacer{display:block;height:calc(var(--fc-header-height) + var(--fc-translate-offset));flex:none}
 .fc-site-header,.fc-site-header *{box-sizing:border-box}
