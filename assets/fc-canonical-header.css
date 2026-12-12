@@ -3,7 +3,7 @@ html{scrollbar-gutter:auto;--fc-header-height:94px;--fc-translate-offset:0px;scr
 .fc-header-host{display:contents}
 .fc-header-spacer{display:block;height:calc(var(--fc-header-height) + var(--fc-translate-offset));flex:none}
 .fc-site-header,.fc-site-header *{box-sizing:border-box}
-.fc-site-header{position:fixed;inset:var(--fc-translate-offset) 0 auto;z-index:99990;height:var(--fc-header-height);margin:0;padding:0;border:0;border-bottom:1px solid #d3ac7650;background:#102b43 url('/assets/florida-costiera-header-sunset.webp') center/100% 100% no-repeat;box-shadow:0 2px 9px #0002;color:#fff}
+.fc-site-header{position:fixed;inset:var(--fc-translate-offset) 0 auto;z-index:99990;height:var(--fc-header-height);width:auto;max-width:none;margin:0;padding:0;border:0;border-bottom:1px solid #d3ac7650;background:#102b43 url('/assets/florida-costiera-header-sunset.webp') center/cover no-repeat;box-shadow:0 2px 9px #0002;color:#fff}
 .fc-site-header::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,34,51,.96) 0%,rgba(12,34,51,.87) 28%,rgba(12,34,51,.35) 52%,rgba(12,34,51,.08) 72%,transparent 100%);pointer-events:none}
 .fc-header-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;height:100%}
 .fc-header-brand{display:block;flex:none;width:350px;height:64px;margin:0;padding:0;text-decoration:none}
@@ -37,8 +37,3 @@ html{scrollbar-gutter:auto;--fc-header-height:94px;--fc-translate-offset:0px;scr
 /* The shared spacer owns the translation offset; Google must not shift body too. */
 html body{top:0!important}
 
-/* Keep the fixed header aligned to the actual viewport, not a legacy page wrapper. */
-html{scrollbar-gutter:auto!important}
-html body{margin-inline:0!important;width:auto!important;max-width:none!important}
-html body .fc-site-header{left:0!important;right:0!important;width:auto!important;max-width:none!important;margin-inline:0!important;background-color:#102b43!important;background-size:cover!important}
-html body .fc-site-header .fc-header-inner{width:min(var(--fc-page-max,1220px),calc(100% - 2 * var(--fc-page-gutter,24px)))!important;margin-inline:auto!important;padding-inline:0!important}
