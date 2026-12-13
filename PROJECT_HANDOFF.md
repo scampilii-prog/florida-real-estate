@@ -1109,3 +1109,66 @@ El usuario no quiere código, ZIP, instrucciones técnicas ni commits explicados
 
 ## CORRECCIÓN 17 OCT 2026 — RESTAURACIÓN DEL LOGO DE LA MAÑANA (ÚLTIMA DECISIÓN)
 El usuario rechazó el logo nuevo con fondo azul y marco, tamaño y subtítulo diminuto; indicó que prefería el que había esta mañana. Se restauró EXACTAMENTE `assets/language-dropdown.js` desde commit `af4a570fb604` del 17 Oct 2026 13:49 UTC (9:49 ET), mediante commit `17613c1ceb4defdeeeb862e255bab4b433184869`. Esa versión tiene el lettering Florida serif marfil y Costiera cursiva Alex Brush dorada, marca de casa y subtítulo HTML del encabezado de entonces. Se invalidó caché de script a `?v=20261017-morning-restore` en las 48 páginas del sitemap. Última confirmación específica: seller-closing-costs actualizado commit `d9669ebbc26f51edc9fe7b596ef20d1df3ae0e0c`. No crear nuevos logos ni volver a estilos rechazados. La imagen WebP aprobada anterior sigue en assets pero YA NO SE USA al restaurar el script matutino; no eliminar otros recursos sin verificar dependencias. Falta QA visual real en Cloudflare; no afirmar validación móvil/desktop sin navegador. OceanFL no se modificó.
+
+
+---
+
+## CONTINUACIÓN — WEBSITE 24 / MLS GRID Y CIERRE DEL SITIO — 13 DICIEMBRE 2026
+
+### 1. Reglas de continuidad y alcance
+- Continuar el website existente en `scampilii-prog/florida-real-estate`, rama `main`, publicado por Cloudflare Pages en https://floridacostiera.com.
+- **No modificar OceanFL.com**, su repositorio, sus cuentas, su teléfono, sus perfiles ni su feed. OceanFL y Florida Costiera son proyectos y dominios independientes.
+- Mantener a Florida Costiera como protagonista: marco y navegación propios, página y tabla de búsqueda elegante del website. **No reemplazarla por la tabla estándar/iframe de Matrix** ni abrir Stellar en una pestaña nueva cuando se utilice el flujo que el usuario pidió mantener en la misma pestaña.
+- Enlaces y páginas internas en la misma pestaña. El usuario quiere volver con el botón Back de Chrome. No abrir ventanas o páginas extra innecesarias.
+- No crear cuentas, licencias, suscripciones, pagos, aceptar addenda, activar feeds ni guardar cambios de MLS Grid sin revisar antes los términos y recibir aprobación expresa del usuario.
+- No compartir, copiar ni mostrar Access Tokens, API keys, contraseñas o credenciales. Nunca guardarlos en este documento.
+- Trabajar por bloques completos, con lenguaje breve en español. No pedir repetidamente «sigue». Distinguir siempre lo que está inspeccionado, lo que se guardó, lo que se desplegó y lo que se probó en navegador.
+
+### 2. Último estado observado en MLS Grid
+- Se abrió `View Subscription` para **“OceanFL.com IDX Feed (Lokation)”**. La pantalla mostró: **Pending**, **API Access Active**, **Payment Status Current**, **Active MLS Sources: 0**.
+- En `Manage Subscriptions` se observó: **1 broker license unfinished**, **0 finished**, **0 Approved Source MLSs**.
+- Se abrió `Edit IDX Data Subscription Details`; se observaron pestañas `Timeline`, `Licenses`, `Access Token`, `Payment Info`, `Usage` y `Media Access`. Panel izquierdo: `Edit Subscription`, `Edit Signature`, `Edit Contractor`.
+- **Siguiente paso exacto:** seleccionar `Edit Subscription` únicamente para inspeccionar los campos y las condiciones. No pulsar Save/Submit/Activate ni aceptar addenda. Verificar y registrar, sin guardar: organización, vendor/contractor, website URL, MLS source, dominios y alcance de licencia. No copiar tokens.
+- La suscripción visible se llama OceanFL.com IDX Feed (Lokation). No asumir que autoriza FloridaCostiera.com. Confirmar por escrito si el segundo dominio requiere licencia/suscripción separada, aprobación del broker/MLS, y qué derechos de datos y medios incluye.
+- No hay constancia de que Florida Costiera esté aprobado como dominio, de que existan MLS Sources aprobadas o de que un feed público esté operativo. API Access Active no equivale a MLS source aprobada ni a IDX activo.
+
+### 3. Otro flujo MLS visto en la sesión
+- En MIAMI Matrix IDX Configuration se abrió una búsqueda/mapa de Sarasota a Fort Myers con Venice, Englewood, Port Charlotte y Punta Gorda.
+- Matrix mostró `Too many listings to display`. El usuario debía abrir `Filters (1)+` y capturar la opción `County` para revisar el filtro sin guardar cambios.
+- Esta pantalla de Matrix es un flujo distinto de MLS Grid. No confundir proveedores, licencias ni configuraciones.
+
+### 4. Diseño de búsqueda inmobiliaria aprobado
+- La búsqueda pública de Florida Costiera debe conservar el marco propio, navegación y presentación elegante del website; no mostrar la tabla estándar de Matrix como interfaz principal.
+- Las áreas especiales del agente deben presentar Florida Costiera primero, con foto/cuadro de Tino a la izquierda y contenido/tareas claramente visibles al frente.
+- Enlaces oficiales de Stellar generados para el agente y cada localidad pueden utilizarse cuando estén verificados. El enlace probado para una zona permitió acceso sin registro, mostró nombre/foto/broker, “Ask Sabatino”, asignación como agente preferido y envió consultas por email. Falta verificar los enlaces del resto de las zonas.
+- El usuario quiere una estructura con “My Specialty Areas” y “Search Anywhere in Florida”, con búsquedas por ZIP/localidad y biblioteca universal; no afirmar que existe un embed/header propio de Stellar hasta documentarlo y probarlo.
+- No confundir elección de agente preferido con un acuerdo escrito de representación.
+
+### 5. Reglas de cumplimiento
+- No extraer, descargar, almacenar ni republicar datos/fotos de Matrix, OneHome, Stellar o MLS Grid sin derechos y autorización aplicables.
+- No asumir que acceso a Matrix, OneHome, API Access Active, un link personalizado o una licencia para OceanFL concede derechos para Florida Costiera.
+- Verificar aprobación de LoKation, MLS y proveedor; licencia por dominio, MLS sources, media rights, atribuciones, avisos, campos permitidos, cache/almacenamiento, frecuencia de actualización, supresión de listings y condiciones de uso.
+- Diferenciar Stellar MLS, MIAMI MLS, MLS Grid, NAR, leyes de Florida y políticas de LoKation. No atribuir una regla a otra entidad sin comprobarla.
+- No publicar listings de prueba ni habilitar un feed hasta confirmar permisos.
+
+### 6. GitHub y estado real de implementación
+- Último commit conocido en `main`: `b58cccfae0700782bffbc7e2b09d238ef5218e2c` — “Document Florida Costiera clean architecture and design standards” (12 Dec 2026). Añadió `DEVELOPMENT-STANDARDS.md`.
+- El estándar exige una página modelo común validada antes de extenderla, header/nav/container/footer compartidos, márgenes simétricos, fotografías pertinentes con derechos verificados y QA desktop/móvil antes de publicar.
+- Commit anterior: `39b27407547562282ed569a5deb9e885b2bbb6c5` — consolidación de geometría canónica del header y eliminación de overrides duplicados.
+- **No se ha realizado en esta sesión** ningún cambio de código, commit de WEBSITE 24, modificación guardada en MLS Grid ni despliegue Cloudflare. El registro de continuidad se añade ahora; no es evidencia de implementación funcional.
+- Antes de tocar CSS o páginas, recuperar `DEVELOPMENT-STANDARDS.md`, leer el `PROJECT_HANDOFF.md` completo y contrastar la rama `main`, los archivos fuente y el sitio publicado.
+
+### 7. Lista de cierre del sitio — orden de trabajo
+1. Completar la inspección segura de MLS Grid `Edit Subscription`; documentar campos, dominio, MLS sources y requisitos, sin guardar.
+2. Confirmar cuál es la vía autorizada para Florida Costiera: enlace oficial personalizado, feed IDX/MLS Grid, MIAMI IDX Configuration u otra opción expresamente aprobada. No implementar una opción no autorizada.
+3. Verificar los enlaces oficiales por especialidad/localidad y los enlaces “Search Anywhere in Florida”; comprobar asignación a Tino y recepción de email sin divulgar datos de clientes.
+4. Revisar el marco de búsqueda propio y eliminar cualquier tabla Matrix estándar que el usuario rechazó, sin quitar la tabla elegante aprobada.
+5. Auditar header, títulos, contenedor centrado, márgenes, footer, menú, idiomas, botones y enlaces; el header y el título deben quedar dentro del marco y alineados simétricamente.
+6. Revisar las páginas y funciones existentes sin reconstruirlas ni simplificarlas: formularios, calculadoras, Buy/Sell timelines, Questions, Ask Tino, Request Appointment/SimplyBook, comunidades, Site Map, Back to Top y navegación.
+7. Ejecutar pruebas reales en desktop, iPad y iPhone; registrar URLs, botones, resultados, fallos y capturas. La lectura del código no equivale a QA visual.
+8. Confirmar GitHub commit y despliegue Cloudflare por separado. No declarar publicación o finalización si no se comprobó la versión pública.
+
+### 8. Punto exacto para reanudar
+Abrir MLS Grid en la suscripción **OceanFL.com IDX Feed (Lokation)** → `Edit IDX Data Subscription Details` → `Edit Subscription`. Inspeccionar la pantalla y capturar los campos. Detenerse antes de guardar cualquier cambio. Después decidir, con Tino, cómo obtener la autorización específica para FloridaCostiera.com. Mantener abierta la posibilidad de usar el buscador elegante propio y enlaces oficiales por zona, sin convertir la página en Matrix.
+
+**Regla final:** proteger la licencia de Tino, conservar el diseño aprobado, no tocar OceanFL y no confundir un estado de API con autorización IDX operativa.
