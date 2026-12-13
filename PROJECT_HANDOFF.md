@@ -1116,6 +1116,7 @@ El usuario rechazó el logo nuevo con fondo azul y marco, tamaño y subtítulo d
 ## CONTINUACIÓN — WEBSITE 24 / MLS GRID Y CIERRE DEL SITIO — 13 DICIEMBRE 2026
 
 ### 1. Reglas de continuidad y alcance
+- **PROHIBICIÓN ABSOLUTA — OCEANFL:** OceanFL.com pertenece a Italo. ChatGPT no debe modificarlo nunca, bajo ninguna circunstancia: ni código, repositorio, contenido, diseño, dominio, hosting, cuentas, configuración, IDX/feed, SEO, perfiles ni publicaciones. No editar ni sugerir ejecutar cambios sobre OceanFL. Si una tarea parece involucrarlo, detenerse y mantenerlo fuera del alcance. Florida Costiera es un proyecto separado. Solo Italo, como propietario, decide y realiza cambios en OceanFL.
 - Continuar el website existente en `scampilii-prog/florida-real-estate`, rama `main`, publicado por Cloudflare Pages en https://floridacostiera.com.
 - **No modificar OceanFL.com**, su repositorio, sus cuentas, su teléfono, sus perfiles ni su feed. OceanFL y Florida Costiera son proyectos y dominios independientes.
 - Mantener a Florida Costiera como protagonista: marco y navegación propios, página y tabla de búsqueda elegante del website. **No reemplazarla por la tabla estándar/iframe de Matrix** ni abrir Stellar en una pestaña nueva cuando se utilice el flujo que el usuario pidió mantener en la misma pestaña.
