@@ -15,7 +15,7 @@ for(const file of readdirSync(root).filter(f=>f.endsWith('.html')&&!/OFFLINE|cal
  count++;
 }
 assert(css.includes('--fc-header-height:94px')&&css.includes('--fc-header-height:126px'),'Approved desktop/mobile heights missing');
-assert(css.includes('scrollbar-gutter:stable'),'Scrollbar-induced horizontal shifts not prevented');
+assert(css.includes('html{scrollbar-gutter:auto;')&&css.includes('.fc-site-header{position:fixed;inset:var(--fc-translate-offset) 0 auto;')&&css.includes('width:auto;max-width:none;'),'Approved full-viewport header alignment or non-reserved scrollbar gutter missing');
 assert(!/setIdentity|fc-shared-header|fc-new-coastal-brand|fc-mobile-brand-readable/.test(shared),'Legacy header mutator remains');
 assert(!/\.style|innerHTML|createElement|getBoundingClientRect|offsetWidth|resize/.test(behavior),'Header behavior must not rebuild or measure layout');
 assert(!/<text\b/.test(template),'Brand must not depend on late font loading');
