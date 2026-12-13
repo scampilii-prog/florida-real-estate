@@ -1186,7 +1186,7 @@ Abrir MLS Grid en la suscripción **OceanFL.com IDX Feed (Lokation)** → `Edit 
 
 ### QA observado y límites
 - En la ejecución estructural asociada al commit `9b244ec`, los chequeos anteriores a la aserción de header pasaron: 2.703 enlaces relativos en 48 páginas; 47 URLs válidas en sitemap; Back to Top en 48 páginas; assets compartidos; 40 formularios comunes; pruebas de búsqueda local, calculadoras, cronología y 165 colocaciones de fotografías.
-- Esa ejecución falló únicamente en la aserción desactualizada de `scrollbar-gutter:stable`. La aserción fue corregida para reflejar la decisión aprobada. **Pendiente comprobar una nueva ejecución completa** tras el commit `a11a7544`.
+- La ejecución inicial falló únicamente en la aserción desactualizada de `scrollbar-gutter:stable`. Se alineó el test con la decisión aprobada y la nueva ejecución GitHub Actions #790, commit `a11a7544`, terminó **SUCCESS**. El workflow estructural completo pasó. Esto no equivale a prueba visual ni confirma por sí solo el despliegue Cloudflare.
 - No hay prueba visual de navegador ni confirmación del despliegue Cloudflare en esta sesión. La lectura de archivos GitHub y los tests estructurales no sustituyen la inspección visual del sitio publicado.
 - No se modificó ni guardó ninguna configuración, licencia, pago, addendum o feed de MLS Grid.
 
