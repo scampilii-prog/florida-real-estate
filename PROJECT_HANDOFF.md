@@ -1235,3 +1235,13 @@ En la pantalla de `OceanFL.com IDX Feed (Lokation)`, abrir `Edit IDX Data Subscr
 
 ### Exact continuation point
 The MLS Grid inquiry has been sent; no reply yet. The safe next work is a read-only audit and browser verification of Florida Costiera's own `search-properties.html` page and its OneHome locality links. **Do not touch OceanFL or save any MLS Grid subscription changes.**
+
+
+### Read-only audit of the current search page — 13 Dec 2026, approximately 4:47 PM ET
+- Parsed the current `search-properties.html` source at blob SHA `0d0b74b39d4aebed99b9cf38a1427fe6ab897964`.
+- Found **8 community cards**, not 9: Rotonda West; Boca Grande/Cape Haze/Placida; Englewood/Manasota Key; Venice; Nokomis/Casey Key; Punta Gorda Isles; Siesta Key/Longboat Key; Wellen Park.
+- The nine priority communities recorded in the project plan include **Sarasota**, but no Sarasota card appears in the current search-page grid. This is a confirmed source-code discrepancy; no new Sarasota card was added because no approved Sarasota OneHome share URL was found in this page.
+- All 9 internal guide destinations linked from the cards exist in the repository tree.
+- Found 10 OneHome destinations (sale/rent for Rotonda and Boca/Cape Haze/Placida; one each for Englewood, Venice, Nokomis, Punta Gorda Isles, Siesta/Longboat and Wellen Park). The links are configured for same-tab navigation (`target="_self"`) on the OneHome actions. The web inspection tool could not access OneHome share URLs, so their current live availability/results remain unverified in this check.
+- Confirmed in source: no Matrix iframe and no Matrix search script on `search-properties.html`. The current page is a community-card gateway, not a native live MLS results table.
+- No page code or external MLS settings were changed. Next visual step: inspect the deployed `https://floridacostiera.com/search-properties.html` in Tino's browser; verify cards, same-tab behavior and OneHome results. Decide whether to add Sarasota after its official OneHome collection link is generated/verified.
