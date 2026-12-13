@@ -1245,3 +1245,35 @@ The MLS Grid inquiry has been sent; no reply yet. The safe next work is a read-o
 - Found 10 OneHome destinations (sale/rent for Rotonda and Boca/Cape Haze/Placida; one each for Englewood, Venice, Nokomis, Punta Gorda Isles, Siesta/Longboat and Wellen Park). The links are configured for same-tab navigation (`target="_self"`) on the OneHome actions. The web inspection tool could not access OneHome share URLs, so their current live availability/results remain unverified in this check.
 - Confirmed in source: no Matrix iframe and no Matrix search script on `search-properties.html`. The current page is a community-card gateway, not a native live MLS results table.
 - No page code or external MLS settings were changed. Next visual step: inspect the deployed `https://floridacostiera.com/search-properties.html` in Tino's browser; verify cards, same-tab behavior and OneHome results. Decide whether to add Sarasota after its official OneHome collection link is generated/verified.
+
+
+---
+
+## SEARCH PAGE UPDATE — 13 DEC 2026 — LOCALITY BUTTON REFINEMENT
+
+### Confirmed code change
+- Updated `search-properties.html` on `main`.
+- Commit: `2535542dd6313d2b21768d1ff511304d46554bc6`.
+- Base page blob: `0d0b74b39d4aebed99b9cf38a1427fe6ab897964`.
+- New page blob: `2b5d57ec9b97988e0cc9f04a56d438d2f6acd2ff`.
+- Changed the hero CTA label from “Explore properties by location” to “Browse communities” so it is clear that it scrolls to the locality cards, not directly to live MLS results.
+- Added a page-scoped refinement for the hero CTA and locality action buttons: consistent sizing, refined navy/gold treatment, hover/focus states, equal two-button columns, full-width single actions, and scroll offset for the fixed header.
+- Preserved all existing OneHome URLs, same-tab behavior, card content, lead form, header, footer and assistant. No Matrix iframe/script was reintroduced.
+- Static source validation after commit: 8 locality cards; 10 OneHome URL references; no Matrix iframe or Matrix URL in the page. This is source validation, not live click testing.
+
+### Sarasota discrepancy remains open
+- The current page still has 8 cards. Sarasota has its own internal guide page, but no approved Sarasota OneHome share URL was found in the current search page.
+- Do not fabricate a OneHome URL or claim Sarasota has a direct live search. Add its property-search action only after a valid official share link is generated and checked, or after Tino approves a clearly labeled request-search alternative.
+
+### Automated QA result
+- GitHub Actions run #791 for commit `2535542dd6313d2b21768d1ff511304d46554bc6` completed **FAILURE**.
+- The checks that ran before the failure reported: 2,703 relative HTML link targets across 48 pages verified; Questions navigation/form safeguards present; 47 valid sitemap URLs; Back to Top on all 48 public pages; shared navigation assets present.
+- Failure occurred at `scripts/sync-inquiry.mjs --check`: “1 inquiry pages differ from the common template.” This is not a reported failure in the changed search page; do not claim the overall workflow passed. The mismatch has not yet been identified or repaired.
+- Public Cloudflare deployment and visual desktop/mobile behavior were not verified. The production URL was not accessible to the web inspection tool. Tino must hard-refresh the live page and provide a screenshot for visual confirmation.
+
+### Exact continuation
+1. Ask Tino to hard-refresh `https://floridacostiera.com/search-properties.html` and inspect the gold/navy hero CTA and locality buttons.
+2. Confirm whether the new button appearance is approved; test one two-button card and one single-button card, including hover/focus if practical.
+3. Locate the inquiry page mismatch reported by `sync-inquiry.mjs --check` and determine whether it predates this change before fixing it.
+4. Obtain/verify the official Sarasota OneHome share URL before adding a direct Sarasota property-search button.
+5. Continue to leave OceanFL entirely untouched and await MLS Grid's written response about a separate Florida Costiera domain/license.
