@@ -1172,3 +1172,29 @@ El usuario rechazó el logo nuevo con fondo azul y marco, tamaño y subtítulo d
 Abrir MLS Grid en la suscripción **OceanFL.com IDX Feed (Lokation)** → `Edit IDX Data Subscription Details` → `Edit Subscription`. Inspeccionar la pantalla y capturar los campos. Detenerse antes de guardar cualquier cambio. Después decidir, con Tino, cómo obtener la autorización específica para FloridaCostiera.com. Mantener abierta la posibilidad de usar el buscador elegante propio y enlaces oficiales por zona, sin convertir la página en Matrix.
 
 **Regla final:** proteger la licencia de Tino, conservar el diseño aprobado, no tocar OceanFL y no confundir un estado de API con autorización IDX operativa.
+
+
+---
+
+## WEBSITE 24 — CAMBIOS Y QA EN CURSO — 13 DICIEMBRE 2026
+
+### Cambios confirmados en esta sesión
+- Commit `a64288bf286cde2c8bb2276dc2b954c7043937ea`: actualización de este `PROJECT_HANDOFF.md` con el estado exacto de MLS Grid, la distinción MIAMI Matrix/MLS Grid y las reglas de cumplimiento.
+- Commit `81c3af3ed448dc40858b8e75fa8bf168f10d1b86`: retirada de la sección oculta con iframe de MIAMI Matrix en `search-properties.html`; el CTA ahora conduce a `#community-search` y se conserva la cuadrícula de localidades y los enlaces OneHome.
+- Commit `9b244ecfcf88483f28b26d4ca9e733bc2639176c`: desactivado el script de búsqueda Matrix en esa página. Verificación posterior del archivo: cero iframes, cero URL Matrix, cero script Matrix; cuadrícula de localidades conservada y 13 referencias OneHome detectadas.
+- Commit `a11a7544a3e94f41b01cace0cc4b31bd452af4a8`: alineada la aserción de `scripts/check-header-stable.mjs` con la decisión aprobada en commit `1ae88f04` de usar `scrollbar-gutter:auto` y header de ancho completo. El test estaba obsoleto y exigía `scrollbar-gutter:stable`, contrario a la modificación aprobada del día anterior.
+
+### QA observado y límites
+- En la ejecución estructural asociada al commit `9b244ec`, los chequeos anteriores a la aserción de header pasaron: 2.703 enlaces relativos en 48 páginas; 47 URLs válidas en sitemap; Back to Top en 48 páginas; assets compartidos; 40 formularios comunes; pruebas de búsqueda local, calculadoras, cronología y 165 colocaciones de fotografías.
+- Esa ejecución falló únicamente en la aserción desactualizada de `scrollbar-gutter:stable`. La aserción fue corregida para reflejar la decisión aprobada. **Pendiente comprobar una nueva ejecución completa** tras el commit `a11a7544`.
+- No hay prueba visual de navegador ni confirmación del despliegue Cloudflare en esta sesión. La lectura de archivos GitHub y los tests estructurales no sustituyen la inspección visual del sitio publicado.
+- No se modificó ni guardó ninguna configuración, licencia, pago, addendum o feed de MLS Grid.
+
+### Próxima acción del usuario en MLS Grid
+En la pantalla de `OceanFL.com IDX Feed (Lokation)`, abrir `Edit IDX Data Subscription Details` → `Edit Subscription` y compartir una captura de los campos visibles. Solo inspeccionar. No pulsar Save, Submit, Activate, ni aceptar condiciones. La suscripción es de OceanFL y no se debe suponer que autoriza FloridaCostiera.com.
+
+### Siguiente trabajo de desarrollo
+1. Confirmar el resultado de GitHub Actions después del commit `a11a7544`; corregir fallos reales sin deshacer decisiones aprobadas.
+2. Revisar la página de búsqueda propia en escritorio y móvil tras el despliegue; comprobar que el CTA lleva a la cuadrícula y que los 13 enlaces OneHome funcionan.
+3. Revisar header y marco común, después páginas y funciones, con pruebas por lotes.
+4. Resolver autorización MLS por dominio antes de incorporar feed IDX o mostrar datos MLS en público.
