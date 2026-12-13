@@ -712,3 +712,14 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 ## 64. Grupo Boca Grande, Cape Haze & Placida — 2026-12-02
 - Usuario autoriza unir las dos tarjetas en una: ZIP33921 y33946. Enlace venta https://portal.onehome.com/en-US/share/5017236t02839 verificado público: encabezado colección dice4 listings pero resultados muestra3, tres For Sale en33946. No afirmar cuatro resultados ni propiedades Boca Grande. Se conecta For Sale, se retira tarjeta Cape duplicada y conserva acceso a guía Cape Haze/Placida dentro del grupo y guía Boca desde título. Son ocho grupos ahora. Alquiler del grupo pendiente enlace; no botón ficticio. Usuario pide verificar internamente y poner enlaces directamente en botones, sin enviarle pruebas ni pasos repetidos.
 - Enlace alquiler recibido y verificado público: https://portal.onehome.com/en-US/share/5017248u82780 muestra1 For Rent ZIP33946; conectado al botón del grupo. Inventario de fotos actualizado retirando solo asignación de tarjeta suprimida; archivo original conservado.
+
+
+## 65. MLS Grid — consulta independiente Florida Costiera enviada y auditoría inicial (13 diciembre 2026)
+- Tino envió a **support@mlsgrid.com** el correo con asunto **“New Independent IDX Subscription – Florida Costiera / Stellar MLS”** aproximadamente a las 4:39 PM. La captura de correo enviado confirma destinatario, asunto y contenido.
+- Preguntas: segundo dominio/suscripción independiente bajo cuenta MLS Grid existente; licencia y API propias para Florida Costiera; autorización adicional de LoKation; tarifas y aprobaciones; posibilidad de interfaz personalizada RESO Web API.
+- No se ha recibido ni revisado respuesta del proveedor. No crear cuenta, suscripción, pagar, aceptar addenda ni modificar la suscripción OceanFL.
+- Auditoría de solo lectura en GitHub `scampilii-prog/florida-real-estate`, rama `main`: último commit observado `847e1203a03855a0ccf15a9c498d76167a10349e`. `search-properties.html` SHA `0d0b74b39d4aebed99b9cf38a1427fe6ab897964`.
+- El código actual conserva el hero de Florida Costiera, cuadrícula **Explore by Location**, enlaces OneHome por localidad y formulario de consulta. El iframe Matrix antiguo fue retirado y el script Matrix desactivado en commits previos. La cuadrícula no es un buscador nativo en vivo alimentado por MLS.
+- No se comprobó visualmente el sitio desplegado en navegador en esta revisión; la lectura del código no equivale a prueba visual/funcional.
+- Próximo trabajo seguro: auditar los nueve destinos de localidad, enlaces OneHome, comportamiento en misma pestaña, formulario y avisos; luego revisar visualmente Cloudflare en desktop/móvil. Implementar el buscador nativo solo tras autorización escrita para floridacostiera.com y condiciones de datos/media.
+- Prohibición absoluta reafirmada: **OceanFL pertenece a Italo y nunca debe modificarse**. La suscripción existente OceanFL/Lokation tampoco debe tocarse.
