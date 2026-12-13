@@ -1199,3 +1199,39 @@ En la pantalla de `OceanFL.com IDX Feed (Lokation)`, abrir `Edit IDX Data Subscr
 2. Revisar la página de búsqueda propia en escritorio y móvil tras el despliegue; comprobar que el CTA lleva a la cuadrícula y que los 13 enlaces OneHome funcionan.
 3. Revisar header y marco común, después páginas y funciones, con pruebas por lotes.
 4. Resolver autorización MLS por dominio antes de incorporar feed IDX o mostrar datos MLS en público.
+
+
+---
+
+## CONTINUITY UPDATE — MLS GRID EMAIL SENT / SEARCH PAGE CHECK — 13 DECEMBER 2026, 4:45 PM ET
+
+### Confirmed user action
+- Tino sent an email to **support@mlsgrid.com** at approximately **4:39 PM**.
+- Subject: **New Independent IDX Subscription – Florida Costiera / Stellar MLS**.
+- The email asks whether Florida Costiera can have a separate independent IDX subscription/domain, separate Stellar MLS data license/API access, whether LoKation broker authorization is required, applicable fees/approvals, and whether a custom RESO Web API search UI is permitted.
+- The sent-mail screenshot confirms recipient, subject and body. No MLS Grid response has been received or reviewed yet.
+
+### Non-negotiable boundaries
+- OceanFL.com belongs to Italo. **Never modify OceanFL**, its files, code, hosting, accounts, subscription, feed, content, SEO or settings. Do not make changes there.
+- Do not alter the existing MLS Grid subscription named **OceanFL.com IDX Feed (Lokation)**. Its visible status was Pending, API Access Active, Payment Status Current, Active MLS Sources 0, with 0 Approved Source MLSs and 1 unfinished broker license. These values do not prove an operational/approved feed.
+- Do not create another MLS Grid account, create a new subscription, change domains/vendors/sources, accept addenda, pay, or activate anything until MLS Grid and the broker/MLS confirm the correct route and Tino explicitly approves.
+- Do not expose access tokens, API keys or credentials.
+
+### Repository inspection performed after the email
+- Repository: `scampilii-prog/florida-real-estate`, branch `main`.
+- Latest commit observed: `847e1203a03855a0ccf15a9c498d76167a10349e` — “Record absolute ownership boundary: never modify Italo's OceanFL website”.
+- Current `search-properties.html` blob SHA: `0d0b74b39d4aebed99b9cf38a1427fe6ab897964`.
+- Current page source contains the Florida Costiera-branded hero and the **Explore by Location** community-card grid. The cards currently use OneHome share links (including sale/rent links for Rotonda West and the Boca Grande/Cape Haze/Placida group). The page also has the visitor inquiry form.
+- The legacy Matrix iframe was removed in an earlier recorded commit, and its Matrix search script was disabled. The page still links to the existing OneHome collections. This is a source-code inspection only; the public Cloudflare page was not visually verified in a browser during this check.
+- Important distinction: the current community-card grid is not a live, native MLS-powered search results table. The final native search interface must preserve the elegant Florida Costiera design approved by Tino, but cannot show live MLS listings until a valid feed/license and domain authorization are confirmed. Do not invent or simulate MLS listings.
+- `PROJECT_HANDOFF.md`, `AGENTS.md`, and `DEVELOPMENT-STANDARDS.md` were inspected. Development standards require preserving the approved design, testing desktop/mobile, and avoiding broad redesigns.
+
+### Next actions
+1. Await and review MLS Grid's written reply. If no reply arrives, follow up with MLS Grid and separately confirm the required broker/MLS approval with LoKation/Stellar.
+2. Do not change the OceanFL subscription while waiting.
+3. Continue a read-only audit of Florida Costiera's own search page: confirm the nine locality cards, their destination URLs, same-tab behavior, inquiry routing, and required MLS disclosures. Do not change approved links unless a real defect is demonstrated.
+4. Verify the deployed page visually at `https://floridacostiera.com/search-properties.html` in desktop and mobile browsers; source-code inspection alone is not deployment QA.
+5. Once written authorization is confirmed for FloridaCostiera.com, implement the custom search UI using only licensed fields/media, secure server-side API access, required attribution/disclosures, refresh and deletion rules. Keep the old Matrix iframe/table out of the public page.
+
+### Exact continuation point
+The MLS Grid inquiry has been sent; no reply yet. The safe next work is a read-only audit and browser verification of Florida Costiera's own `search-properties.html` page and its OneHome locality links. **Do not touch OceanFL or save any MLS Grid subscription changes.**
