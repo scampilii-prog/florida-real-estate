@@ -1298,3 +1298,25 @@ This entry is based on recovered summaries, the user's screenshot, existing proj
 
 ### Changes made during this review
 No website source files, branches, Cloudflare settings, MLS Grid settings, subscriptions, licenses, feeds, or OceanFL assets were changed. This is a documentation-only continuity note.
+
+
+---
+
+## INQUIRY TEMPLATE MISMATCH — IDENTIFIED AND CORRECTED — 2026-12-14
+
+### Root cause
+- Retrieved the complete GitHub Actions #791 job log for run `49169102298` (commit `2535542dd6313d2b21768d1ff511304d46554bc6`). The structural checks before the failure passed; the failure was `scripts/sync-inquiry.mjs --check`, which reported one configured inquiry page differing from the common template.
+- Reproduced the exact transformation in `scripts/sync-inquiry.mjs` against all 40 entries in `assets/inquiry-pages.json`. The only mismatch was `search-properties.html`.
+- The inquiry CSS links were placed before the page-scoped `fc-search-card-polish-20261213` style block, while the common sync script requires the shared inquiry CSS links at the end of the document head. The page-specific locality-search CSS and inquiry content were otherwise retained.
+
+### Minimal correction
+- Updated only `search-properties.html` on `main` to restore the common inquiry asset order.
+- Commit: `6e360abd03f1fc525e0fb684bb070f3b28f37073` — “Restore common inquiry asset order on search page”.
+- New page blob: `a5b6bb91f9bd444c324066fb0ed3c52407a15c4c`.
+- Re-fetched the current page and reproduced the sync script's transformation; the page now matches the common template exactly (428,587 characters).
+- The existing locality-search style block and page content remain present. This was a one-file, source-level correction.
+
+### Verification limits
+- The GitHub workflow-run lookup returned no run associated with commit `6e360abd`; therefore no new GitHub Actions pass is claimed.
+- No live browser, mobile, or Cloudflare deployment verification was performed. The code commit does not by itself prove publication.
+- Next: obtain an actual Actions run or run the repository's structural checks in a controlled checkout, then verify the deployed search page visually. Do not change other pages unless a test identifies a real defect.
