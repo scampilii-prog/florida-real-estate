@@ -1277,3 +1277,24 @@ The MLS Grid inquiry has been sent; no reply yet. The safe next work is a read-o
 3. Locate the inquiry page mismatch reported by `sync-inquiry.mjs --check` and determine whether it predates this change before fixing it.
 4. Obtain/verify the official Sarasota OneHome share URL before adding a direct Sarasota property-search button.
 5. Continue to leave OceanFL entirely untouched and await MLS Grid's written response about a separate Florida Costiera domain/license.
+
+
+---
+
+## CHATGPT PROJECT ORGANIZATION AND HISTORICAL CONSOLIDATION — 2026-12-14
+
+### DEVELOPMENT chat inventory
+A user screenshot at 3:03 PM ET on 14 Dec 2026 confirms these conversations are now inside the ChatGPT Project **Florida Costiera — DEVELOPMENT**: Website 20, Website 21, HISTORIAL 22, WEBSITE 23, and WEBSITE 24. Their original conversations remain preserved. The screenshot confirms project placement, not full transcript review.
+
+### Historical continuity recovered so far (summary-level)
+- A package named `Florida-Costiera-R01.zip` was delivered on 12 Dec 2026. Recovered session summary reports Calculator-page layout corrections (hero image, overflow, responsive fields/tables, margins/alignment), retaining seven calculators and a 48-page structure. The test browser did not load; visual verification and calculator functional testing remained pending. Do not describe R01 as deployed or merged to GitHub.
+- The historical naming decision separated the former Website 22 work as `FLORIDA COSTIERA — WEBSITE 23` and a separate historical conversation as `FLORIDA COSTIERA — HISTORIAL 22`.
+- The latest `main` commit observed during this read-only review is `966903b71c3d62e18f59439b13a7f187301ef93e` (13 Dec 2026). Its diff changes this handoff document only; it does not establish a website-code deployment.
+- Current search-page source facts already recorded above remain: eight locality cards, ten OneHome URL references, no Matrix iframe/script on `search-properties.html`, and no direct Sarasota property-search card because an approved OneHome share URL was not found.
+- GitHub Actions run #791 failed at `scripts/sync-inquiry.mjs --check` because one inquiry page differs from the common template. No later repair or passing rerun was verified in this review.
+
+### Review limits and next actions
+This entry is based on recovered summaries, the user's screenshot, existing project records and GitHub source/commit inspection. It is **not** a full line-by-line review of the original Website 20–24 chat transcripts. Continue by reviewing Website 21 and HISTORIAL 22 directly, then compare Website 23/24 and this handoff. Diagnose the inquiry-template mismatch before editing. Recheck R01/Calculators visually and test the calculators. Verify Cloudflare separately from GitHub. Keep all original chats, ZIPs, backups and approved code intact.
+
+### Changes made during this review
+No website source files, branches, Cloudflare settings, MLS Grid settings, subscriptions, licenses, feeds, or OceanFL assets were changed. This is a documentation-only continuity note.
