@@ -1317,6 +1317,6 @@ No website source files, branches, Cloudflare settings, MLS Grid settings, subsc
 - The existing locality-search style block and page content remain present. This was a one-file, source-level correction.
 
 ### Verification limits
-- The GitHub workflow-run lookup returned no run associated with commit `6e360abd`; therefore no new GitHub Actions pass is claimed.
+- GitHub Actions **#792** for commit `6e360abd03f1fc525e0fb684bb070f3b28f37073` completed **SUCCESS**. The structural audit passed: 2,703 relative links across 48 pages; 47 sitemap URLs; Back to Top on all 48 pages; 40 inquiry pages synced with zero legacy inquiry forms; calculator checks (44 checks); 48 local-search destinations; 313 inline scripts parsed; 165 photo placements checked; shared header/layout, source integrity (1,010 Questions), translation layout, Ask Tino policy/research and investment-hub checks. Browser visual QA remains required.
 - No live browser, mobile, or Cloudflare deployment verification was performed. The code commit does not by itself prove publication.
 - Next: obtain an actual Actions run or run the repository's structural checks in a controlled checkout, then verify the deployed search page visually. Do not change other pages unless a test identifies a real defect.
