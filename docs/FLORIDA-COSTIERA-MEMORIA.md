@@ -723,3 +723,7 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - No se comprobó visualmente el sitio desplegado en navegador en esta revisión; la lectura del código no equivale a prueba visual/funcional.
 - Próximo trabajo seguro: auditar los nueve destinos de localidad, enlaces OneHome, comportamiento en misma pestaña, formulario y avisos; luego revisar visualmente Cloudflare en desktop/móvil. Implementar el buscador nativo solo tras autorización escrita para floridacostiera.com y condiciones de datos/media.
 - Prohibición absoluta reafirmada: **OceanFL pertenece a Italo y nunca debe modificarse**. La suscripción existente OceanFL/Lokation tampoco debe tocarse.
+
+
+## Website 25 — 2026-12-15
+48 root public headers verified identical; footer template synchronized across 48 pages; 94 duplicate inline footer style blocks removed from 47 pages. Closing Costs uses shared footer and retains estimate verification notice. Shared geometry imports assets/fc-canonical-footer.css; correction commit 963d59c9f08c51a567f2c913ae871d848b9f10a1. QA run 49671683319 passed 2712 links, 44 calculator checks, 313 inline scripts, 165 photo placements and 48 headers, then failed geometry guard due to !important in shared geometry. Styles separated to address this; new run not yet confirmed. Local clone failed DNS resolution. Visual QA and deployment verification pending. Preserve maintenance gate and private Kneeland page. Next: verify QA, inspect footer and Home visually, check remaining legacy styles and cache versioning.
