@@ -42,7 +42,7 @@ jobs:
                   if(result.overflow>2) console.log('Overflow internals',JSON.stringify(await page.evaluate(()=>Array.from(document.querySelectorAll('html,body,body *')).filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),scroll:e.scrollWidth,client:e.clientWidth,overflow:getComputedStyle(e).overflowX})).sort((a,b)=>(b.scroll-b.client)-(a.scroll-a.client)).slice(0,25))));
                   if(result.overflow>2) console.log('Overflow isolation',JSON.stringify(await page.evaluate(()=>{
                     const main=document.querySelector('main'), out=[];
-                    for(const e of main.children){const old=e.getAttribute('style');e.style.setProperty('display','none','important');out.push({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),width:document.documentElement.scrollWidth});if(old===null)e.removeAttribute('style');else e.setAttribute('style',old);}
+                    for(const e of [main,...main.children,...document.body.children]){const old=e.getAttribute('style');e.style.setProperty('display','none','important');out.push({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),width:document.documentElement.scrollWidth});if(old===null)e.removeAttribute('style');else e.setAttribute('style',old);}
                     const s=document.createElement('style');s.textContent='main::before,main::after,main *::before,main *::after{content:none!important}';document.head.append(s);out.push({pseudoDisabled:document.documentElement.scrollWidth});s.remove();return out;
                   })));
                   if(!result.header||!result.footer||!result.main||result.overflow>2) failures.push([width,file,result]);
