@@ -40,3 +40,7 @@ html body{top:0!important}
 
 /* FC-V2-011: match the fixed header to the full viewport on the V2 frame. */
 body.fc-v2-frame .fc-site-header{left:0;right:0;width:100%;max-width:none;border-bottom:2px solid #c4a16a}
+
+/* FC-V2-015: shared viewport geometry and crop the sunset image edge. */
+html body .fc-site-header{left:0!important;right:0!important;width:100%!important;max-width:none!important;border-bottom:2px solid #c4a16a;background-color:#102b43}
+@media(min-width:900px){html body .fc-site-header{background-size:105% auto!important;background-position:center center!important}}
