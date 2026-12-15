@@ -723,3 +723,11 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 - No se comprobó visualmente el sitio desplegado en navegador en esta revisión; la lectura del código no equivale a prueba visual/funcional.
 - Próximo trabajo seguro: auditar los nueve destinos de localidad, enlaces OneHome, comportamiento en misma pestaña, formulario y avisos; luego revisar visualmente Cloudflare en desktop/móvil. Implementar el buscador nativo solo tras autorización escrita para floridacostiera.com y condiciones de datos/media.
 - Prohibición absoluta reafirmada: **OceanFL pertenece a Italo y nunca debe modificarse**. La suscripción existente OceanFL/Lokation tampoco debe tocarse.
+
+
+## 66. FC V2 Clean Build — 15 diciembre 2026
+- Rama de desarrollo `fc-v2-clean-build`, base main `ca2201b3d35b96f4281f37e332050f03e1f35e1f`. No fusionada.
+- Home: eliminación de cuatro bloques CSS vacíos; extracción en orden de cascada de 29 bloques a `assets/fc-v2-home-editorial.css`, `assets/fc-v2-home-footer.css`, `assets/fc-v2-home-carousel.css`, `assets/fc-v2-home-inquiry.css`. De 49 a 16 bloques internos. Rutas de foto editorial ajustadas a raíz.
+- `assets/page-layout.css`: marco opt-in `fc-v2-frame` con ancho máximo 1220px, márgenes adaptativos y centrado de header, contenedores y footer. Activado únicamente en `index.html`.
+- Último commit de código `582e678b505024a8db8d06a6410c38471bd4c124`. Relectura de archivos confirmada. Sin resultados CI en el estado combinado; clon local bloqueado por DNS. No se han ejecutado pruebas visuales ni funcionales, ni publicado cambios en producción.
+- Siguiente paso: conseguir preview verificable de rama y probar Home a 360, 390, 768, 1024 y 1440 px; revisar desbordamientos, navegación, formularios, Ask Tino, idiomas, carrusel. No extender marco a otras páginas hasta validar. Mantener prioridad de página Kneeland independiente y restricciones IDX.
