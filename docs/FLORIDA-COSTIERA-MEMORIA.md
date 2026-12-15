@@ -734,3 +734,6 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 
 ## 67. Marco maestro obligatorio — FC-V2-013
 Un único origen de header, footer, geometría y controles flotantes para todas las páginas. `assets/fc-master-header.html` contiene el encabezado original recuperado de Home. Pendiente integrar el componente en el renderizado común, preservar scripts y verificar todas las rutas. No confundir creación del archivo con integración efectiva. Preview confirmado por captura en https://fc-v2-clean-build.florida-real-estate.pages.dev/; producción mantiene mantenimiento. Franja blanca derecha aún visible tras FC-V2-012.
+
+## 68. FC-V2-015 — Validación visual Home
+15 diciembre 2026, segunda captura del usuario 17:26: franja blanca derecha desaparecida, línea dorada continua, contenido centrado. Usuario confirma «ahora si». Conservar geometría como referencia global. Componentes maestros header/footer creados y middleware de preview integrado; falta verificar footer y rutas interiores, retirar duplicaciones físicas con pruebas. Producción sin cambios.
