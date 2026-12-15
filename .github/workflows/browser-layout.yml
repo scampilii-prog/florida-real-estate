@@ -1,0 +1,56 @@
+name: Browser layout audit
+on:
+  push:
+    paths:
+      - '.github/workflows/browser-layout.yml'
+      - '*.html'
+      - 'assets/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fc-http.log 2>&1 &
+          mkdir -p /tmp/fc-screenshots
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { readdirSync } from 'node:fs';
+          const browser = await chromium.launch();
+          const failures = [];
+          const pages = readdirSync('.').filter(p => p.endsWith('.html') && !/OFFLINE|calculators_seis|ask-tino-preview/.test(p));
+          try {
+            for (const width of [1440, 768, 390]) {
+              const page = await browser.newPage({viewport:{width,height:900}});
+              for (const file of pages) {
+                try {
+                  await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded',timeout:15000});
+                  const result = await page.evaluate(() => {
+                    const h=document.querySelector('header'), f=document.querySelector('footer.sc-unified-footer'), m=document.querySelector('main');
+                    return {header:!!h&&h.getBoundingClientRect().height>0,footer:!!f&&f.getBoundingClientRect().height>0,main:!!m&&m.getBoundingClientRect().width>0,overflow:document.documentElement.scrollWidth-innerWidth};
+                  });
+                  console.log(width,file,JSON.stringify(result));
+                  if(!result.header||!result.footer||!result.main||result.overflow>2) failures.push([width,file,result]);
+                  if(['index.html','about.html','search-properties.html'].includes(file)) await page.screenshot({path:'/tmp/fc-screenshots/'+width+'-'+file+'.png',fullPage:true,timeout:15000});
+                } catch(e) { failures.push([width,file,String(e)]); }
+              }
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          console.log('Browser checks:',pages.length*3,'Failures:',JSON.stringify(failures));
+          if(failures.length) process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-layout-screenshots
+          path: /tmp/fc-screenshots
