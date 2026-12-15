@@ -37,3 +37,6 @@ html{scrollbar-gutter:auto;--fc-header-height:94px;--fc-translate-offset:0px;scr
 /* The shared spacer owns the translation offset; Google must not shift body too. */
 html body{top:0!important}
 
+
+/* FC-V2-011: match the fixed header to the full viewport on the V2 frame. */
+body.fc-v2-frame .fc-site-header{left:0;right:0;width:100%;max-width:none;border-bottom:2px solid #c4a16a}
