@@ -39,7 +39,7 @@ jobs:
                     return {header:!!h&&h.getBoundingClientRect().height>0,footer:!!f&&f.getBoundingClientRect().height>0,main:!!m&&m.getBoundingClientRect().width>0,overflow:document.documentElement.scrollWidth-innerWidth};
                   });
                   console.log(width,file,JSON.stringify(result));
-                  if(result.overflow>2) console.log('Overflow elements',JSON.stringify(await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width),display:getComputedStyle(e).display})).filter(e=>e.width>0&&e.right>innerWidth+2).sort((a,b)=>b.right-a.right).slice(0,20))));
+                  if(result.overflow>2) console.log('Overflow internals',JSON.stringify(await page.evaluate(()=>Array.from(document.querySelectorAll('html,body,body *')).filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),scroll:e.scrollWidth,client:e.clientWidth,overflow:getComputedStyle(e).overflowX})).sort((a,b)=>(b.scroll-b.client)-(a.scroll-a.client)).slice(0,25))));
                   if(!result.header||!result.footer||!result.main||result.overflow>2) failures.push([width,file,result]);
                   if(['index.html','about.html','search-properties.html'].includes(file)) await page.screenshot({path:'/tmp/fc-screenshots/'+width+'-'+file+'.png',fullPage:true,timeout:15000});
                 } catch(e) { failures.push([width,file,String(e)]); }
