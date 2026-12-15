@@ -727,3 +727,7 @@ Esta instrucción permite retomar al recibir un mensaje del usuario; no crea eje
 
 ## Website 25 — 2026-12-15
 48 root public headers verified identical; footer template synchronized across 48 pages; 94 duplicate inline footer style blocks removed from 47 pages. Closing Costs uses shared footer and retains estimate verification notice. Shared geometry imports assets/fc-canonical-footer.css; correction commit 963d59c9f08c51a567f2c913ae871d848b9f10a1. QA run 49671683319 passed 2712 links, 44 calculator checks, 313 inline scripts, 165 photo placements and 48 headers, then failed geometry guard due to !important in shared geometry. Styles separated to address this; new run not yet confirmed. Local clone failed DNS resolution. Visual QA and deployment verification pending. Preserve maintenance gate and private Kneeland page. Next: verify QA, inspect footer and Home visually, check remaining legacy styles and cache versioning.
+
+
+### Verification update — Website 25
+Commit 152e5af7b10137aa2d3cae2947c379e675affca8 adds canonical footer regression assertions. CI run 49673309588, job 153002920464 completed successfully; logs inspected. All 48 headers, footers and shared frames pass, 2712 internal links, 40 common inquiry pages, 44 calculator checks, 313 inline scripts, 165 photo placements, 1010 questions, translation layout, Ask Tino policy checks and investment hub checks pass. Direct footer/frame checks also passed 192/192 across 48 pages. Browser visual QA and production deployment verification remain outstanding; maintenance gate unchanged.
