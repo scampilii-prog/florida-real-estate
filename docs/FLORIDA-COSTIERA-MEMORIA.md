@@ -737,3 +737,8 @@ Un único origen de header, footer, geometría y controles flotantes para todas 
 
 ## 68. FC-V2-015 — Validación visual Home
 15 diciembre 2026, segunda captura del usuario 17:26: franja blanca derecha desaparecida, línea dorada continua, contenido centrado. Usuario confirma «ahora si». Conservar geometría como referencia global. Componentes maestros header/footer creados y middleware de preview integrado; falta verificar footer y rutas interiores, retirar duplicaciones físicas con pruebas. Producción sin cambios.
+
+## 69. FC-V2-018 — Migración inicial a marco maestro
+- Middleware de Cloudflare en rama `fc-v2-clean-build` sustituye `<!-- FC-MASTER-HEADER -->` y `<!-- FC-MASTER-FOOTER -->` por `assets/fc-master-header.html` y `assets/fc-master-footer.html` en HTML de preview (excepto rutas private-preview y assets).
+- Migración ejecutada en Home, About, Contact, Buy, Sell, Communities, Search Properties, Questions, Buyers Guide, Sellers Guide, Guides, Calculators, Mortgage Calculator, Buyer Property Search, Buyer Title Financing, Closing Costs, Seller Closing Costs e Investment Center, además de otros archivos que pudo alcanzar el primer lote antes del límite de ejecución. Las páginas que no contienen ambas estructuras canónicas requieren auditoría y ajuste individual.
+- Importante: los marcadores no eliminan copias históricas del repositorio en todas las páginas; el middleware reemplaza el marco en respuesta HTTP del preview. La producción no ha sido modificada. Pendiente revisar preview tras deploy, comprobar header/footer en todas las rutas y migrar páginas restantes.
