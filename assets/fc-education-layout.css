@@ -93,3 +93,12 @@ body.fc-v2-frame>main.fc-education{--ed-ink:#173449;--ed-muted:#4a5d64;--ed-gold
 @media print{body:has(>main.fc-education){background:#fff}.fc-education~footer,.fc-site-header,.ed-breadcrumb,.ed-hero,.ed-guide,.ed-faq,.ed-next,.ed-related,.ed-sources,.ed-check-head>.ed-btn,.ed-check-bottom button,.ed-check-toggle>summary,.ed-progress{display:none!important}body.fc-v2-frame>main.fc-education{width:100%;padding:0}.ed-checklist{border:0;background:#fff;padding:0}.ed-check-toggle{border:0}.ed-check-grid{display:grid!important;grid-template-columns:1fr;break-inside:avoid}.ed-check-grid fieldset{break-inside:avoid}}
 .fc-education:not(.ed-enhanced) .ed-stages,.fc-education:not(.ed-enhanced) .ed-stage-head>span{display:none}
 .ed-room-label{color:#173449;font-weight:700}
+
+/* Avoid the automatically inserted duplicate context navigation only on these guides. */
+.fc-education .sc-context-nav{display:none!important}
+.ed-hero figure{min-height:250px;max-height:none;position:relative}
+.ed-hero figure img{position:absolute;inset:0}
+.fc-education[data-guide="buyer"] .ed-hero figure img{object-position:50% 18%}
+.ed-action .ed-why{margin-top:auto;padding-top:8px}
+.ed-action>p:not(.ed-why){margin-bottom:12px}
+@media(max-width:680px){.ed-hero figure{min-height:0;aspect-ratio:2/1}.ed-action .ed-why{margin-top:0}.ed-action>p:not(.ed-why){margin-bottom:10px}}
