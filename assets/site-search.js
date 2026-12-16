@@ -27,7 +27,7 @@
    panel.innerHTML='<button id="fc-site-search-close" type="button" aria-label="Close search">×</button><h2 id="fc-site-search-heading">Explore Florida Costiera</h2><label for="fc-site-search-input">What would you like to find?</label><input id="fc-site-search-input" type="search" placeholder="Try Venice, closing costs or new construction" autocomplete="off"><p id="fc-site-search-status" role="status" aria-live="polite"></p><div id="fc-site-search-results"></div><nav aria-label="Search shortcuts"><a href="/search-properties">Search properties →</a><a href="/site-map">View Site Map →</a></nav>';
    document.body.appendChild(panel);input=panel.querySelector('input');list=panel.querySelector('#fc-site-search-results');status=panel.querySelector('#fc-site-search-status');
    panel.querySelector('button').addEventListener('click',close);panel.addEventListener('cancel',function(e){e.preventDefault();close()});panel.addEventListener('click',function(e){if(e.target===panel){var r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});input.addEventListener('input',render);
-   indexPromise=fetch('/assets/site-search-index.json').then(function(r){if(!r.ok)throw Error('Search index unavailable');return r.json()});indexPromise.catch(function(){status.textContent='Please use the property search or Site Map below.'});
+   indexPromise=fetch('/assets/site-search-index.json?v=20261216-release2').then(function(r){if(!r.ok)throw Error('Search index unavailable');return r.json()});indexPromise.catch(function(){status.textContent='Please use the property search or Site Map below.'});
   }
   if(!panel.open)panel.showModal();render();input.focus();
  }

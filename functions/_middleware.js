@@ -16,7 +16,7 @@ export async function onRequest(context){
   if(h.ok&&f.ok){
    const [header,footer]=await Promise.all([h.text(),f.text()]);headers.delete('content-length');headers.delete('etag');
    const source=await response.text();
-   const output=source.replace(/<!-- FC-MASTER-HEADER -->|<header\b[^>]*class="[^"]*\bfc-site-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/i,()=>header.trim()).replace(/<!-- FC-MASTER-FOOTER -->|<footer\b[^>]*class="[^"]*\b(?:sc-unified-footer|sc-cc-footer)\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i,()=>footer.trim());
+   const output=source.replace(/(assets\/page-layout\.css)(?:\?[^"'\s<>]*)?/g,'$1?v=20261216-release2').replace(/(assets\/language-dropdown\.js)(?:\?[^"'\s<>]*)?/g,'$1?v=20261216-release2').replace(/<!-- FC-MASTER-HEADER -->|<header\b[^>]*class="[^"]*\bfc-site-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/i,()=>header.trim()).replace(/<!-- FC-MASTER-FOOTER -->|<footer\b[^>]*class="[^"]*\b(?:sc-unified-footer|sc-cc-footer)\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i,()=>footer.trim());
    return new Response(output,{status:response.status,headers});
   }
  }

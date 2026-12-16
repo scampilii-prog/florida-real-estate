@@ -36,7 +36,7 @@ jobs:
                   await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded',timeout:15000});
                   const result = await page.evaluate(() => {
                     const h=document.querySelector('header'), f=document.querySelector('footer.sc-unified-footer'), m=document.querySelector('main');
-                    return {header:!!h&&h.getBoundingClientRect().height>0,footer:!!f&&f.getBoundingClientRect().height>0,main:!!m&&m.getBoundingClientRect().width>0,overflow:document.documentElement.scrollWidth-innerWidth};
+                    return {header:!!h&&h.getBoundingClientRect().height>0,footer:!!f&&f.getBoundingClientRect().height>0,main:!!m&&m.getBoundingClientRect().width>0,footerGrid:getComputedStyle(f.querySelector('.sc-uf-grid')).display==='grid',overflow:document.documentElement.scrollWidth-innerWidth};
                   });
                   console.log(width,file,JSON.stringify(result));
                   if(result.overflow>2) console.log('Overflow internals',JSON.stringify(await page.evaluate(()=>Array.from(document.querySelectorAll('html,body,body *')).filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),scroll:e.scrollWidth,client:e.clientWidth,overflow:getComputedStyle(e).overflowX})).sort((a,b)=>(b.scroll-b.client)-(a.scroll-a.client)).slice(0,25))));
@@ -46,13 +46,14 @@ jobs:
                     const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect();if(b.right>innerWidth+2)out.push({text:n.textContent.slice(0,120),parent:n.parentElement.tagName,right:b.right});}
                     const s=document.createElement('style');s.textContent='main::before,main::after,main *::before,main *::after{content:none!important}';document.head.append(s);out.push({pseudoDisabled:document.documentElement.scrollWidth});s.remove();return out;
                   })));
-                  if(!result.header||!result.footer||!result.main||result.overflow>2) failures.push([width,file,result]);
+                  if(!result.header||!result.footer||!result.main||!result.footerGrid||result.overflow>2) failures.push([width,file,result]);
                   if(['prepare-your-home-for-sale.html','buyer-education.html'].includes(file)){
                     const open=page.getByRole('button',{name:'Open checklist',exact:true});await open.click();const modal=page.locator('.ed-check-dialog');if(!(await modal.isVisible()))throw Error('checklist did not open');await page.locator('[data-task="1"]').check();if((await page.locator('[data-count]').textContent())!=='1')throw Error('checklist count');await page.locator('[data-task="1"]').uncheck();await page.getByRole('button',{name:'Done',exact:true}).click();if(await modal.isVisible())throw Error('checklist did not close');
                     await page.getByRole('tab').nth(1).click();if(!(await page.locator('#panel-1').isVisible()))throw Error('guide tab did not display');
                   }
                   if(file==='questions.html'){await page.waitForFunction(()=>document.querySelector('#qaCategories')?.children.length>0);}
                   if(['index.html','about.html','search-properties.html','prepare-your-home-for-sale.html','buyer-education.html','questions.html','sellers-guide.html','buy.html','sell.html','calculators.html'].includes(file)) await page.screenshot({path:'/tmp/fc-screenshots/'+width+'-'+file+'.png',fullPage:true,timeout:15000});
+                  else if(width===1440) await page.screenshot({path:'/tmp/fc-screenshots/desktop-'+file+'.png',fullPage:false,timeout:15000});
                 } catch(e) { failures.push([width,file,String(e)]); }
               }
               await page.close();
