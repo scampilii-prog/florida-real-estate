@@ -30,3 +30,35 @@
 .fc-idx-map-page .fc-idx-actions a{background:#fff;color:#23485e;border-color:#cfdae2;border-radius:6px}
 .fc-idx-map-page .fc-idx-actions a:hover{background:#eff4f7;border-color:#9eafb9}
 @media(max-width:600px){.fc-idx-map-page main.fc-page-container{padding-top:18px!important}.fc-idx-map-page #property-search{padding:12px!important;border-radius:10px!important}.fc-idx-map-page .fc-idx-search iframe{height:950px;border-radius:6px}.fc-idx-map-page .fc-idx-page-toolbar{padding:6px 2px 14px}.fc-idx-map-page .fc-idx-actions a{min-height:44px}}
+
+/* Florida Costiera — wider, consistent property-search cards (model: New Construction) */
+.fc-idx-hero-grid{
+  grid-template-columns:minmax(0,.9fr) minmax(390px,1.1fr)!important;
+  gap:clamp(26px,3.5vw,48px)!important;
+  align-items:center!important;
+}
+.fc-idx-hero .fc-idx-hero-card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  padding:clamp(25px,2.6vw,34px)!important;
+  box-sizing:border-box!important;
+}
+.fc-idx-home-layout{
+  grid-template-columns:minmax(0,1fr) minmax(400px,1fr)!important;
+  gap:clamp(28px,3.5vw,48px)!important;
+}
+.fc-idx-home-card{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  padding:clamp(26px,2.8vw,36px)!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:1000px){
+  .fc-idx-hero-grid,.fc-idx-home-layout{grid-template-columns:minmax(0,1fr)!important}
+  .fc-idx-hero .fc-idx-hero-card,.fc-idx-home-card{max-width:680px!important}
+}
+@media(max-width:600px){
+  .fc-idx-hero .fc-idx-hero-card,.fc-idx-home-card{padding:22px!important}
+}
