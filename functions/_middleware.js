@@ -7,6 +7,10 @@ export async function onRequest(context){
  const production=['floridacostiera.com','www.floridacostiera.com'].includes(url.hostname);
  const preview=url.hostname==='florida-real-estate.pages.dev'||url.hostname.endsWith('.florida-real-estate.pages.dev');
  if(path===property||path===property+'.html'||path===property+'/')return context.next();
+ // Repository documentation, debugging data and unused historical demos are not public website content.
+ let decoded;try{decoded=decodeURIComponent(path)}catch{return new Response('Not found',{status:404})}
+ const restricted=/^\/(?:private-preview|docs|scripts|functions|\.github|\.git)(?:\/|$)/i.test(decoded)||/^\/[^/]+\.(?:md|txt|zip|lock)$/i.test(decoded)||/^\/(?:_routes\.json|_redirects|_headers|package(?:-lock)?\.json|ask-tino-preview(?:\.html)?|calculators_seis_funcionales_footer_aprobado(?:\.html)?|Florida-Closing-Timeline-OFFLINE(?:\.html)?)(?:\/|$)/i.test(decoded);
+ if(restricted)return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
  if(!(preview||(production&&PUBLIC_LAUNCH)))return new Response(page,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Retry-After':'3600'}});
  const response=await context.next(),headers=new Headers(response.headers);
  const privateOrInternal=/^\/(?:private-preview|docs|scripts|\.github)(?:\/|$)/.test(path)||/\b(?:ask-tino-preview|calculators_seis|Florida-Closing-Timeline-OFFLINE)\b/i.test(path);
@@ -16,7 +20,7 @@ export async function onRequest(context){
   if(h.ok&&f.ok){
    const [header,footer]=await Promise.all([h.text(),f.text()]);headers.delete('content-length');headers.delete('etag');
    const source=await response.text();
-   const output=source.replace(/(assets\/page-layout\.css)(?:\?[^"'\s<>]*)?/g,'$1?v=20261216-release2').replace(/(assets\/language-dropdown\.js)(?:\?[^"'\s<>]*)?/g,'$1?v=20261216-release2').replace(/<!-- FC-MASTER-HEADER -->|<header\b[^>]*class="[^"]*\bfc-site-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/i,()=>header.trim()).replace(/<!-- FC-MASTER-FOOTER -->|<footer\b[^>]*class="[^"]*\b(?:sc-unified-footer|sc-cc-footer)\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i,()=>footer.trim());
+   const output=source.replace(/(assets\/page-layout\.css)(?:\?[^"'\s<>]*)?/g,'$1?v=20261216-release3').replace(/(assets\/language-dropdown\.js)(?:\?[^"'\s<>]*)?/g,'$1?v=20261216-release3').replace(/<!-- FC-MASTER-HEADER -->|<header\b[^>]*class="[^"]*\bfc-site-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/i,()=>header.trim()).replace(/<!-- FC-MASTER-FOOTER -->|<footer\b[^>]*class="[^"]*\b(?:sc-unified-footer|sc-cc-footer)\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i,()=>footer.trim());
    return new Response(output,{status:response.status,headers});
   }
  }

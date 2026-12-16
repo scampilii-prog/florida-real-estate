@@ -21,3 +21,6 @@ jobs:
           node-version: '22'
       - name: Verify website structure, links, anchors, and Ask Tino wiring
         run: node scripts/check-website14.mjs
+
+      - name: Verify privacy notices and sensitive-input handling
+        run: node scripts/check-privacy-notices.mjs
