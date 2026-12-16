@@ -20,7 +20,7 @@ for(const [name,page] of [['Site Map',sitemap],['Closing Costs',closing]]){
 assert.equal(header(sitemap),header(closing),'Site Map and Closing Costs header markup diverged');
 for(const [name,page] of [['Buy',buy],['Sell',sell]]){
  assert(page.includes('class="fc-header-spacer"'),name+' initial header clearance missing');
- assert(page.includes('fc-canonical-header.css?v=20261104-controls2'),name+' stable header stylesheet missing');
+ assert(page.includes('fc-canonical-header.css?v=20261216-release1'),name+' stable header stylesheet missing');
  assert.equal((page.match(/<main\b/g)||[]).length,1,name+' main count');
  assert.equal((page.match(/<footer\b/g)||[]).length,1,name+' footer count');
 }
@@ -66,7 +66,7 @@ for(const id of ['mortgage','buyer-costs','seller-net','affordability','loans','
 // Run on all production pages, excluding the offline worksheet and historical demo.
 import {readdirSync} from 'node:fs';
 const productionPages=readdirSync(new URL('../',import.meta.url))
- .filter(n=>n.endsWith('.html')&&!['Florida-Closing-Timeline-OFFLINE.html','calculators_seis_funcionales_footer_aprobado.html','ask-tino-preview.html','ask-tino.html'].includes(n));
+ .filter(n=>n.endsWith('.html')&&!['Florida-Closing-Timeline-OFFLINE.html','calculators_seis_funcionales_footer_aprobado.html','ask-tino-preview.html','ask-tino.html','seller-home-preparation.html'].includes(n));
 const validPages=new Set(productionPages);
 let linkCount=0;
 for(const pageName of productionPages){

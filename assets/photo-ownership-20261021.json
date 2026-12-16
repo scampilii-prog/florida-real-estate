@@ -2782,5 +2782,37 @@
     ],
     "page": "buy.html",
     "slot": "content-1"
+  },
+  {
+    "page": "prepare-your-home-for-sale.html",
+    "slot": "seller-living",
+    "file": "images/fc-guide-seller-living.webp",
+    "source": "Original illustrated staged living room",
+    "author": "Florida Costiera / AI-generated illustration",
+    "license": "Original generated illustration for Florida Costiera"
+  },
+  {
+    "page": "prepare-your-home-for-sale.html",
+    "slot": "seller-kitchen",
+    "file": "images/fc-guide-seller-kitchen.webp",
+    "source": "Original illustrated clean kitchen",
+    "author": "Florida Costiera / AI-generated illustration",
+    "license": "Original generated illustration for Florida Costiera"
+  },
+  {
+    "page": "buyer-education.html",
+    "slot": "buyer-tour",
+    "file": "images/fc-guide-buyer-tour.webp",
+    "source": "Original illustrated buyer tour",
+    "author": "Florida Costiera / AI-generated illustration",
+    "license": "Original generated illustration for Florida Costiera"
+  },
+  {
+    "page": "buyer-education.html",
+    "slot": "buyer-inspection",
+    "file": "images/fc-guide-buyer-inspection.webp",
+    "source": "Original illustrated HVAC inspection",
+    "author": "Florida Costiera / AI-generated illustration",
+    "license": "Original generated illustration for Florida Costiera"
   }
 ]

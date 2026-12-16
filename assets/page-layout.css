@@ -1,3 +1,4 @@
+@import url("./fc-canonical-footer.css?v=20261216-release1");
 /* Shared page geometry. Keep widths here, and presentation in component styles. */
 :root{--fc-page-max:1220px;--fc-page-gutter:24px}
 @media(max-width:720px){:root{--fc-page-gutter:16px}}

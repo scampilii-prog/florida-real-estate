@@ -1,10 +1,12 @@
 name: Florida Costiera structural QA
 on:
   push:
-    branches: [main]
+    branches: [main, fc-v2-clean-build]
     paths:
       - '*.html'
       - 'scripts/**'
+      - 'assets/**'
+      - 'functions/**'
       - '.github/workflows/florida-costiera-qa.yml'
   workflow_dispatch:
 permissions:

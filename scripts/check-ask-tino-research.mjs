@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {selectSources,consultSource,researchReply} from '../functions/api/ask-tino-research.js';
 import index from '../functions/api/ask-tino-index.js';
-assert.equal(index.length,48);
+assert.equal(index.length,50);
 assert.equal(selectSources('City Hall Englewood').length,2);
 assert(selectSources('ayuntamiento Rotonda West')[0][0].includes('Charlotte'));
 assert.equal(selectSources('municipio Boca Grande').length,2);
