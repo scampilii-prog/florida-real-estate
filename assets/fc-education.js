@@ -25,15 +25,15 @@ let initial=panels.findIndex(p=>('#'+p.id)===location.hash);
 const legacy=location.hash.match(/^#topic-(\d+)$/);
 if(legacy){const map=guide.dataset.guide==='seller'?[0,0,1,1,1,1,2,2,3]:[0,0,1,2,2,0,3,3,3];initial=map[Number(legacy[1])-1]??0;}
 select(initial<0?0:initial);
-if(location.hash==='#checklist')guide.querySelector('.ed-check-toggle').open=true;
 const tasks=[...guide.querySelectorAll('[data-task]')],key='fc-guide-checks-v4-'+guide.dataset.guide;
 let persist=true;
 try{const saved=JSON.parse(localStorage.getItem(key)||'[]'); if(Array.isArray(saved))tasks.forEach(t=>t.checked=saved.includes(t.dataset.task));}
 catch(e){persist=false;}
-const progress=guide.querySelector('progress'),count=guide.querySelector('[data-count]'),percent=guide.querySelector('[data-percent]'),note=guide.querySelector('[data-save-note]');
+const dialog=guide.querySelector('.ed-check-dialog'),openButton=guide.querySelector('[data-open-checklist]'),inlineStatus=guide.querySelector('[data-inline-status]'),inlineCount=guide.querySelector('[data-inline-count]'),count=guide.querySelector('[data-count]'),note=guide.querySelector('[data-save-note]');
+if(typeof dialog.showModal==='function'){openButton.hidden=false;inlineStatus.hidden=false;openButton.addEventListener('click',()=>dialog.showModal());dialog.addEventListener('close',()=>openButton.focus());}
 function update(save){
  const selected=tasks.filter(t=>t.checked).map(t=>t.dataset.task);
- progress.value=selected.length;count.textContent=selected.length;percent.textContent=Math.round(selected.length/tasks.length*100)+'%';
+ count.textContent=selected.length;inlineCount.textContent=selected.length;
  if(save&&persist){try{localStorage.setItem(key,JSON.stringify(selected));}catch(e){persist=false;}}
  if(!persist)note.textContent='Progress is available for this visit only. Download the PDF for your own copy.';
 }
