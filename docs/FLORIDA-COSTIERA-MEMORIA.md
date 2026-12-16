@@ -791,3 +791,8 @@ Commit 152e5af7b10137aa2d3cae2947c379e675affca8 adds canonical footer regression
 - Guías prácticas de vendedores y compradores: pestañas, FAQ, checklist compacto en diálogo, PDF descargable; guías generales más compactas, títulos con contraste, y pie común. Ask Tino y buscador global probados manualmente en el preview con consultas de ejemplo.
 - Sin IDX directo de Stellar MLS: recursos honestos de OneHome y enlaces autorizados, sin extracción de datos MLS. No prometer resultados de búsqueda o indexación en Google.
 - Activación pública autorizada por Tino; middleware mantiene noindex en previews, conserva el enlace de Kneeland y bloquea archivos internos. Prueba local del middleware con dominio, preview, API, PDF, ruta de propiedad y rutas restringidas: aprobada. Verificación final del dominio tras despliegue pendiente de ejecución.
+
+- Verificación de publicación: portada, Seller y Buyer en dominio principal; lista Seller de 18, ambos enlaces PDF, página 12198 Kneeland (36 img, noindex), sitemap con 49 URLs, encabezado index/follow comprobados en navegador. Rama de preview alineada con main.
+
+## Búsqueda por ubicación directa en Home — 16 diciembre 2026
+Petición de Tino: no navegar a otra página para mostrar el selector; incorporar un panel elegante semitransparente sobre la fotografía original desde el inicio. Unificar Home y Search Properties, conservar enlaces autorizados de 10 colecciones existentes en 8 grupos de localidades, distinguir sale/rent solo cuando existen enlaces separados, ofrecer búsqueda pública de Stellar MLS y enlace a comunidades. No hay IDX directo. Pruebas previstas: apariencia desktop/móvil, selector visible y handoff a OneHome simulado sin enviar datos personales. Pendiente revisión de preview y despliegue final.

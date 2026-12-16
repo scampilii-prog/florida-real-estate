@@ -1,0 +1,2 @@
+/* The same validated public OneHome collections populate the two on-page search forms. */
+(()=>{'use strict';document.querySelectorAll('[data-fc-location-search]').forEach(form=>{form.addEventListener('submit',event=>{const select=form.querySelector('select');if(!select||!select.value)return;let destination;try{destination=new URL(select.value)}catch{return}if(destination.protocol!=='https:'||destination.hostname!=='portal.onehome.com')return;event.preventDefault();window.location.assign(destination.href);});});})();

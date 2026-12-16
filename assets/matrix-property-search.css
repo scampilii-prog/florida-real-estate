@@ -62,3 +62,26 @@
 @media(max-width:600px){
   .fc-idx-hero .fc-idx-hero-card,.fc-idx-home-card{padding:22px!important}
 }
+
+/* Direct search on the home and search-page heroes. Dark glass keeps the original photograph visible. */
+html body .home-hero .fc-location-search-card,html body .fc-idx-hero.fc-page-hero .fc-location-search-card{
+  background:rgba(12,36,53,.72)!important;color:#fff!important;border:1px solid rgba(245,221,180,.65)!important;border-top:2px solid #d7b77f!important;border-radius:12px!important;
+  padding:clamp(20px,2.4vw,30px)!important;box-shadow:0 14px 36px rgba(2,20,32,.24)!important;
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);max-width:530px!important;justify-self:end;box-sizing:border-box;
+}
+html body .home-hero .fc-location-search-card h2,html body .fc-idx-hero.fc-page-hero .fc-location-search-card h2{font:650 clamp(23px,2.35vw,32px)/1.2 Manrope,Arial,sans-serif!important;color:#fff!important;-webkit-text-fill-color:#fff!important;max-width:none!important;letter-spacing:-.035em!important;text-shadow:none!important;margin:0 0 20px!important}
+html body .home-hero .fc-location-search-card .fc-idx-kicker,html body .fc-idx-hero.fc-page-hero .fc-location-search-card .fc-idx-kicker{color:#f1d49e!important;-webkit-text-fill-color:#f1d49e!important;font:700 11px/1.4 Manrope,Arial,sans-serif!important;letter-spacing:.14em!important;margin:0 0 8px!important}
+html body .fc-location-search-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+html body .fc-location-search-form label{display:block;color:#f8f6f1;font:700 13px/1.4 Manrope,Arial,sans-serif}
+html body .fc-location-search-form select{width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:11px 35px 11px 13px;border:1px solid rgba(239,226,201,.75);border-radius:6px;background-color:rgba(255,255,255,.94);color:#153449;font:650 14px/1.4 Manrope,Arial,sans-serif;cursor:pointer;text-overflow:ellipsis}
+html body .fc-location-search-form select option{background:#fff;color:#153449}
+html body .fc-location-search-form button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;border:1px solid #f0d09b;border-radius:6px;background:#d6b278;color:#102c40;font:800 14px/1.35 Manrope,Arial,sans-serif;padding:10px 13px;cursor:pointer;margin:3px 0 0;box-shadow:0 3px 10px #102b4322}
+html body .fc-location-search-form button:hover{background:#e9ca96}
+html body .fc-location-search-card :is(button,select,a):focus-visible{outline:3px solid #f3d89e!important;outline-offset:3px!important}
+html body .home-hero .fc-location-search-card .fc-location-note,html body .fc-idx-hero.fc-page-hero .fc-location-search-card .fc-location-note{font:400 12px/1.5 Manrope,Arial,sans-serif!important;color:#e3eaf0!important;-webkit-text-fill-color:#e3eaf0!important;padding:0!important;margin:11px 0 0!important;text-shadow:none!important}
+html body .fc-location-search-card .fc-location-links{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px solid rgba(231,215,187,.28)}
+html body .home-hero .fc-location-search-card .fc-location-links a,html body .fc-idx-hero.fc-page-hero .fc-location-search-card .fc-location-links a{display:inline-flex!important;align-items:center!important;gap:5px;width:auto!important;min-height:25px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#f1d49e!important;-webkit-text-fill-color:#f1d49e!important;font:700 12px/1.4 Manrope,Arial,sans-serif!important;text-decoration:underline!important;text-underline-offset:3px!important;text-align:left!important}
+html body .fc-location-search-card .fc-location-links a:hover{color:white!important}
+html body .fc-idx-hero#property-search{scroll-margin-top:110px}
+@media(max-width:1000px){html body .home-hero .fc-location-search-card,html body .fc-idx-hero.fc-page-hero .fc-location-search-card{justify-self:start;max-width:620px!important}}
+@media(max-width:600px){html body .home-hero .fc-location-search-card,html body .fc-idx-hero.fc-page-hero .fc-location-search-card{padding:18px!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}html body .home-hero .fc-location-search-card h2,html body .fc-idx-hero.fc-page-hero .fc-location-search-card h2{margin-bottom:15px!important}html body .fc-location-search-form select{font-size:16px}}
