@@ -1,0 +1,14 @@
+/* Shared educational guide layout */
+body.fc-v2-frame>main.fc-education{max-width:1190px!important;width:100%;margin:0 auto!important;padding:116px 24px 38px!important;box-sizing:border-box}
+.fc-education>h1{font-size:clamp(30px,3.5vw,44px)!important;letter-spacing:-.035em;margin:4px 0 8px!important}
+.fc-education>p{margin:8px 0}
+.fc-education>nav{gap:6px!important;margin:16px 0 20px!important}
+.fc-education>nav a{font-size:12px!important;padding:6px 10px!important}
+.fc-education .fc-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:0;border-top:1px solid #c6a46c}
+.fc-education .fc-topic-grid article{background:transparent;border:0;border-bottom:1px solid #dce4e8;border-radius:0;padding:18px 0;margin:0;scroll-margin-top:110px;min-width:0}
+.fc-education .fc-topic-grid h2{font-size:20px;line-height:1.35;margin:0 0 7px;color:#102b43}
+.fc-education .fc-topic-grid p{font-size:15px;line-height:1.65;margin:6px 0}
+.fc-education .fc-topic-grid .avoid{font-size:13px}
+.fc-education>section{margin-block:18px!important}
+@media(max-width:700px){body.fc-v2-frame>main.fc-education{padding:105px 18px 28px!important}.fc-education .fc-topic-grid{grid-template-columns:1fr}.fc-education .fc-topic-grid article{padding:14px 0}}
+@media print{body.fc-v2-frame>main.fc-education{padding:0!important}.fc-education .fc-topic-grid{display:none!important}}
