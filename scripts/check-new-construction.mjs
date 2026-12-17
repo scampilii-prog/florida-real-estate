@@ -1,41 +1,34 @@
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const html=read('new-construction.html');
-const base='https://www.showingnew.com/sabatinocampilii3';
-const locations=JSON.parse(read('assets/new-construction-locations.json'));
-assert(!/realtor\.com/i.test(html),'New-construction search must not send visitors to Realtor.com');
-assert(!/<iframe\b/i.test(html),'Search must remain a native form');
-assert.equal(locations.cities.length,9);assert.equal(locations.zipCodes.length,16);
-for(const place of [...locations.cities,...locations.zipCodes]){
- const anchor=[...html.matchAll(/<a\b[^>]*>/g)].map(m=>m[0]).find(a=>a.includes('href="'+place.url+'"'));
- assert(anchor,place.url+' missing');assert(anchor.includes('target="_self"'));assert(anchor.includes('data-fc-same-tab'));
+const source=JSON.parse(read('assets/new-construction-locations.json'));
+const approved=u=>{const x=new URL(u);return x.protocol==='https:'&&x.hostname==='www.stellarmls.com'&&x.pathname.startsWith('/homes-for-sale/')&&x.searchParams.get('referrer')==='278015732';};
+assert.equal(source.cities.length,9);assert.equal(source.zipCodes.length,16);
+for(const x of [...source.cities,...source.zipCodes]){
+ assert(approved(x.url),x.url);
+ const anchor=[...html.matchAll(/<a\b[^>]*>/g)].map(m=>m[0]).find(a=>a.includes('href="'+x.url+'"'));
+ assert(anchor,x.url+' missing');assert(anchor.includes('target="_self"'));assert(anchor.includes('data-fc-same-tab'));
 }
-const form=html.match(/<form\b[^>]*id="nc-quick-form"[^>]*>/)?.[0];
-assert(form?.includes('action="'+base+'/home/redirecttoresultspage"'));assert(form.includes('method="post"'));assert(form.includes('target="_self"'));
-for(const name of ['SearchText','QuickMoveIn','PriceLow','PriceHigh','BedRooms','Bathrooms','SqFtLow'])assert(html.includes('name="'+name+'"'),'Missing provider field '+name);
-assert(/src="assets\/language-dropdown\.js\?v=[^"\s]+"/.test(html),'Shared navigation must have a versioned script URL');
-// The advisory must respect an explicit same-tab target, including dynamically added links.
+assert(!/<iframe\b/i.test(html),'Search should direct visitors to Stellar MLS, not embed it');
+assert.match(html,/<form\b[^>]*id="nc-quick-form"[^>]*data-fc-location-search/);
+assert.match(html,/<select id="nc-quick-location" required>/);
+assert.equal((html.match(/<option value="https:\/\/www\.stellarmls\.com\//g)||[]).length,25);
+for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
+ const page=read(p);
+ assert(!/https?:\/\/[^"'\s<>]*(?:onehome\.com|showingnew\.com|matrix\.miami|matrix\.miamire|miamirealtors\.com)/i.test(page),p+' contains a legacy property search link');
+}
 const shared=read('assets/language-dropdown.js');
 const fn=shared.match(/function qualifies\(a\)\{[\s\S]*?return \/\^https\?:\$\/[\s\S]*?;\}/)?.[0];assert(fn);
 const qualifies=vm.runInNewContext('('+fn+')',{location:{href:'https://floridacostiera.com/new-construction',hostname:'floridacostiera.com'},URL});
 const anchor=(href,attributes={})=>({href,get target(){return attributes.target??''},set target(value){attributes.target=value},hasAttribute:k=>k in attributes,getAttribute:k=>attributes[k]??null,setAttribute:(k,v)=>{attributes[k]=v},removeAttribute:k=>{delete attributes[k]}});
-assert.equal(qualifies(anchor(base,{target:'_self'})),false);
-assert.equal(qualifies(anchor(base,{'data-fc-same-tab':''})),false);
-assert.equal(qualifies(anchor('https://example.com/')),true);
-for(const href of [base,'https://portal.onehome.com/en-US/share/3145775w80451']){
- const link=anchor(href,{target:'_blank','data-fc-external':'','aria-description':'External website'});
- assert.equal(qualifies(link),false);
- assert.equal(link.target,'_self');
- assert(link.hasAttribute('data-fc-same-tab'));
- assert(!link.hasAttribute('data-fc-external'));
- assert(!link.hasAttribute('aria-description'));
-}
-assert.equal(qualifies(anchor('https://onehome.com.example.com/')),true);
-// Valid searches retain the native submission and therefore native Back navigation.
-const elements={};for(const id of ['nc-quick-form','nc-min-price','nc-max-price','nc-search-error'])elements[id]={value:'',hidden:true,listeners:{},addEventListener(name,fn){this.listeners[name]=fn},setCustomValidity(text){this.validationMessage=text},reportValidity(){this.reported=true}};
-vm.runInNewContext(read('assets/new-construction-search.js'),{document:{getElementById:id=>elements[id]}});
-let prevented=false;elements['nc-min-price'].value='700000';elements['nc-max-price'].value='300000';elements['nc-quick-form'].listeners.submit({preventDefault(){prevented=true}});assert(prevented);assert(!elements['nc-search-error'].hidden);
-prevented=false;elements['nc-max-price'].value='900000';elements['nc-quick-form'].listeners.submit({preventDefault(){prevented=true}});assert(!prevented);assert(elements['nc-search-error'].hidden);assert.equal(elements['nc-quick-form'].target,'_self');
-console.log('ShowingNew: 9 city and 16 ZIP links, native filtered search, same-tab navigation and price validation passed.');
+const link=anchor(source.cities[0].url,{target:'_blank','data-fc-external':'','aria-description':'External website'});
+assert.equal(qualifies(link),false);assert.equal(link.target,'_self');assert(link.hasAttribute('data-fc-same-tab'));assert(!link.hasAttribute('data-fc-external'));assert(!link.hasAttribute('aria-description'));
+assert.equal(qualifies(anchor('https://stellarmls.com.example.com/')),true);
+let selected='',handler,assigned='',prevented=false;
+const form={querySelector:()=>({value:selected}),addEventListener:(name,fn)=>{assert.equal(name,'submit');handler=fn}};
+vm.runInNewContext(read('assets/fc-location-search.js'),{document:{querySelectorAll:()=>[form]},window:{location:{assign:u=>assigned=u}}});
+for(const entry of [...source.cities,...source.zipCodes]){selected=entry.url;handler({preventDefault(){prevented=true}});assert(prevented);assert.equal(assigned,entry.url)}
+for(const value of ['https://portal.onehome.com/','https://stellarmls.com.example.com/','https://www.stellarmls.com/homes-for-sale/33903?referrer=123','']){selected=value;assigned='';handler({preventDefault(){}});assert.equal(assigned,'','Unapproved destination '+value)}
+console.log('Stellar MLS: 9 city/community and 16 ZIP links, safe same-tab search and no legacy provider links on public pages verified.');
