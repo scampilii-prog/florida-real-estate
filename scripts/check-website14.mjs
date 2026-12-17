@@ -67,7 +67,14 @@ for(const id of ['mortgage','buyer-costs','seller-net','affordability','loans','
 import {readdirSync} from 'node:fs';
 const productionPages=readdirSync(new URL('../',import.meta.url))
  .filter(n=>n.endsWith('.html')&&!['Florida-Closing-Timeline-OFFLINE.html','calculators_seis_funcionales_footer_aprobado.html','ask-tino-preview.html','ask-tino.html','seller-home-preparation.html'].includes(n));
-const validPages=new Set(productionPages);
+// The featured property is intentionally noindex and outside the public sitemap.
+const propertyPage='private-preview/12198-kneeland-terrace.html';
+const property=read(propertyPage);
+assert(property.includes('12198 Kneeland Terrace'),'Featured listing missing');
+assert.equal(header(property),header(home),'Featured listing header must match Home');
+assert(property.includes('class="sc-unified-footer"'),'Featured listing footer must use shared shell');
+assert(/noindex\s*,\s*nofollow/i.test(property),'Featured listing indexing policy unexpectedly changed');
+const validPages=new Set([...productionPages,propertyPage]);
 let linkCount=0;
 for(const pageName of productionPages){
  const page=read(pageName);
