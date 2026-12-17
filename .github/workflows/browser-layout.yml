@@ -56,18 +56,24 @@ jobs:
                   if(await page.locator('.fc-dark-photo-hero').count()){const color=await page.locator('.fc-dark-photo-hero h1').evaluate(el=>getComputedStyle(el).color);if(color!=='rgb(255, 255, 255)')throw Error('Unreadable dark hero title: '+color);}
                   await page.evaluate(()=>scrollTo(0,0));
                   if(['index.html','search-properties.html'].includes(file)){
-                    const card=page.locator('.fc-location-search-card');const select=card.locator('select');
-                    if(!(await card.isVisible())||!(await select.isVisible())||await select.locator('option').count()!==12)throw Error('missing direct community selector or collection');
+                    const card=page.locator('.fc-location-search-card');const select=card.locator('[data-fc-search-field="city"] select');const zip=card.locator('[data-fc-search-field="zip"] select');
+                    if(!(await card.isVisible())||!(await select.isVisible())||await select.locator('option').count()!==13)throw Error('missing direct community selector or collection');
                     const bg=await card.evaluate(el=>getComputedStyle(el).backgroundColor);
                     if(!bg.startsWith('rgba(')||parseFloat(bg.split(',').at(-1))>=1)throw Error('search card not transparent: '+bg);
                     const destinations=await select.locator('option[value]:not([value=""])').evaluateAll(els=>els.map(e=>e.value));
                     if(!destinations.every(url=>new URL(url).hostname==='www.stellarmls.com'&&new URL(url).searchParams.get('referrer')==='278015732'))throw Error('invalid property collection');
-                    if(new Set(destinations).size!==11)throw Error('duplicate location link'); const selected=destinations[0];await page.route('https://www.stellarmls.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>Stellar MLS handoff test</h1>'}));
+                    if(new Set(destinations).size!==12||!destinations.includes('https://www.stellarmls.com/homes-for-sale/port-charlotte-fl?referrer=278015732'))throw Error('missing Port Charlotte or duplicate location link');
+                    const selected=destinations[1];await page.route('https://www.stellarmls.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>Stellar MLS handoff test</h1>'}));
+                    await card.locator('label.fc-search-mode').filter({hasText:'ZIP Code'}).click();
+                    if(!(await zip.isVisible())||!(await select.isDisabled())||await zip.locator('option').count()!==33)throw Error('ZIP mode failed');
+                    await zip.selectOption('https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732');await Promise.all([page.waitForURL('https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732'),card.getByRole('button',{name:'Search Properties'}).click()]);
+                    if(!(await page.getByRole('heading',{name:'Stellar MLS handoff test'}).isVisible()))throw Error('ZIP search not routed');
+                    await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});
                     await select.selectOption(selected);await Promise.all([page.waitForURL(selected),card.getByRole('button',{name:'Search Properties'}).click()]);
                     if(!(await page.getByRole('heading',{name:'Stellar MLS handoff test'}).isVisible()))throw Error('community search not routed');
                     await page.unroute('https://www.stellarmls.com/**');await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});
                   }
-                  if(file==='questions.html'){await page.waitForFunction(()=>document.querySelector('#qaCategories')?.children.length>0);}
+                  if(file==='questions.html'){await page.waitForFunction(()=>document.querySelector('#qaCategories')?.children.length>0);await page.locator('.qa-coast-link').click();await page.waitForFunction(()=>{const card=document.querySelector('#coast-inquiry .lead-intake-inner');const header=document.querySelector('header');if(!card||!header)return false;const top=card.getBoundingClientRect().top;return top>=header.getBoundingClientRect().bottom-4&&top<=header.getBoundingClientRect().bottom+55;},{},{timeout:10000});if(await page.locator('details.fc-photo-attribution').count()!==1)throw Error('Duplicate question photo attribution');await page.evaluate(()=>scrollTo(0,0));}
                   if(['index.html','about.html','search-properties.html','prepare-your-home-for-sale.html','buyer-education.html','questions.html','sellers-guide.html','buy.html','sell.html','calculators.html'].includes(file)) await page.screenshot({path:'/tmp/fc-screenshots/'+width+'-'+file+'.png',fullPage:true,timeout:15000});
                   else if(width===1440) await page.screenshot({path:'/tmp/fc-screenshots/desktop-'+file+'.png',fullPage:false,timeout:15000});
                 } catch(e) { failures.push([width,file,String(e)]); }

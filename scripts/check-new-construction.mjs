@@ -32,3 +32,40 @@ vm.runInNewContext(read('assets/fc-location-search.js'),{document:{querySelector
 for(const entry of [...source.cities,...source.zipCodes]){selected=entry.url;handler({preventDefault(){prevented=true}});assert(prevented);assert.equal(assigned,entry.url)}
 for(const value of ['https://portal.onehome.com/','https://stellarmls.com.example.com/','https://www.stellarmls.com/homes-for-sale/33903?referrer=123','']){selected=value;assigned='';handler({preventDefault(){}});assert.equal(assigned,'','Unapproved destination '+value)}
 console.log('Stellar MLS: 9 city/community and 16 ZIP links, safe same-tab search and no legacy provider links on public pages verified.');
+
+const home=read('index.html'), search=read('search-properties.html');
+for(const page of [home,search]){
+ assert.match(page,/<form\b[^>]*data-fc-search-modes/);
+ assert.match(page,/data-fc-search-field="zip" hidden/);
+ assert(page.includes('https://www.stellarmls.com/homes-for-sale/port-charlotte-fl?referrer=278015732'));assert(page.includes('https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732'));
+ const modesForm=page.match(/<form\b[^>]*data-fc-search-modes[\s\S]*?<\/form>/)[0];
+ assert.equal((modesForm.match(/<option value="https:\/\/www\.stellarmls\.com\//g)||[]).length,44);
+}
+assert.match(search,/<article class="location fc-port-charlotte-card" id="port-charlotte">[\s\S]*?private-preview\/12198-kneeland-terrace\.html[\s\S]*?Search Port Charlotte/);
+const radios=[{value:'city',checked:true},{value:'zip',checked:false}].map(r=>({...r,addEventListener(name,fn){this.change=fn}}));
+const fields=['city','zip'].map(type=>({hidden:false,control:{disabled:false,value:type==='city'?'https://www.stellarmls.com/homes-for-sale/port-charlotte-fl?referrer=278015732':'https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732'},getAttribute:()=>type,querySelector(){return this.control}}));
+let mixedHandler,mixedAssigned;
+const mixed={querySelectorAll:q=>q.includes('mode')?radios:fields,querySelector:()=>fields[0].control,addEventListener:(name,fn)=>{mixedHandler=fn}};
+vm.runInNewContext(read('assets/fc-location-search.js'),{document:{querySelectorAll:()=>[mixed]},window:{location:{assign:u=>mixedAssigned=u}}});
+assert(!fields[0].hidden&&fields[1].hidden&&fields[1].control.disabled);
+mixedHandler({preventDefault(){}});assert.equal(mixedAssigned,'https://www.stellarmls.com/homes-for-sale/port-charlotte-fl?referrer=278015732');
+radios[0].checked=false;radios[1].checked=true;radios[1].change();
+assert(fields[0].hidden&&fields[0].control.disabled&&!fields[1].hidden&&!fields[1].control.disabled);
+mixedHandler({preventDefault(){}});assert.equal(mixedAssigned,'https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732');
+fields[1].control.value='https://example.com';mixedAssigned='';mixedHandler({preventDefault(){}});assert.equal(mixedAssigned,'');
+console.log('Home and Search Properties: city/ZIP mode, 12 city links and 32 verified ZIP choices, featured Port Charlotte listing and blocked unapproved URLs passed.');
+
+const questions=read('questions.html');
+assert.equal((questions.match(/<details\b[^>]*class="fc-photo-attribution"/g)||[]).length,1);
+assert.match(questions,/<a class="qa-coast-link" href="#coast-inquiry">Tell Tino about your plans/);
+const qScript=questions.match(/<script id="fc-inquiry-anchor-alignment-20261013">([\s\S]*?)<\/script>/)[1];
+let qClick,qScroll,qFocus,qHash,qPrevented;
+const heading={setAttribute(){},focus:opts=>{qFocus=opts.preventScroll}};
+const box={getBoundingClientRect:()=>({top:700}),querySelector:()=>heading};
+const sec={querySelector:s=>s==='.lead-intake-inner'?box:null};
+vm.runInNewContext(qScript,{document:{getElementById:()=>sec,querySelector:()=>({getBoundingClientRect:()=>({bottom:94})}),querySelectorAll:()=>[{addEventListener:(event,cb)=>{qClick=cb}}]},window:{scrollY:120,matchMedia:()=>({matches:false}),scrollTo:o=>{qScroll=o.top}},location:{hash:''},history:{pushState:(a,b,c)=>{qHash=c}}});
+qClick({preventDefault(){qPrevented=true}});
+assert.equal(qScroll,712);assert.equal(qHash,'#coast-inquiry');assert(qFocus&&qPrevented);
+console.log('Questions CTA: actual shared inquiry container receives focus and scroll; one collapsed credit section.');
+
+assert(!home.includes('<a class="gold" href="search-properties.html#property-search">Search Properties</a>'),'duplicated Home search action');assert(!home.includes('src="images/fc-editorial-055.webp"'),'unrelated hotel image remains on Home');

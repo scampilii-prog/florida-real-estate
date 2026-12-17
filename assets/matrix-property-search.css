@@ -85,3 +85,21 @@ html body .fc-location-search-card .fc-location-links a:hover{color:white!import
 html body .fc-idx-hero#property-search{scroll-margin-top:110px}
 @media(max-width:1000px){html body .home-hero .fc-location-search-card,html body .fc-idx-hero.fc-page-hero .fc-location-search-card{justify-self:start;max-width:620px!important}}
 @media(max-width:600px){html body .home-hero .fc-location-search-card,html body .fc-idx-hero.fc-page-hero .fc-location-search-card{padding:18px!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}html body .home-hero .fc-location-search-card h2,html body .fc-idx-hero.fc-page-hero .fc-location-search-card h2{margin-bottom:15px!important}html body .fc-location-search-form select{font-size:16px}}
+
+/* City / ZIP search: one accessible segmented control and a single active field. */
+html body .fc-location-search-form .fc-search-modes{box-sizing:border-box;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(5,20,32,.25);padding:4px;margin:0 0 7px}
+html body .fc-location-search-form .fc-search-mode-legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body .fc-location-search-form .fc-search-mode{display:block;position:relative;min-width:0;cursor:pointer;text-align:center}
+html body .fc-location-search-form .fc-search-mode input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+html body .fc-location-search-form .fc-search-mode span{display:flex;justify-content:center;align-items:center;padding:11px 6px;min-height:38px;box-sizing:border-box;border-radius:7px;font:700 13px/1.25 Manrope,Arial,sans-serif;letter-spacing:.005em;color:#e7edf1;transition:background .18s,color .18s}
+html body .fc-location-search-form .fc-search-mode input:checked+span{background:#f7f4ee;color:#153449;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+html body .fc-location-search-form .fc-search-mode input:focus-visible+span{outline:2px solid #e8c98f;outline-offset:2px}
+html body .fc-location-search-form .fc-search-mode:hover span{background:rgba(255,255,255,.13)}
+html body .fc-location-search-form .fc-search-mode input:checked+span{background:#f7f4ee}
+html body .fc-location-search-form .fc-search-field{display:grid;gap:6px;min-width:0}
+html body .fc-location-search-form .fc-search-field[hidden]{display:none!important}
+html body .fc-location-search-form .fc-search-field-label{font-size:13px!important;color:#e2eaf0!important}
+html body .fc-location-search-form .fc-search-field select{border-radius:8px;min-height:52px;font-size:15px}
+html body .fc-location-search-form .fc-search-submit{min-height:50px;border-radius:8px;margin-top:2px}
+html body .fc-location-search-form .fc-search-zip-help{font:400 12px/1.4 Manrope,Arial,sans-serif;color:#e1eaf0}
+@media(max-width:600px){html body .fc-location-search-form .fc-search-field select{font-size:16px}html body .fc-location-search-form .fc-search-mode span{font-size:13px;min-height:42px}}
