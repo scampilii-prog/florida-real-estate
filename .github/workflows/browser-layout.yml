@@ -27,7 +27,7 @@ jobs:
           import { readdirSync } from 'node:fs';
           const browser = await chromium.launch();
           const failures = [];
-          const pages = readdirSync('.').filter(p => p.endsWith('.html') && !/OFFLINE|calculators_seis|ask-tino-preview|seller-home-preparation/.test(p));
+          const pages = [...readdirSync('.').filter(p => p.endsWith('.html') && !/OFFLINE|calculators_seis|ask-tino-preview|seller-home-preparation/.test(p)), 'private-preview/12198-kneeland-terrace.html'];
           try {
             for (const width of [1440, 768, 390]) {
               const page = await browser.newPage({viewport:{width,height:900}});
@@ -73,9 +73,10 @@ jobs:
                     if(!(await page.getByRole('heading',{name:'Stellar MLS handoff test'}).isVisible()))throw Error('community search not routed');
                     await page.unroute('https://www.stellarmls.com/**');await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});
                   }
+                  if(file==='private-preview/12198-kneeland-terrace.html'){const toggle=page.locator('#gallery-toggle');if(await page.locator('#photo-grid figure').count()!==33)throw Error('listing photo count changed');await toggle.click();if(await toggle.getAttribute('aria-expanded')!=='true')throw Error('listing gallery did not expand');await page.locator('#photo-grid figure button').first().click();if(!(await page.locator('#viewer').isVisible()))throw Error('listing photo viewer did not open');await page.locator('#viewer').getByRole('button',{name:'Next',exact:true}).click();if(!(await page.locator('#caption').innerText()).startsWith('2 / 33'))throw Error('listing gallery next failed');await page.locator('#viewer').getByRole('button',{name:'Close',exact:true}).click();await page.evaluate(()=>scrollTo(0,0));}
                   if(file==='questions.html'){await page.waitForFunction(()=>document.querySelector('#qaCategories')?.children.length>0);await page.locator('.qa-coast-link').click();await page.waitForFunction(()=>{const card=document.querySelector('#coast-inquiry .lead-intake-inner');const header=document.querySelector('header');if(!card||!header)return false;const top=card.getBoundingClientRect().top;return top>=header.getBoundingClientRect().bottom-4&&top<=header.getBoundingClientRect().bottom+55;},{},{timeout:10000});if(await page.locator('details.fc-photo-attribution').count()!==1)throw Error('Duplicate question photo attribution');await page.evaluate(()=>scrollTo(0,0));}
                   if(['index.html','about.html','search-properties.html','prepare-your-home-for-sale.html','buyer-education.html','questions.html','sellers-guide.html','buy.html','sell.html','calculators.html'].includes(file)) await page.screenshot({path:'/tmp/fc-screenshots/'+width+'-'+file+'.png',fullPage:true,timeout:15000});
-                  else if(width===1440) await page.screenshot({path:'/tmp/fc-screenshots/desktop-'+file+'.png',fullPage:false,timeout:15000});
+                  else if(width===1440) await page.screenshot({path:'/tmp/fc-screenshots/desktop-'+file.replaceAll('/','-')+'.png',fullPage:false,timeout:15000});
                 } catch(e) { failures.push([width,file,String(e)]); }
               }
               await page.close();
