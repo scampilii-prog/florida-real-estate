@@ -57,15 +57,15 @@ jobs:
                   await page.evaluate(()=>scrollTo(0,0));
                   if(['index.html','search-properties.html'].includes(file)){
                     const card=page.locator('.fc-location-search-card');const select=card.locator('select');
-                    if(!(await card.isVisible())||!(await select.isVisible())||await select.locator('option').count()!==11)throw Error('missing direct community selector or collection');
+                    if(!(await card.isVisible())||!(await select.isVisible())||await select.locator('option').count()!==12)throw Error('missing direct community selector or collection');
                     const bg=await card.evaluate(el=>getComputedStyle(el).backgroundColor);
                     if(!bg.startsWith('rgba(')||parseFloat(bg.split(',').at(-1))>=1)throw Error('search card not transparent: '+bg);
                     const destinations=await select.locator('option[value]:not([value=""])').evaluateAll(els=>els.map(e=>e.value));
-                    if(!destinations.every(url=>new URL(url).hostname==='portal.onehome.com'))throw Error('invalid property collection');
-                    const selected=destinations[0];await page.route('https://portal.onehome.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>OneHome handoff test</h1>'}));
+                    if(!destinations.every(url=>new URL(url).hostname==='www.stellarmls.com'&&new URL(url).searchParams.get('referrer')==='278015732'))throw Error('invalid property collection');
+                    if(new Set(destinations).size!==11)throw Error('duplicate location link'); const selected=destinations[0];await page.route('https://www.stellarmls.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>Stellar MLS handoff test</h1>'}));
                     await select.selectOption(selected);await Promise.all([page.waitForURL(selected),card.getByRole('button',{name:'Search Properties'}).click()]);
-                    if(!(await page.getByRole('heading',{name:'OneHome handoff test'}).isVisible()))throw Error('community search not routed');
-                    await page.unroute('https://portal.onehome.com/**');await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});
+                    if(!(await page.getByRole('heading',{name:'Stellar MLS handoff test'}).isVisible()))throw Error('community search not routed');
+                    await page.unroute('https://www.stellarmls.com/**');await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});
                   }
                   if(file==='questions.html'){await page.waitForFunction(()=>document.querySelector('#qaCategories')?.children.length>0);}
                   if(['index.html','about.html','search-properties.html','prepare-your-home-for-sale.html','buyer-education.html','questions.html','sellers-guide.html','buy.html','sell.html','calculators.html'].includes(file)) await page.screenshot({path:'/tmp/fc-screenshots/'+width+'-'+file+'.png',fullPage:true,timeout:15000});
