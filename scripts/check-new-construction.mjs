@@ -11,13 +11,20 @@ for(const x of [...source.cities,...source.zipCodes]){
  const anchor=[...html.matchAll(/<a\b[^>]*>/g)].map(m=>m[0]).find(a=>a.includes('href="'+x.url.replaceAll('&','&amp;')+'"'));
  assert(anchor,x.url+' missing');assert(anchor.includes('target="_self"'));assert(anchor.includes('data-fc-same-tab'));
 }
-for(const m of html.matchAll(/(?:href|value)="(https:\/\/www\.showingnew\.com\/[^"<>]+)"/g))assert(m[1]===source.source||approved(m[1]),'Unapproved New Construction link '+m[1]);
+const allowedWidgetUrls=[source.source,source.source+'/new-homes-today',source.source+'/home/redirecttoresultspage'];
+for(const m of html.matchAll(/(?:href|action|value)="(https:\/\/www\.showingnew\.com\/[^"<>]+)"/g))assert(allowedWidgetUrls.includes(m[1])||approved(m[1]),'Unapproved New Construction link '+m[1]);
 assert(!html.includes('stellarmls.com/homes-for-sale/'),'New Construction must not use Stellar MLS');
-assert(html.includes('href="https://www.showingnew.com/sabatinocampilii" target="_self" rel="noopener noreferrer" data-fc-same-tab>Search Anywhere in Florida</a>'),'Statewide search must open personalized ShowingNew in the same tab');
-assert(!/<iframe\b/i.test(html),'Search should direct visitors to ShowingNew, not embed it');
-assert.match(html,/<form\b[^>]*id="nc-quick-form"[^>]*data-fc-location-search/);
-assert.match(html,/<select id="nc-quick-location" required><option value="https:\/\/www\.showingnew\.com\/sabatinocampilii" selected>All Florida<\/option>/);
-assert.equal((html.match(/<option value="https:\/\/www\.showingnew\.com\//g)||[]).length,43);
+assert.match(html,/<form\b[^>]*action="https:\/\/www\.showingnew\.com\/sabatinocampilii\/home\/redirecttoresultspage"[^>]*method="post"[^>]*target="_self"/);
+assert.match(html,/<input\b[^>]*name="SearchText"[^>]*value="" required/);
+for(const field of ['QuickMoveIn','PriceLow','PriceHigh','BedRooms','Bathrooms','SqFtLow'])assert(html.includes('name="'+field+'"'),field);
+assert(!html.includes('id="nc-quick-form"'),'Duplicate search form remains');
+assert(!html.includes('value="Tampa-St. Petersburg, FL Area"'),'Unwanted Tampa default');
+assert.equal((html.match(/class="fc-nc-link-details"/g)||[]).length,3);
+assert(html.indexOf('id="nc-area-search"')<html.indexOf('class="fc-nc-paths"'));
+assert(html.includes('Powered by&nbsp;&nbsp;'));
+assert(html.includes('images/fc-new-construction-sunset.webp'));
+assert(html.includes('/sabatino-campilii-i.jpg'));
+assert(!/<iframe\b/i.test(html),'Use official HTML widget, not a copy of whole ShowingNew site');
 for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
  const page=read(p);
  if(p==='new-construction.html')continue;
@@ -31,13 +38,7 @@ const link=anchor(source.cities[0].url,{target:'_self','data-fc-same-tab':''});
 assert.equal(qualifies(link),false);assert.equal(link.target,'_self');assert(link.hasAttribute('data-fc-same-tab'));assert(!link.hasAttribute('data-fc-external'));assert(!link.hasAttribute('aria-description'));
 assert.equal(qualifies(anchor('https://stellarmls.com.example.com/')),true);
 assert.equal(qualifies(anchor('https://www.showingnew.com/sabatinocampilii3/')),true);
-let selected='',handler,assigned='',prevented=false;
-const form={hasAttribute:name=>name==='data-fc-new-construction',querySelector:()=>({value:selected}),addEventListener:(name,fn)=>{assert.equal(name,'submit');handler=fn}};
-vm.runInNewContext(read('assets/fc-location-search.js'),{document:{querySelectorAll:()=>[form]},window:{location:{assign:u=>assigned=u}}});
-for(const entry of [{url:source.source},...source.cities,...source.zipCodes]){selected=entry.url;handler({preventDefault(){prevented=true}});assert(prevented);assert.equal(assigned,entry.url)}
-for(const value of ['https://portal.onehome.com/','https://stellarmls.com.example.com/','https://www.stellarmls.com/homes-for-sale/33903?referrer=123','https://www.stellarmls.com/homes-for-sale/33903?referrer=278015732','https://www.showingnew.com/sabatinocampilii3/homes/florida/fort-myers/postalcode-33903','']){selected=value;assigned='';handler({preventDefault(){}});assert.equal(assigned,'','Unapproved destination '+value)}
-console.log('ShowingNew: All Florida plus 16 city/community selections and 26 ZIP links; personalized portal, same-tab search, and no ShowingNew on other public pages verified.');
-
+console.log('ShowingNew: official personalized HTML widget, empty location, 42 verified city and ZIP links grouped into three regions, same-tab navigation and provider attribution.');
 const home=read('index.html'), search=read('search-properties.html');
 for(const page of [home,search]){
  assert.match(page,/<form\b[^>]*data-fc-search-modes/);
@@ -75,12 +76,12 @@ console.log('Questions CTA: actual shared inquiry container receives focus and s
 
 assert(!home.includes('<a class="gold" href="search-properties.html#property-search">Search Properties</a>'),'duplicated Home search action');assert(!home.includes('src="images/fc-editorial-055.webp"'),'unrelated hotel image remains on Home');
 
-// The original directory remains as a recoverable source; the public route bypasses it.
+// New Construction is once again a local page with the official widget.
 const middleware=vm.runInNewContext(read('functions/_middleware.js').replace('export async function onRequest','async function onRequest')+'\n;onRequest',{URL,Response,Headers,Request});
 for(const path of ['/new-construction','/new-construction.html','/new-construction/']){
- const response=await middleware({request:new Request('https://floridacostiera.com'+path+'?utm_source=local-test'),next:()=>{throw Error('Do not serve intermediate new construction page')}});
- assert.equal(response.status,302);assert.equal(response.headers.get('Location'),source.source);assert.equal(response.headers.get('Cache-Control'),'no-store');
+ const response=await middleware({request:new Request('https://floridacostiera.com'+path),next:()=>new Response('Official widget page',{headers:{'Content-Type':'text/plain'}})});
+ assert.equal(response.status,200);assert.equal(await response.text(),'Official widget page');
 }
-assert(!read('sitemap.xml').includes('<loc>https://floridacostiera.com/new-construction</loc>'),'External redirect must not be indexed as a local page');
+assert(read('sitemap.xml').includes('<loc>https://floridacostiera.com/new-construction</loc>'));
 const other=await middleware({request:new Request('https://floridacostiera.com/search-properties'),next:()=>new Response('Stellar MLS search',{headers:{'Content-Type':'text/plain'}})});assert.equal(await other.text(),'Stellar MLS search');
-console.log('New Construction route: direct personalized portal redirect; clean URL; Stellar route unchanged.');
+console.log('New Construction route: local widget page restored; Stellar route unchanged.');

@@ -121,7 +121,7 @@ console.log('Website 15 Questions navigation and form safeguards present.');
 const sitemapXml=read('sitemap.xml');
 const listed=[...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 const consolidatedRoutes={"boca-grande.html":"boca-grande-florida-real-estate","cape-haze.html":"cape-haze-placida-florida-real-estate","englewood.html":"englewood-manasota-key-florida-real-estate","nokomis-casey-key.html":"nokomis-casey-key-florida-real-estate","punta-gorda-isles.html":"punta-gorda-isles-florida-real-estate","venice.html":"venice-florida-real-estate","closing-costs.html":"calculators","prepare-your-home-for-sale.html":"sellers-guide","buyer-education.html":"buyers-guide","mortgage-calculator.html":"calculators","seller-closing-costs.html":"calculators","florida-gulf-coast-homes-for-sale.html":"search-properties","florida-gulf-coast-condos-for-sale.html":"search-properties"};
-const expectedPublic=productionPages.filter(n=>!['index.html','investment-center.html','new-construction.html',...Object.keys(consolidatedRoutes)].includes(n)).map(n=>'https://floridacostiera.com/'+n.replace(/\.html$/,''));
+const expectedPublic=productionPages.filter(n=>!['index.html','investment-center.html',...Object.keys(consolidatedRoutes)].includes(n)).map(n=>'https://floridacostiera.com/'+n.replace(/\.html$/,''));
 expectedPublic.push('https://floridacostiera.com/');
 assert.equal(new Set(listed).size,listed.length,'Duplicate sitemap locations');
 for(const u of expectedPublic)assert(listed.includes(u),'Missing sitemap URL: '+u);
@@ -139,7 +139,6 @@ for(const url of listed){
 }
 
 for(const page of productionPages){
- if(page==='new-construction.html')continue; // External redirect, intentionally excluded from sitemap.
  const html=read(page), expected='https://floridacostiera.com/'+(page==='index.html'?'':page==='investment-center.html'?'calculators':(consolidatedRoutes[page]||page.replace(/\.html$/,'')));
  const canonicals=[...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/g)];
  assert.equal(canonicals.length,1,page+' must have one canonical');
