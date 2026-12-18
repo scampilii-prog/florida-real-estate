@@ -176,7 +176,7 @@
       1100,
       734
     ],
-    "page": "venice.html",
+    "page": "guides.html",
     "slot": "hero"
   },
   {
@@ -618,25 +618,6 @@
     "slot": "content-2",
     "file": "images/personal-real-estate-guidance.webp",
     "retained": true
-  },
-  {
-    "category": "nature",
-    "title": "File:Lake Henrietta walking trail.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Lake_Henrietta_walking_trail.jpg/1280px-Lake_Henrietta_walking_trail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Lake_Henrietta_walking_trail.jpg",
-    "author": "The Bushranger",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 3264,
-    "height": 2448,
-    "file": "images/fc-editorial-177.webp",
-    "sha256": "985a1179dc8e43c353728aa17d6f84521feb4789b2bfc7ae31375d851cc6ed22",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "about.html",
-    "slot": "content-1"
   },
   {
     "page": "prepare-your-home-for-sale.html",

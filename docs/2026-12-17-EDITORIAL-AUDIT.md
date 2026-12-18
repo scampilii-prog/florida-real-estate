@@ -66,3 +66,9 @@ Scope: review of the 49 public HTML page headings, main content structure, known
 - Benchmarked buyer and seller guidance against Realtor.com, Zillow, Redfin, CFPB, NAR, HomeLight and Coldwell Banker. Replaced five generic buyer detail pages and reorganized the two finance/closing detail pages into substantive distinct stages. Added relevant existing image assets with source or illustration information. Removed repeated navigation blocks and improved next-step links.
 - Rebuilt buyer landing and consolidated repeated buyer guide content. Expanded seller preparation at its existing anchor, with real room-by-room guidance, condition considerations and consultation. Retired duplicate education/preparation pages remain redirected. Removed overlapping generic sell checklist; retained marketing, offer and transaction material.
 - Calculators and the 1,000 Questions & Answers pages untouched. Remaining community pages and other major routes still to be reviewed individually. Structural and live checks pending.
+
+### Second editorial pass
+- About: shortened to Sabatino's experience, November 2026 LoKation West Florida recognition, and Italo's separate creative role; removed repeated service and contact panels and unrelated Tallahassee image. Omitted inconsistent license commencement year pending confirmation.
+- Contact: retained synchronized lead form and direct contacts; compressed duplicated bios, contact links and property update explanation.
+- Guides: replaced duplicate directory with coastal due-diligence resource center, official links, distinct Caspersen Beach image moved from a redirected route, existing legacy anchors retained.
+- Seller checklist padding and two buyer guide hero crops refined.
