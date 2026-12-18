@@ -684,5 +684,24 @@
     "title": "Siesta Key Beach. Sarasota - panoramio - 4net (6).jpg",
     "page": "index.html",
     "slot": "content-11"
+  },
+  {
+    "category": "cape-haze",
+    "title": "Cape Haze Pioneer Trail bridge over Coral Creek",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Cape_Haze_Trail_Coral_Creek.jpg/1280px-Cape_Haze_Trail_Coral_Creek.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cape_Haze_Trail_Coral_Creek.jpg",
+    "author": "Sanibel sun",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "width": 3264,
+    "height": 2448,
+    "file": "images/cape-haze-coral-creek.webp",
+    "sha256": "2ffd0215d67ceb7c5075b75921f50da8a9012643dfc348e03776bb159a832bdf",
+    "pixels": [
+      1280,
+      960
+    ],
+    "page": "cape-haze-placida-florida-real-estate.html",
+    "slot": "hero"
   }
 ]
