@@ -61,3 +61,8 @@ Scope: review of the 49 public HTML page headings, main content structure, known
 - Not a certification of every third-party link, every factual claim in the Q&A corpus, or submission of real leads/agreements.
 
 - Confirmed direct Mortgage Payments link navigates to /calculators#mortgage, with the target visible below the fixed header and all seven tools intact. Balanced Site Map columns to remove unnecessary vertical whitespace. Fixed exact shared inquiry stylesheet ordering on Home, as identified by the structural test.
+
+## Buyer and seller content reconstruction (first portion of full site review)
+- Benchmarked buyer and seller guidance against Realtor.com, Zillow, Redfin, CFPB, NAR, HomeLight and Coldwell Banker. Replaced five generic buyer detail pages and reorganized the two finance/closing detail pages into substantive distinct stages. Added relevant existing image assets with source or illustration information. Removed repeated navigation blocks and improved next-step links.
+- Rebuilt buyer landing and consolidated repeated buyer guide content. Expanded seller preparation at its existing anchor, with real room-by-room guidance, condition considerations and consultation. Retired duplicate education/preparation pages remain redirected. Removed overlapping generic sell checklist; retained marketing, offer and transaction material.
+- Calculators and the 1,000 Questions & Answers pages untouched. Remaining community pages and other major routes still to be reviewed individually. Structural and live checks pending.

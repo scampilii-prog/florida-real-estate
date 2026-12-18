@@ -92,7 +92,7 @@
     "retained": true
   },
   {
-    "page": "buyer-title-financing.html",
+    "page": "buyer-financing-preapproval.html",
     "slot": "hero",
     "file": "images/home-budget-planning.webp",
     "retained": true
@@ -683,5 +683,17 @@
       1400,
       933
     ]
+  },
+  {
+    "page": "buyer-title-financing.html",
+    "slot": "hero",
+    "file": "images/coastal-buying.webp",
+    "retained": true
+  },
+  {
+    "page": "buyer-closing-costs.html",
+    "slot": "hero",
+    "file": "images/florida-costiera-closing-costs-coastal-keys.webp",
+    "retained": true
   }
 ]
