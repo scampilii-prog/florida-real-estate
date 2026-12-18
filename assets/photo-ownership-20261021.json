@@ -389,25 +389,6 @@
     "slot": "hero"
   },
   {
-    "category": "town",
-    "title": "File:Clematis Street Downtown West Palm Beach 2013.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Clematis_Street_Downtown_West_Palm_Beach_2013.jpg/1280px-Clematis_Street_Downtown_West_Palm_Beach_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Clematis_Street_Downtown_West_Palm_Beach_2013.jpg",
-    "author": "Phillip Pessar",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "width": 1455,
-    "height": 965,
-    "file": "images/fc-editorial-127.webp",
-    "sha256": "c567804096786a54c7cab47f1e2401a2d3b5963498146526bfb432f6857db6e7",
-    "pixels": [
-      1100,
-      730
-    ],
-    "page": "calculators.html",
-    "slot": "hero"
-  },
-  {
     "category": "homes",
     "title": "File:Historic Old Northeast St. Pete - Residential architecture.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Historic_Old_Northeast_St._Pete_-_Residential_architecture.jpg/1280px-Historic_Old_Northeast_St._Pete_-_Residential_architecture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2449,12 +2430,6 @@
     "slot": "content-3"
   },
   {
-    "page": "calculators.html",
-    "slot": "content-1",
-    "file": "calculators_person_using_calculator.jpg",
-    "retained": true
-  },
-  {
     "category": "golf",
     "title": "File:Shell Point Golf Course - panoramio (1).jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Shell_Point_Golf_Course_-_panoramio_%281%29.jpg/1280px-Shell_Point_Golf_Course_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2795,5 +2770,19 @@
     "source": "Original illustrated HVAC inspection",
     "author": "Florida Costiera / AI-generated illustration",
     "license": "Original generated illustration for Florida Costiera"
+  },
+  {
+    "page": "calculators.html",
+    "slot": "hero",
+    "file": "images/calculator-hero-real-estate.webp",
+    "title": "Calculator, home model and financial documents",
+    "source": "generated:florida-costiera/calculator-hero-20261217",
+    "author": "Florida Costiera (AI-generated editorial illustration)",
+    "license": "Original AI-generated editorial illustration",
+    "sha256": "15ddcf8e7c08f9ec2e5e23ba72b72f4912b5accda9e803e8a10de5e669b5b134",
+    "pixels": [
+      1400,
+      933
+    ]
   }
 ]
