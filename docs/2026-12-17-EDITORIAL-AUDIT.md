@@ -44,3 +44,11 @@ Scope: review of the 49 public HTML page headings, main content structure, known
 ## Remaining verification
 - Source checks, deployment and live browser checks to be recorded separately once actually completed.
 - Review the remaining hero, cards, and inquiry images and their exact locality/subject, remaining overlapping page purposes, every external destination, property status and the 1,010-question library separately. Preserve authorized tooling and the featured property.
+
+## Second editorial pass
+- Preserved the 11 principal navigation entries. Removed duplicate tiles and decorative banner from Site Map; listed the actual seven calculators by anchor, all community destinations including Sarasota and Port Charlotte, and distinct buyer and seller topics.
+- Six additional redundant public destinations consolidated; old bookmarks redirect.
+- Shared footer removes duplicate contact, property search, calculator, and community navigation.
+- Removed unrelated golf/beach photos from repeated inquiries, irrelevant topic photographs and misleading hero pictures; forms remain available. Port Charlotte added to inquiry selector.
+- Home features the sourced images of Boca Grande, Rotonda West and Sarasota; all communities remain in their directory.
+- Remaining live click-through and additional factual/source verification are not certified by this commit.

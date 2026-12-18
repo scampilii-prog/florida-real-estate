@@ -120,7 +120,7 @@ console.log('Website 15 Questions navigation and form safeguards present.');
 // Google launch guard: sitemap lists every public page once, excludes offline/demo pages.
 const sitemapXml=read('sitemap.xml');
 const listed=[...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-const consolidatedRoutes={"boca-grande.html":"boca-grande-florida-real-estate","cape-haze.html":"cape-haze-placida-florida-real-estate","englewood.html":"englewood-manasota-key-florida-real-estate","nokomis-casey-key.html":"nokomis-casey-key-florida-real-estate","punta-gorda-isles.html":"punta-gorda-isles-florida-real-estate","venice.html":"venice-florida-real-estate","closing-costs.html":"calculators"};
+const consolidatedRoutes={"boca-grande.html":"boca-grande-florida-real-estate","cape-haze.html":"cape-haze-placida-florida-real-estate","englewood.html":"englewood-manasota-key-florida-real-estate","nokomis-casey-key.html":"nokomis-casey-key-florida-real-estate","punta-gorda-isles.html":"punta-gorda-isles-florida-real-estate","venice.html":"venice-florida-real-estate","closing-costs.html":"calculators","prepare-your-home-for-sale.html":"sellers-guide","buyer-education.html":"buyers-guide","mortgage-calculator.html":"calculators","seller-closing-costs.html":"calculators","florida-gulf-coast-homes-for-sale.html":"search-properties","florida-gulf-coast-condos-for-sale.html":"search-properties"};
 const expectedPublic=productionPages.filter(n=>!['index.html','investment-center.html',...Object.keys(consolidatedRoutes)].includes(n)).map(n=>'https://floridacostiera.com/'+n.replace(/\.html$/,''));
 expectedPublic.push('https://floridacostiera.com/');
 assert.equal(new Set(listed).size,listed.length,'Duplicate sitemap locations');
@@ -192,9 +192,17 @@ execFileSync(process.execPath,[new URL('./check-investment-hub.mjs',import.meta.
 
 // Editorial consolidation safeguards.
 const redirects=read('_redirects'), directory=read('guides.html');
-for(const [old,target] of Object.entries({"boca-grande":"boca-grande-florida-real-estate","cape-haze":"cape-haze-placida-florida-real-estate","englewood":"englewood-manasota-key-florida-real-estate","nokomis-casey-key":"nokomis-casey-key-florida-real-estate","punta-gorda-isles":"punta-gorda-isles-florida-real-estate","venice":"venice-florida-real-estate","closing-costs":"calculators#choose-calculator"}))for(const suffix of ['', '.html', '/'])assert(redirects.includes('/'+old+suffix+' /'+target+' 301'),'Missing redirect: '+old+suffix);
+for(const [old,target] of Object.entries({"boca-grande":"boca-grande-florida-real-estate","cape-haze":"cape-haze-placida-florida-real-estate","englewood":"englewood-manasota-key-florida-real-estate","nokomis-casey-key":"nokomis-casey-key-florida-real-estate","punta-gorda-isles":"punta-gorda-isles-florida-real-estate","venice":"venice-florida-real-estate","closing-costs":"calculators#choose-calculator","prepare-your-home-for-sale":"sellers-guide#seller-preparation-checklist","buyer-education":"buyers-guide","mortgage-calculator":"calculators#mortgage","seller-closing-costs":"calculators#seller-net","florida-gulf-coast-homes-for-sale":"search-properties","florida-gulf-coast-condos-for-sale":"search-properties"}))for(const suffix of ['', '.html', '/'])assert(redirects.includes('/'+old+suffix+' /'+target+' 301'),'Missing redirect: '+old+suffix);
 assert(calculators.includes('id="choose-calculator"'),'Closing costs redirect target missing');
 assert(!directory.includes('Published toll options'),'Unrelated toll table returned');
 assert(!closing.includes('images/fc-local-005.webp'),'Unrelated bridge photo returned');
 assert(read('new-construction.html').includes('results may include new and resale homes'),'MLS scope disclosure missing');
 console.log('Editorial consolidation safeguards passed.');
+
+// Every Site Map link, including cross-page anchors, is checked against its actual destination.
+const siteMapMain=sitemap.match(/<main\b[\s\S]*?<\/main>/i)?.[0];
+assert(siteMapMain,'Site Map main missing');
+const mainLinks=[...siteMapMain.matchAll(/href="([^"]+)"/g)].map(x=>x[1]);
+for(const href of mainLinks){const [file,hash]=href.split('#');assert(validPages.has(file),'Site Map missing page '+file);const destination=read(file);if(hash)assert(destination.includes('id="'+hash+'"')||destination.includes("id='"+hash+"'"),'Site Map missing anchor '+href);assert(!Object.keys(consolidatedRoutes).includes(file),'Site Map still points to retired route '+file);}
+assert.equal((siteMapMain.match(/<nav class="primary"[\s\S]*?<\/nav>/)?.[0].match(/<a\b/g)||[]).length,11,'11 main destinations must remain');
+console.log('Site Map: '+mainLinks.length+' direct links and anchors verified.');

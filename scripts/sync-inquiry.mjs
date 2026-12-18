@@ -16,8 +16,9 @@ for(const [file,data] of Object.entries(config)){
  const original=read(file);if(!section.test(original))throw Error('Missing inquiry: '+file);
  const photo=licenses.find(x=>x.local===data.image);if(!photo)throw Error('Missing photo license: '+data.image);
  const credit='<a href="'+esc(photo.source)+'">'+esc(photo.author)+'</a> · '+(photo.license_url?'<a href="'+esc(photo.license_url)+'">'+esc(photo.license)+'</a>':esc(photo.license));
- const values={...data,credit};
- const rendered=template.replace(/{{(\w+)}}/g,(_,key)=>key==='credit'?credit:esc(values[key]??''));
+ const photoMarkup=file==='contact.html'?'<img src="'+esc(data.image)+'" alt="'+esc(data.alt)+'" width="1600" height="1067" loading="lazy" decoding="async"><p class="fc-inquiry-photo-credit">'+credit+'</p>':'';
+ const values={...data,credit,photoMarkup};
+ const rendered=template.replace(/{{(\w+)}}/g,(_,key)=>key==='credit'?credit:key==='photoMarkup'?photoMarkup:esc(values[key]??''));
  let next=original.replace(section,rendered).replace(scripts,'');
  next=next.replace(/<link\b[^>]*href="assets\/(?:inquiry-form|inquiry-layout)\.css[^"]*"[^>]*>/g,'');
  next=next.replace(/<script\b[^>]*src="assets\/inquiry-form\.js[^"]*"[^>]*>[\s\S]*?<\/script>/g,'');
