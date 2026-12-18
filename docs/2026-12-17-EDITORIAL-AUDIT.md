@@ -59,3 +59,5 @@ Scope: review of the 49 public HTML page headings, main content structure, known
 - New Construction initially showed transient horizontal overflow during load; rechecked after navigation settled at a 1363px browser viewport, 1348px document width; no overflow. It explicitly discloses that MLS results include new and resale homes.
 - Browser layout workflow succeeded for the second publication. Structural test identified two retired Homes/Condos fallback canonical tags with attributes in reverse order; corrected the canonical metadata here. Structural QA must pass again before declaring this build verified.
 - Not a certification of every third-party link, every factual claim in the Q&A corpus, or submission of real leads/agreements.
+
+- Confirmed direct Mortgage Payments link navigates to /calculators#mortgage, with the target visible below the fixed header and all seven tools intact. Balanced Site Map columns to remove unnecessary vertical whitespace. Fixed exact shared inquiry stylesheet ordering on Home, as identified by the structural test.
