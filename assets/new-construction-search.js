@@ -1,1 +1,1 @@
-/* Deprecated provider-specific form removed. New Construction now uses fc-location-search.js, the shared Stellar MLS public search. */
+/* New Construction uses fc-location-search.js with verified ShowingNew destinations; other property searches stay on Stellar MLS. */

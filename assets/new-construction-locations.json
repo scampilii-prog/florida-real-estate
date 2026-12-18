@@ -1,127 +1,193 @@
 {
-  "source": "https://www.stellarmls.com/",
+  "source": "https://www.showingnew.com/sabatinocampilii",
   "checked": "2026-12-18",
   "cities": [
     {
       "name": "Babcock Ranch",
-      "url": "https://www.stellarmls.com/homes-for-sale/33982?referrer=278015732&newConstruction=true&propertyType=House",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/city-babcock-ranch",
       "zips": "33982",
-      "searchCoverage": "ZIP 33982, including surrounding areas"
+      "searchCoverage": "Babcock Ranch city; exact location search"
     },
     {
       "name": "Punta Gorda",
-      "url": "https://www.stellarmls.com/homes-for-sale/punta-gorda-fl?referrer=278015732&newConstruction=true&propertyType=House",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/city-punta-gorda",
       "zips": "33950 · 33955"
     },
     {
       "name": "Port Charlotte",
-      "url": "https://www.stellarmls.com/homes-for-sale/port-charlotte-fl?referrer=278015732&newConstruction=true&propertyType=House",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/city-port-charlotte",
       "zips": "33954 · 33980 · 33981"
     },
     {
       "name": "North Fort Myers",
-      "url": "https://www.stellarmls.com/homes-for-sale/north-fort-myers-fl?referrer=278015732&newConstruction=true&propertyType=House",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/city-north-fort-myers",
       "zips": "33903 · 33917"
     },
     {
       "name": "Fort Myers",
-      "url": "https://www.stellarmls.com/homes-for-sale/fort-myers-fl?referrer=278015732&newConstruction=true&propertyType=House",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/city-fort-myers",
       "zips": "33905 · 33913 · 33966"
     },
     {
       "name": "Cape Coral",
-      "url": "https://www.stellarmls.com/homes-for-sale/cape-coral-fl?referrer=278015732&newConstruction=true&propertyType=House",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/city-cape-coral",
       "zips": "33909 · 33993"
     },
     {
       "name": "Lehigh Acres",
-      "url": "https://www.stellarmls.com/homes-for-sale/lehigh-acres-fl?referrer=278015732&newConstruction=true&propertyType=House",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/city-lehigh-acres",
       "zips": "33936 · 33971"
     },
     {
       "name": "Alva",
-      "url": "https://www.stellarmls.com/homes-for-sale/alva-fl?referrer=278015732&newConstruction=true&propertyType=House",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/city-alva",
       "zips": "33920"
     },
     {
       "name": "LaBelle",
-      "url": "https://www.stellarmls.com/homes-for-sale/labelle-fl?referrer=278015732&newConstruction=true&propertyType=House",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/city-labelle",
       "zips": "33935"
+    },
+    {
+      "name": "Englewood",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/city-englewood"
+    },
+    {
+      "name": "North Port",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/city-north-port"
+    },
+    {
+      "name": "Venice",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/city-venice"
+    },
+    {
+      "name": "Nokomis",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/city-nokomis"
+    },
+    {
+      "name": "North Venice",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/city-north-venice"
+    },
+    {
+      "name": "Sarasota",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/city-sarasota"
+    },
+    {
+      "name": "Wellen Park area (ZIP 34293)",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34293",
+      "searchCoverage": "ZIP 34293 includes areas outside Wellen Park; the general Wellen Park community-name search returned no homes."
     }
   ],
   "zipCodes": [
     {
       "zip": "33903",
-      "url": "https://www.stellarmls.com/homes-for-sale/33903?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33903"
     },
     {
       "zip": "33905",
-      "url": "https://www.stellarmls.com/homes-for-sale/33905?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33905"
     },
     {
       "zip": "33909",
-      "url": "https://www.stellarmls.com/homes-for-sale/33909?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33909"
     },
     {
       "zip": "33913",
-      "url": "https://www.stellarmls.com/homes-for-sale/33913?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33913"
     },
     {
       "zip": "33917",
-      "url": "https://www.stellarmls.com/homes-for-sale/33917?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33917"
     },
     {
       "zip": "33920",
-      "url": "https://www.stellarmls.com/homes-for-sale/33920?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33920"
     },
     {
       "zip": "33935",
-      "url": "https://www.stellarmls.com/homes-for-sale/33935?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33935"
     },
     {
       "zip": "33936",
-      "url": "https://www.stellarmls.com/homes-for-sale/33936?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33936"
     },
     {
       "zip": "33950",
-      "url": "https://www.stellarmls.com/homes-for-sale/33950?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/postalcode-33950"
     },
     {
       "zip": "33954",
-      "url": "https://www.stellarmls.com/homes-for-sale/33954?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/postalcode-33954"
     },
     {
       "zip": "33955",
-      "url": "https://www.stellarmls.com/homes-for-sale/33955?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/postalcode-33955"
     },
     {
       "zip": "33966",
-      "url": "https://www.stellarmls.com/homes-for-sale/33966?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33966"
     },
     {
       "zip": "33971",
-      "url": "https://www.stellarmls.com/homes-for-sale/33971?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33971"
     },
     {
       "zip": "33980",
-      "url": "https://www.stellarmls.com/homes-for-sale/33980?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/postalcode-33980"
     },
     {
       "zip": "33981",
-      "url": "https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/postalcode-33981"
     },
     {
       "zip": "33982",
-      "url": "https://www.stellarmls.com/homes-for-sale/33982?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/postalcode-33982"
     },
     {
       "zip": "33993",
-      "url": "https://www.stellarmls.com/homes-for-sale/33993?referrer=278015732&newConstruction=true&propertyType=House"
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/fort-myers/postalcode-33993"
+    },
+    {
+      "zip": "34223",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34223"
+    },
+    {
+      "zip": "34241",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34241"
+    },
+    {
+      "zip": "34275",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34275"
+    },
+    {
+      "zip": "34285",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34285"
+    },
+    {
+      "zip": "34286",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34286"
+    },
+    {
+      "zip": "34288",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34288"
+    },
+    {
+      "zip": "34289",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34289"
+    },
+    {
+      "zip": "34292",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34292"
+    },
+    {
+      "zip": "34293",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34293"
     }
   ],
-  "filter": {
-    "newConstruction": true,
-    "propertyType": "House",
-    "verified": "Stellar Smart Search — New Construction: Yes; verified directly for Florida, Port Charlotte and ZIP 33981."
-  }
+  "scope": "ShowingNew new homes only; inventory and counts change. All location result destinations opened and confirmed on Sabatino Campilii's personal portal.",
+  "zeroResultsAtCheck": [
+    "33909",
+    "33954",
+    "34285"
+  ]
 }
