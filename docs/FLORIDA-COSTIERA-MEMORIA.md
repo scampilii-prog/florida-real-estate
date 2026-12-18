@@ -824,3 +824,8 @@ Petición de Tino: no navegar a otra página para mostrar el selector; incorpora
 
 - Commit ac02992a8d12a8c6c30e685d3aec30f441ee925a: auditoría estructural aprobada en ambas ramas; navegador en producción confirmó contenido original Buy y Sell, sin cronograma ni enlaces. El guard de integridad Questions ahora reconoce el cierre de main correcto tras el script de 1,010 preguntas, manteniendo la comprobación contra texto sobrante.
 - Tino rechazó la imagen anterior de Calculators. Se crea una ilustración editorial fotorrealista propia (calculadora, maqueta de casa, documentos; sin personas) mediante imagen generada, convertida a WebP (1400×933; 154 KB), con atribución honesta. Retirada fotografía urbana incorrecta del fondo y la anterior foto del profesional. Banner crema/navy/dorado y contacto con contraste; todos los cálculos permanecen intactos. Archivo images/calculator-hero-real-estate.webp; pendiente comprobación del despliegue.
+
+
+## 18 diciembre 2026 — Google Analytics Florida Costiera
+- GA4 Measurement ID G-8W6C9LCS43 (solo Florida Costiera). Integración central en middleware de producción, incluido Kneeland, sin cambios de diseño ni enlaces. Preview sin analítica. Aviso existente con opción explícita permitir/declinar; publicidad desactivada y URL inicial sin parámetros. Política de privacidad actualizada. No tocar OceanFL, ShowingNew ni casasfl.com. Sin nuevos planes de pago. Pendiente comprobar despliegue y recepción de datos en GA4 Realtime; no afirmar recepción hasta verificar.
+ - Prueba local Node: syntax de ambos JS, ausencia de carga sin permiso o en preview, carga con permiso y URL sin query, inyección Home y Kneeland aprobadas. Prueba de interacción visual y GA4 pendiente.
