@@ -414,44 +414,6 @@
     "slot": "content-1"
   },
   {
-    "category": "boca",
-    "title": "File:FL Boca Grande HD Anchor Inn03.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/FL_Boca_Grande_HD_Anchor_Inn03.jpg/1280px-FL_Boca_Grande_HD_Anchor_Inn03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:FL_Boca_Grande_HD_Anchor_Inn03.jpg",
-    "author": "Ebyabe",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 4288,
-    "height": 3216,
-    "file": "images/fc-local-027.webp",
-    "sha256": "1862f3adc1a071fa4fe4d88005b9ed7a3125e4ba9b2609a673520581bdfadfd6",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "index.html",
-    "slot": "content-1"
-  },
-  {
-    "category": "siesta",
-    "title": "File:Siesta Key Beach. Sarasota - panoramio - 4net (6).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_%286%29.jpg/1280px-Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_(6).jpg",
-    "author": "4net",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "width": 2896,
-    "height": 1944,
-    "file": "images/fc-local-066.webp",
-    "sha256": "745618a25a303ea9b534e3b0443125746fbfc4d81963b7a91b6399976e396471",
-    "pixels": [
-      1100,
-      738
-    ],
-    "page": "index.html",
-    "slot": "content-9"
-  },
-  {
     "category": "siesta",
     "title": "File:Siesta Key Beach TV-001-0002.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Siesta_Key_Beach_TV-001-0002.jpg/1280px-Siesta_Key_Beach_TV-001-0002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -609,5 +571,118 @@
     "slot": "hero",
     "file": "images/florida-costiera-closing-costs-coastal-keys.webp",
     "retained": true
+  },
+  {
+    "file": "images/fc-local-027.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:FL_Boca_Grande_HD_Anchor_Inn03.jpg",
+    "author": "Ebyabe",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "FL Boca Grande HD Anchor Inn03.jpg",
+    "page": "index.html",
+    "slot": "content-1"
+  },
+  {
+    "file": "images/fc-local-005.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Boca_Grande_South_Bridge.jpg",
+    "author": "Sanibel sun",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Boca Grande South Bridge.jpg",
+    "page": "index.html",
+    "slot": "content-2"
+  },
+  {
+    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Englewood%20Beach081915%20024NEW.jpg?width=960",
+    "source": "https://commons.wikimedia.org/wiki/File:Englewood_Beach081915_024NEW.jpg",
+    "title": "Englewood Beach081915 024NEW.jpg",
+    "author": "Guspederson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "retained": true,
+    "page": "index.html",
+    "slot": "content-3"
+  },
+  {
+    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Rotonda.jpg?width=900",
+    "source": "https://commons.wikimedia.org/wiki/File:Rotonda.jpg",
+    "title": "Rotonda.jpg",
+    "author": "Timothy McDougall",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rotonda.jpg",
+    "retained": true,
+    "page": "index.html",
+    "slot": "content-4"
+  },
+  {
+    "file": "images/fc-local-047.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_Charlotte_Beach.jpg",
+    "author": "PCHS-NJROTC",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Port Charlotte Beach.jpg",
+    "page": "index.html",
+    "slot": "content-5"
+  },
+  {
+    "file": "images/fc-region-020.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Venice_Jetty.jpg",
+    "author": "JJBers",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Venice Jetty.jpg",
+    "page": "index.html",
+    "slot": "content-6"
+  },
+  {
+    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Venetian%20Waterway%20Park.JPG?width=900",
+    "source": "https://commons.wikimedia.org/wiki/File:Venetian_Waterway_Park.JPG",
+    "title": "Venetian Waterway Park.JPG",
+    "author": "Sanibel sun",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "retained": true,
+    "page": "index.html",
+    "slot": "content-7"
+  },
+  {
+    "file": "images/nokomis-beach-sunset-birds.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Nokomis.jpg",
+    "author": "Dripen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Nokomis.jpg",
+    "page": "index.html",
+    "slot": "content-8"
+  },
+  {
+    "file": "images/fc-local-056.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Gilchrist_Park_Punta_Gorda_FL_06.jpg",
+    "author": "PCHS-NJROTC",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Gilchrist Park Punta Gorda FL 06.jpg",
+    "page": "index.html",
+    "slot": "content-9"
+  },
+  {
+    "file": "images/fc-region-011.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Sarasota,_Florida.jpg",
+    "author": "Patrick Braga",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Skyline of Sarasota, Florida.jpg",
+    "page": "index.html",
+    "slot": "content-10"
+  },
+  {
+    "file": "images/fc-local-066.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_(6).jpg",
+    "author": "4net",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Siesta Key Beach. Sarasota - panoramio - 4net (6).jpg",
+    "page": "index.html",
+    "slot": "content-11"
   }
 ]

@@ -214,8 +214,9 @@ for(const page of buyerStages){const html=read(page),main=html.match(/<main\b[\s
 const sellerGuide=read('sellers-guide.html');for(const term of ['Before you renovate','Living areas & bedrooms','Kitchen & bathrooms','Ready for professional photography','Before each showing'])assert(sellerGuide.includes(term),'Seller preparation missing '+term);assert(!read('sell.html').includes('7 Smart Moves to Help Your Home Sell Faster'),'Duplicate seller preparation block returned');console.log('Buyer stage content and practical seller preparation editorial safeguards passed.');
 
 // Focused home, search and community content safeguards.
-assert(!home.includes('<div class="fc-coast-ribbon"'),'Duplicated moving community ribbon returned');
-assert(!home.includes('id="fc-community-slider-script"'),'Inactive carousel returned');
+assert(home.includes('<div class="fc-coast-ribbon"'),'Approved community ribbon missing');
+assert(home.includes('id="fc-community-slider-script"')&&home.includes('belt.children[originals.length]')&&home.includes('fc-slider-toggle'),'Continuous community carousel missing');
+assert.equal((home.match(/<article class="fc-community-slide">/g)||[]).length,11,'All 11 community cards must remain');
 assert(home.includes('12198 Kneeland Terrace'),'Featured listing missing from Home');
 assert(read('search-properties.html').includes('fc-location-directory-grid'),'Search directory missing');
 assert(!read('communities.html').includes('href="boca-grande-florida-real-estate.html#fc-community-qa"'),'Community guide incorrectly skips its introduction');
