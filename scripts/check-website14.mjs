@@ -196,7 +196,7 @@ for(const [old,target] of Object.entries({"boca-grande":"boca-grande-florida-rea
 assert(calculators.includes('id="choose-calculator"'),'Closing costs redirect target missing');
 assert(!directory.includes('Published toll options'),'Unrelated toll table returned');
 assert(!closing.includes('images/fc-local-005.webp'),'Unrelated bridge photo returned');
-assert(read('new-construction.html').includes('results may include new and resale homes'),'MLS scope disclosure missing');
+assert(read('new-construction.html').includes('New Construction: Yes'),'Explicit MLS new construction filter missing');
 console.log('Editorial consolidation safeguards passed.');
 
 // Every Site Map link, including cross-page anchors, is checked against its actual destination.
@@ -221,5 +221,5 @@ assert(home.includes('12198 Kneeland Terrace'),'Featured listing missing from Ho
 assert(read('search-properties.html').includes('fc-location-directory-grid'),'Search directory missing');
 assert(!read('communities.html').includes('href="boca-grande-florida-real-estate.html#fc-community-qa"'),'Community guide incorrectly skips its introduction');
 assert(!read('communities.html').includes('images/fc-editorial-134.webp'),'Unrelated West Palm Beach photo returned');
-assert(read('new-construction.html').includes('This is not a new-construction-only feed.'),'MLS scope disclosure missing');
+assert(read('new-construction.html').includes('newConstruction=true&amp;propertyType=House'),'Unfiltered New Construction search');
 console.log('Home, property directory, New Construction and Communities editorial checks passed.');

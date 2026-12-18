@@ -1,118 +1,127 @@
 {
   "source": "https://www.stellarmls.com/",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "cities": [
     {
       "name": "Babcock Ranch",
-      "url": "https://www.stellarmls.com/homes-for-sale/33982?referrer=278015732",
+      "url": "https://www.stellarmls.com/homes-for-sale/33982?referrer=278015732&newConstruction=true&propertyType=House",
       "zips": "33982",
       "searchCoverage": "ZIP 33982, including surrounding areas"
     },
     {
       "name": "Punta Gorda",
-      "url": "https://www.stellarmls.com/homes-for-sale/punta-gorda-fl?referrer=278015732",
+      "url": "https://www.stellarmls.com/homes-for-sale/punta-gorda-fl?referrer=278015732&newConstruction=true&propertyType=House",
       "zips": "33950 · 33955"
     },
     {
       "name": "Port Charlotte",
-      "url": "https://www.stellarmls.com/homes-for-sale/port-charlotte-fl?referrer=278015732",
-      "zips": "33954 · 33980"
+      "url": "https://www.stellarmls.com/homes-for-sale/port-charlotte-fl?referrer=278015732&newConstruction=true&propertyType=House",
+      "zips": "33954 · 33980 · 33981"
     },
     {
       "name": "North Fort Myers",
-      "url": "https://www.stellarmls.com/homes-for-sale/north-fort-myers-fl?referrer=278015732",
+      "url": "https://www.stellarmls.com/homes-for-sale/north-fort-myers-fl?referrer=278015732&newConstruction=true&propertyType=House",
       "zips": "33903 · 33917"
     },
     {
       "name": "Fort Myers",
-      "url": "https://www.stellarmls.com/homes-for-sale/fort-myers-fl?referrer=278015732",
+      "url": "https://www.stellarmls.com/homes-for-sale/fort-myers-fl?referrer=278015732&newConstruction=true&propertyType=House",
       "zips": "33905 · 33913 · 33966"
     },
     {
       "name": "Cape Coral",
-      "url": "https://www.stellarmls.com/homes-for-sale/cape-coral-fl?referrer=278015732",
+      "url": "https://www.stellarmls.com/homes-for-sale/cape-coral-fl?referrer=278015732&newConstruction=true&propertyType=House",
       "zips": "33909 · 33993"
     },
     {
       "name": "Lehigh Acres",
-      "url": "https://www.stellarmls.com/homes-for-sale/lehigh-acres-fl?referrer=278015732",
+      "url": "https://www.stellarmls.com/homes-for-sale/lehigh-acres-fl?referrer=278015732&newConstruction=true&propertyType=House",
       "zips": "33936 · 33971"
     },
     {
       "name": "Alva",
-      "url": "https://www.stellarmls.com/homes-for-sale/alva-fl?referrer=278015732",
+      "url": "https://www.stellarmls.com/homes-for-sale/alva-fl?referrer=278015732&newConstruction=true&propertyType=House",
       "zips": "33920"
     },
     {
       "name": "LaBelle",
-      "url": "https://www.stellarmls.com/homes-for-sale/labelle-fl?referrer=278015732",
+      "url": "https://www.stellarmls.com/homes-for-sale/labelle-fl?referrer=278015732&newConstruction=true&propertyType=House",
       "zips": "33935"
     }
   ],
   "zipCodes": [
     {
       "zip": "33903",
-      "url": "https://www.stellarmls.com/homes-for-sale/33903?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33903?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33905",
-      "url": "https://www.stellarmls.com/homes-for-sale/33905?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33905?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33909",
-      "url": "https://www.stellarmls.com/homes-for-sale/33909?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33909?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33913",
-      "url": "https://www.stellarmls.com/homes-for-sale/33913?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33913?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33917",
-      "url": "https://www.stellarmls.com/homes-for-sale/33917?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33917?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33920",
-      "url": "https://www.stellarmls.com/homes-for-sale/33920?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33920?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33935",
-      "url": "https://www.stellarmls.com/homes-for-sale/33935?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33935?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33936",
-      "url": "https://www.stellarmls.com/homes-for-sale/33936?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33936?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33950",
-      "url": "https://www.stellarmls.com/homes-for-sale/33950?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33950?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33954",
-      "url": "https://www.stellarmls.com/homes-for-sale/33954?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33954?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33955",
-      "url": "https://www.stellarmls.com/homes-for-sale/33955?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33955?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33966",
-      "url": "https://www.stellarmls.com/homes-for-sale/33966?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33966?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33971",
-      "url": "https://www.stellarmls.com/homes-for-sale/33971?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33971?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33980",
-      "url": "https://www.stellarmls.com/homes-for-sale/33980?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33980?referrer=278015732&newConstruction=true&propertyType=House"
+    },
+    {
+      "zip": "33981",
+      "url": "https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33982",
-      "url": "https://www.stellarmls.com/homes-for-sale/33982?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33982?referrer=278015732&newConstruction=true&propertyType=House"
     },
     {
       "zip": "33993",
-      "url": "https://www.stellarmls.com/homes-for-sale/33993?referrer=278015732"
+      "url": "https://www.stellarmls.com/homes-for-sale/33993?referrer=278015732&newConstruction=true&propertyType=House"
     }
-  ]
+  ],
+  "filter": {
+    "newConstruction": true,
+    "propertyType": "House",
+    "verified": "Stellar Smart Search — New Construction: Yes; verified directly for Florida, Port Charlotte and ZIP 33981."
+  }
 }
