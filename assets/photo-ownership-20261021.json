@@ -392,7 +392,7 @@
       733
     ],
     "page": "new-construction.html",
-    "slot": "content-1"
+    "slot": "hero"
   },
   {
     "category": "boca",
@@ -412,25 +412,6 @@
     ],
     "page": "boca-grande.html",
     "slot": "content-1"
-  },
-  {
-    "category": "town",
-    "title": "File:West Palm Beach - Waterfront - Intracoastal Waterway & Downtown Skyline - Panorama (15300572403).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/West_Palm_Beach_-_Waterfront_-_Intracoastal_Waterway_%26_Downtown_Skyline_-_Panorama_%2815300572403%29.jpg/1280px-West_Palm_Beach_-_Waterfront_-_Intracoastal_Waterway_%26_Downtown_Skyline_-_Panorama_%2815300572403%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:West_Palm_Beach_-_Waterfront_-_Intracoastal_Waterway_%26_Downtown_Skyline_-_Panorama_(15300572403).jpg",
-    "author": "Jared",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "width": 5025,
-    "height": 1867,
-    "file": "images/fc-editorial-134.webp",
-    "sha256": "fc7f8a36358d2ef11bb63808978cae3a3a779ad7f49599984c20fcba4ae35745",
-    "pixels": [
-      1100,
-      409
-    ],
-    "page": "communities.html",
-    "slot": "content-10"
   },
   {
     "category": "boca",
