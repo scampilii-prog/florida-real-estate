@@ -12,6 +12,9 @@ export async function onRequest(context){
  const restricted=/^\/(?:private-preview|docs|scripts|functions|\.github|\.git)(?:\/|$)/i.test(decoded)||/^\/[^/]+\.(?:md|txt|zip|lock)$/i.test(decoded)||/^\/(?:_routes\.json|_redirects|_headers|package(?:-lock)?\.json|ask-tino-preview(?:\.html)?|calculators_seis_funcionales_footer_aprobado(?:\.html)?|Florida-Closing-Timeline-OFFLINE(?:\.html)?)(?:\/|$)/i.test(decoded);
  if(restricted||/^\/assets\/buyer-timeline\.(?:css|js)$/i.test(decoded))return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
  if(!(preview||(production&&PUBLIC_LAUNCH)))return new Response(page,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Retry-After':'3600'}});
+ const aliases={"boca-grande":"/boca-grande-florida-real-estate","cape-haze":"/cape-haze-placida-florida-real-estate","englewood":"/englewood-manasota-key-florida-real-estate","nokomis-casey-key":"/nokomis-casey-key-florida-real-estate","punta-gorda-isles":"/punta-gorda-isles-florida-real-estate","venice":"/venice-florida-real-estate","closing-costs":"/calculators#choose-calculator"};
+ const route=decoded.replace(/^\//,'').replace(/\/$/,'').replace(/\.html$/,'');
+ if(Object.hasOwn(aliases,route)){const target=new URL(aliases[route],url);target.search=url.search;return Response.redirect(target,301);}
  const response=await context.next(),headers=new Headers(response.headers);
  const privateOrInternal=/^\/(?:private-preview|docs|scripts|\.github)(?:\/|$)/.test(path)||/\b(?:ask-tino-preview|calculators_seis|Florida-Closing-Timeline-OFFLINE)\b/i.test(path);
  if(preview||privateOrInternal)headers.set('X-Robots-Tag','noindex, nofollow');

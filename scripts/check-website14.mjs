@@ -120,7 +120,8 @@ console.log('Website 15 Questions navigation and form safeguards present.');
 // Google launch guard: sitemap lists every public page once, excludes offline/demo pages.
 const sitemapXml=read('sitemap.xml');
 const listed=[...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-const expectedPublic=productionPages.filter(n=>!['index.html','investment-center.html'].includes(n)).map(n=>'https://floridacostiera.com/'+n.replace(/\.html$/,''));
+const consolidatedRoutes={"boca-grande.html":"boca-grande-florida-real-estate","cape-haze.html":"cape-haze-placida-florida-real-estate","englewood.html":"englewood-manasota-key-florida-real-estate","nokomis-casey-key.html":"nokomis-casey-key-florida-real-estate","punta-gorda-isles.html":"punta-gorda-isles-florida-real-estate","venice.html":"venice-florida-real-estate","closing-costs.html":"calculators"};
+const expectedPublic=productionPages.filter(n=>!['index.html','investment-center.html',...Object.keys(consolidatedRoutes)].includes(n)).map(n=>'https://floridacostiera.com/'+n.replace(/\.html$/,''));
 expectedPublic.push('https://floridacostiera.com/');
 assert.equal(new Set(listed).size,listed.length,'Duplicate sitemap locations');
 for(const u of expectedPublic)assert(listed.includes(u),'Missing sitemap URL: '+u);
@@ -138,7 +139,7 @@ for(const url of listed){
 }
 
 for(const page of productionPages){
- const html=read(page), expected='https://floridacostiera.com/'+(page==='index.html'?'':page==='investment-center.html'?'calculators':page.replace(/\.html$/,''));
+ const html=read(page), expected='https://floridacostiera.com/'+(page==='index.html'?'':page==='investment-center.html'?'calculators':(consolidatedRoutes[page]||page.replace(/\.html$/,'')));
  const canonicals=[...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/g)];
  assert.equal(canonicals.length,1,page+' must have one canonical');
  assert(canonicals[0][0].includes('href="'+expected+'"'),page+' canonical must match its final Cloudflare URL');
@@ -188,3 +189,12 @@ execFileSync(process.execPath,[new URL('./check-ask-tino-research.mjs',import.me
 execFileSync(process.execPath,[new URL('./check-ask-tino-policy.mjs',import.meta.url).pathname],{stdio:'inherit'});
 
 execFileSync(process.execPath,[new URL('./check-investment-hub.mjs',import.meta.url).pathname],{stdio:'inherit'});
+
+// Editorial consolidation safeguards.
+const redirects=read('_redirects'), directory=read('guides.html');
+for(const [old,target] of Object.entries({"boca-grande":"boca-grande-florida-real-estate","cape-haze":"cape-haze-placida-florida-real-estate","englewood":"englewood-manasota-key-florida-real-estate","nokomis-casey-key":"nokomis-casey-key-florida-real-estate","punta-gorda-isles":"punta-gorda-isles-florida-real-estate","venice":"venice-florida-real-estate","closing-costs":"calculators#choose-calculator"}))for(const suffix of ['', '.html', '/'])assert(redirects.includes('/'+old+suffix+' /'+target+' 301'),'Missing redirect: '+old+suffix);
+assert(calculators.includes('id="choose-calculator"'),'Closing costs redirect target missing');
+assert(!directory.includes('Published toll options'),'Unrelated toll table returned');
+assert(!closing.includes('images/fc-local-005.webp'),'Unrelated bridge photo returned');
+assert(read('new-construction.html').includes('results may include new and resale homes'),'MLS scope disclosure missing');
+console.log('Editorial consolidation safeguards passed.');

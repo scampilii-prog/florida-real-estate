@@ -447,25 +447,6 @@
   },
   {
     "category": "golf",
-    "title": "File:Falcons Fire Golf Course in Orlando.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Falcons_Fire_Golf_Course_in_Orlando.jpg/1280px-Falcons_Fire_Golf_Course_in_Orlando.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Falcons_Fire_Golf_Course_in_Orlando.jpg",
-    "author": "ReunionVacationHomes.com",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 5369,
-    "height": 3577,
-    "file": "images/fc-editorial-047.webp",
-    "sha256": "4ee275f8eb3ea9ffd0d8da82817648284411c657e4ad92c6a504084271652410",
-    "pixels": [
-      1100,
-      733
-    ],
-    "page": "rotonda-west.html",
-    "slot": "content-1"
-  },
-  {
-    "category": "golf",
     "title": "File:Inverness Golf & Country Club, Florida.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Inverness_Golf_%26_Country_Club%2C_Florida.jpg/1280px-Inverness_Golf_%26_Country_Club%2C_Florida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Inverness_Golf_%26_Country_Club,_Florida.jpg",
@@ -661,12 +642,6 @@
     "slot": "content-2"
   },
   {
-    "page": "englewood.html",
-    "slot": "content-1",
-    "file": "images/sarasota-sand-shore.webp",
-    "retained": true
-  },
-  {
     "category": "beach",
     "title": "File:Miami Beach - Florida's Gold Coast from the Air.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Miami_Beach_-_Florida%27s_Gold_Coast_from_the_Air.jpg/1280px-Miami_Beach_-_Florida%27s_Gold_Coast_from_the_Air.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -684,25 +659,6 @@
     ],
     "page": "englewood.html",
     "slot": "content-2"
-  },
-  {
-    "category": "homes",
-    "title": "File:Punta Gorda Residential District house 5.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Punta_Gorda_Residential_District_house_5.jpg/1280px-Punta_Gorda_Residential_District_house_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Punta_Gorda_Residential_District_house_5.jpg",
-    "author": "Wknight94",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "width": 3072,
-    "height": 2304,
-    "file": "images/fc-editorial-122.webp",
-    "sha256": "5eace08d7c082c64f76a4e563717a9c07d7c56199f6a3d29d9cddca7c98bc0ec",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "wellen-park-florida-real-estate.html",
-    "slot": "content-1"
   },
   {
     "category": "homes",
@@ -800,334 +756,6 @@
     "slot": "content-1"
   },
   {
-    "category": "boca",
-    "title": "File:Boca Grande South Bridge.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Boca_Grande_South_Bridge.jpg/1280px-Boca_Grande_South_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Boca_Grande_South_Bridge.jpg",
-    "author": "Sanibel sun",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "width": 3264,
-    "height": 2448,
-    "file": "images/fc-local-005.webp",
-    "sha256": "61430b942ddebd437ba793b96c183e31c695bfc68d7a4359da0e495b8791d613",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "closing-costs.html",
-    "slot": "content-1"
-  },
-  {
-    "page": "guides.html",
-    "slot": "content-1",
-    "file": "images/longboat-key-millar-bay.webp",
-    "retained": true
-  },
-  {
-    "category": "boca",
-    "title": "File:House in Boca Grande, Florida.JPG",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/House_in_Boca_Grande%2C_Florida.JPG/1280px-House_in_Boca_Grande%2C_Florida.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:House_in_Boca_Grande,_Florida.JPG",
-    "author": "Fredlyfish4",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 3264,
-    "height": 2448,
-    "file": "images/fc-local-006.webp",
-    "sha256": "3fa86856b39ce6cadad92acc900878f6e9a96900793134dde1474aaa787d814b",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "guides.html",
-    "slot": "content-2"
-  },
-  {
-    "category": "sarasota",
-    "title": "File:Sarasota Bay - Sarasota, Florida 2023-01-23 (01).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sarasota_Bay_-_Sarasota%2C_Florida_2023-01-23_%2801%29.jpg/1280px-Sarasota_Bay_-_Sarasota%2C_Florida_2023-01-23_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Sarasota_Bay_-_Sarasota,_Florida_2023-01-23_(01).jpg",
-    "author": "Ryan Hodnett",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 5576,
-    "height": 3136,
-    "file": "images/fc-region-007.webp",
-    "sha256": "3df4f20722863ecf967851c87948676ad051ce03d08b5f58ec291d2076a60571",
-    "pixels": [
-      1100,
-      619
-    ],
-    "page": "guides.html",
-    "slot": "content-3"
-  },
-  {
-    "category": "sarasota",
-    "title": "File:Sarasota, Florida 2023-01-23 (04).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sarasota%2C_Florida_2023-01-23_%2804%29.jpg/1280px-Sarasota%2C_Florida_2023-01-23_%2804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Sarasota,_Florida_2023-01-23_(04).jpg",
-    "author": "Ryan Hodnett",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 5338,
-    "height": 3002,
-    "file": "images/fc-region-008.webp",
-    "sha256": "f7551ed85b9af71efac3753974f9c05380cbe6a2159b229224aa30e84a749df7",
-    "pixels": [
-      1100,
-      619
-    ],
-    "page": "guides.html",
-    "slot": "content-4"
-  },
-  {
-    "category": "golf",
-    "title": "File:Plantation Preserve Golf Course & Club in July 2024.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Plantation_Preserve_Golf_Course_%26_Club_in_July_2024.jpg/1280px-Plantation_Preserve_Golf_Course_%26_Club_in_July_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Plantation_Preserve_Golf_Course_%26_Club_in_July_2024.jpg",
-    "author": "Gatorfan252525",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 4032,
-    "height": 3024,
-    "file": "images/fc-editorial-052.webp",
-    "sha256": "9ca62d7adddff7b08fdbad97bec5f61edacb54e070e5d200d74d87c67e2774a9",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "guides.html",
-    "slot": "content-5"
-  },
-  {
-    "category": "venice",
-    "title": "File:Venice Jetty.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Venice_Jetty.jpg/1280px-Venice_Jetty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Venice_Jetty.jpg",
-    "author": "JJBers",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 1420,
-    "height": 1235,
-    "file": "images/fc-region-020.webp",
-    "sha256": "dc7546827e2c9b5a4227a65c91726fe2f8bd10ea4a6775873d408e791a0b5070",
-    "pixels": [
-      978,
-      850
-    ],
-    "page": "guides.html",
-    "slot": "content-6"
-  },
-  {
-    "category": "boca",
-    "title": "File:Boca Grande Banner.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Boca_Grande_Banner.jpg/1280px-Boca_Grande_Banner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Boca_Grande_Banner.jpg",
-    "author": "Fredlyfish4",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 3264,
-    "height": 466,
-    "file": "images/fc-local-008.webp",
-    "sha256": "ef34503310c060cd5d0cd9a6b166cc461163e5529a49f223e04c007c4dc1872e",
-    "pixels": [
-      1100,
-      157
-    ],
-    "page": "guides.html",
-    "slot": "content-7"
-  },
-  {
-    "category": "beach",
-    "title": "File:Beach Fort Lauderdale Lago Mar Beach Florida Atlantic Coast.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Beach_Fort_Lauderdale_Lago_Mar_Beach_Florida_Atlantic_Coast.jpg/1280px-Beach_Fort_Lauderdale_Lago_Mar_Beach_Florida_Atlantic_Coast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Beach_Fort_Lauderdale_Lago_Mar_Beach_Florida_Atlantic_Coast.jpg",
-    "author": "EgorovaSvetlana",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 4320,
-    "height": 2751,
-    "file": "images/fc-editorial-005.webp",
-    "sha256": "2ce3b19832a4bcde0f871fb873cbec4bc00d15726b0704a49584940b109d886a",
-    "pixels": [
-      1100,
-      700
-    ],
-    "page": "guides.html",
-    "slot": "content-8"
-  },
-  {
-    "category": "marina",
-    "title": "File:A stack of boats at the Key Largo Harbor Marina.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/A_stack_of_boats_at_the_Key_Largo_Harbor_Marina.jpg/1280px-A_stack_of_boats_at_the_Key_Largo_Harbor_Marina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:A_stack_of_boats_at_the_Key_Largo_Harbor_Marina.jpg",
-    "author": "Baron Maddock",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "width": 4608,
-    "height": 3456,
-    "file": "images/fc-editorial-073.webp",
-    "sha256": "39c13ccae3d9ca436bb9fdac8234e0cc91d070163f75e558a956068c4e13dbbf",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "guides.html",
-    "slot": "content-9"
-  },
-  {
-    "category": "siesta",
-    "title": "File:Siesta Key Beach Pavilion .jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Siesta_Key_Beach_Pavilion_.jpg/1280px-Siesta_Key_Beach_Pavilion_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Siesta_Key_Beach_Pavilion_.jpg",
-    "author": "Ryan Gamma",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 1800,
-    "height": 1200,
-    "file": "images/fc-local-064.webp",
-    "sha256": "5facd3b96da55134ab03ac8c136a4187b56e70d41a6ac16c8952b45e5c0840e9",
-    "pixels": [
-      1100,
-      733
-    ],
-    "page": "guides.html",
-    "slot": "content-10"
-  },
-  {
-    "page": "guides.html",
-    "slot": "content-11",
-    "file": "images/boca-grande-historic-lighthouse.webp",
-    "retained": true
-  },
-  {
-    "category": "marina",
-    "title": "File:Sea Isle Marina Miami Florida left 20100213.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Sea_Isle_Marina_Miami_Florida_left_20100213.jpg/1280px-Sea_Isle_Marina_Miami_Florida_left_20100213.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Sea_Isle_Marina_Miami_Florida_left_20100213.jpg",
-    "author": "Averette",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "width": 3072,
-    "height": 2304,
-    "file": "images/fc-editorial-074.webp",
-    "sha256": "2cd033394843ea2a0ea127f81e14114fc6303523cdeaf16932b8eb1e23c7456f",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "guides.html",
-    "slot": "content-12"
-  },
-  {
-    "category": "sarasota",
-    "title": "File:Sarasota Bay - Sarasota, Florida 2023-01-23 (03).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Sarasota_Bay_-_Sarasota%2C_Florida_2023-01-23_%2803%29.jpg/1280px-Sarasota_Bay_-_Sarasota%2C_Florida_2023-01-23_%2803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Sarasota_Bay_-_Sarasota,_Florida_2023-01-23_(03).jpg",
-    "author": "Ryan Hodnett",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 5937,
-    "height": 3339,
-    "file": "images/fc-region-009.webp",
-    "sha256": "4fd9d8059c1fd3497cc7a0abd86979af75fda721af29ac376ea9f52afc28217a",
-    "pixels": [
-      1100,
-      619
-    ],
-    "page": "guides.html",
-    "slot": "content-13"
-  },
-  {
-    "category": "golf",
-    "title": "File:Osprey Point Golf Course in west Boca Raton, FL.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Osprey_Point_Golf_Course_in_west_Boca_Raton%2C_FL.jpg/1280px-Osprey_Point_Golf_Course_in_west_Boca_Raton%2C_FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Osprey_Point_Golf_Course_in_west_Boca_Raton,_FL.jpg",
-    "author": "Gatorfan252525",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 4032,
-    "height": 3024,
-    "file": "images/fc-editorial-053.webp",
-    "sha256": "4992fefeb4f9d1aca81f0b6304dfd851130bfef093e5d5bf4d05a560b3513bad",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "guides.html",
-    "slot": "content-14"
-  },
-  {
-    "category": "venice",
-    "title": "File:Venice FL Hotel01.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Venice_FL_Hotel01.jpg/1280px-Venice_FL_Hotel01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Venice_FL_Hotel01.jpg",
-    "author": "Ebyabe",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "width": 3264,
-    "height": 2448,
-    "file": "images/fc-region-022.webp",
-    "sha256": "bc1ad4c78288fcb5144c444c04a729f17cb15c4a1b81133a1dcd08b01928e532",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "guides.html",
-    "slot": "content-15"
-  },
-  {
-    "category": "boca",
-    "title": "File:Gasparillla Inn at Boca Grande Florida (11370743003).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Gasparillla_Inn_at_Boca_Grande_Florida_%2811370743003%29.jpg/1280px-Gasparillla_Inn_at_Boca_Grande_Florida_%2811370743003%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Gasparillla_Inn_at_Boca_Grande_Florida_(11370743003).jpg",
-    "author": "Trish Hartmann from Tampa, Florida, USA",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "width": 3764,
-    "height": 2463,
-    "file": "images/fc-local-009.webp",
-    "sha256": "7c7925cae6c8e80f5895580b3821b0c56a63bcdb6df3cadbec1275c724a1e08f",
-    "pixels": [
-      1100,
-      720
-    ],
-    "page": "guides.html",
-    "slot": "content-16"
-  },
-  {
-    "page": "guides.html",
-    "slot": "content-17",
-    "file": "images/nokomis-beach-pavilion.webp",
-    "retained": true
-  },
-  {
-    "category": "sarasota",
-    "title": "File:Pond - Sarasota Jungle Gardens - Sarasota, Florida - DSC02006.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Pond_-_Sarasota_Jungle_Gardens_-_Sarasota%2C_Florida_-_DSC02006.jpg/1280px-Pond_-_Sarasota_Jungle_Gardens_-_Sarasota%2C_Florida_-_DSC02006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Pond_-_Sarasota_Jungle_Gardens_-_Sarasota,_Florida_-_DSC02006.jpg",
-    "author": "Daderot",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "width": 5472,
-    "height": 3648,
-    "file": "images/fc-region-010.webp",
-    "sha256": "095955973bd0178e001e6e7c151f40fec36205a1f7cc8a16294e879e0f2972d6",
-    "pixels": [
-      1100,
-      733
-    ],
-    "page": "guides.html",
-    "slot": "content-18"
-  },
-  {
-    "page": "guides.html",
-    "slot": "content-19",
-    "file": "images/siesta-key-beach-pavilion.webp",
-    "retained": true
-  },
-  {
     "category": "venice",
     "title": "File:Venice FL Blalock House02.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Venice_FL_Blalock_House02.jpg/1280px-Venice_FL_Blalock_House02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1144,25 +772,6 @@
       825
     ],
     "page": "terms.html",
-    "slot": "content-1"
-  },
-  {
-    "category": "boca",
-    "title": "File:Port Boca Grande Lighthouse (16960574465).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Port_Boca_Grande_Lighthouse_%2816960574465%29.jpg/1280px-Port_Boca_Grande_Lighthouse_%2816960574465%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Port_Boca_Grande_Lighthouse_(16960574465).jpg",
-    "author": "Pete Markham from Loretto, USA",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "width": 4928,
-    "height": 3264,
-    "file": "images/fc-local-010.webp",
-    "sha256": "d6b5a89eb612ce58d6005778c707a713dee6eefa4c183ceba8056baf18641182",
-    "pixels": [
-      1100,
-      729
-    ],
-    "page": "seller-closing-costs.html",
     "slot": "content-1"
   },
   {
@@ -1297,25 +906,6 @@
     ],
     "page": "buyer-closing-costs.html",
     "slot": "content-2"
-  },
-  {
-    "category": "beach",
-    "title": "File:Delray Beach, Florida aerial view.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Delray_Beach%2C_Florida_aerial_view.jpg/1280px-Delray_Beach%2C_Florida_aerial_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Delray_Beach,_Florida_aerial_view.jpg",
-    "author": "Quintin Soloviev",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "width": 5076,
-    "height": 3387,
-    "file": "images/fc-editorial-008.webp",
-    "sha256": "846ee7ac5feec5e24a96a85c939977e0ea91b84cdf5643eff95b54bb9fcaa418",
-    "pixels": [
-      1100,
-      734
-    ],
-    "page": "nokomis-casey-key-florida-real-estate.html",
-    "slot": "content-1"
   },
   {
     "category": "beach",
@@ -1544,25 +1134,6 @@
     ],
     "page": "communities.html",
     "slot": "content-10"
-  },
-  {
-    "category": "beach",
-    "title": "File:Clearwater Beach, Florida (35407253602).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Clearwater_Beach%2C_Florida_%2835407253602%29.jpg/1280px-Clearwater_Beach%2C_Florida_%2835407253602%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Clearwater_Beach,_Florida_(35407253602).jpg",
-    "author": "Michel Rathwell from Cornwall, Canada",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "width": 5700,
-    "height": 3900,
-    "file": "images/fc-editorial-012.webp",
-    "sha256": "a46b1cbffeefdff7874dce25d2d5d48b257fc1dfe292095328fa73362cd95654",
-    "pixels": [
-      1100,
-      753
-    ],
-    "page": "englewood-manasota-key-florida-real-estate.html",
-    "slot": "content-1"
   },
   {
     "category": "beach",
@@ -1899,25 +1470,6 @@
   },
   {
     "category": "town",
-    "title": "File:Former A&P Historic Clematis Street Business District West Palm Beach.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Former_A%26P_Historic_Clematis_Street_Business_District_West_Palm_Beach.jpg/1280px-Former_A%26P_Historic_Clematis_Street_Business_District_West_Palm_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Former_A%26P_Historic_Clematis_Street_Business_District_West_Palm_Beach.jpg",
-    "author": "Phillip Pessar",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "width": 4394,
-    "height": 2929,
-    "file": "images/fc-editorial-140.webp",
-    "sha256": "d08a03dcd8c8112241b27a7340ed2fc1fb6b954380a42414e419cf7a6ad361ba",
-    "pixels": [
-      1100,
-      733
-    ],
-    "page": "venice-florida-real-estate.html",
-    "slot": "content-1"
-  },
-  {
-    "category": "town",
     "title": "File:Former McCrory Store Downtown West Palm Beach.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Former_McCrory_Store_Downtown_West_Palm_Beach.jpg/1280px-Former_McCrory_Store_Downtown_West_Palm_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Former_McCrory_Store_Downtown_West_Palm_Beach.jpg",
@@ -1956,25 +1508,6 @@
   },
   {
     "category": "beach",
-    "title": "File:Clearwater Beach, Florida (35444853421).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Clearwater_Beach%2C_Florida_%2835444853421%29.jpg/1280px-Clearwater_Beach%2C_Florida_%2835444853421%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Clearwater_Beach,_Florida_(35444853421).jpg",
-    "author": "Michel Rathwell from Cornwall, Canada",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "width": 5616,
-    "height": 3744,
-    "file": "images/fc-editorial-020.webp",
-    "sha256": "21c140c585d572ebafa99a13b6413411d6c318654b5ffc1f8463eed680533acc",
-    "pixels": [
-      1100,
-      733
-    ],
-    "page": "nokomis-casey-key.html",
-    "slot": "content-1"
-  },
-  {
-    "category": "beach",
     "title": "File:Clearwater Beach, Florida (35444792521).jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Clearwater_Beach%2C_Florida_%2835444792521%29.jpg/1280px-Clearwater_Beach%2C_Florida_%2835444792521%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Clearwater_Beach,_Florida_(35444792521).jpg",
@@ -1991,25 +1524,6 @@
     ],
     "page": "nokomis-casey-key.html",
     "slot": "content-2"
-  },
-  {
-    "category": "gulf",
-    "title": "File:Naples (Florida) - Fishing Pier @ Florida's Gulf Coast (15965670176).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Naples_%28Florida%29_-_Fishing_Pier_%40_Florida%27s_Gulf_Coast_%2815965670176%29.jpg/1280px-Naples_%28Florida%29_-_Fishing_Pier_%40_Florida%27s_Gulf_Coast_%2815965670176%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Naples_(Florida)_-_Fishing_Pier_@_Florida%27s_Gulf_Coast_(15965670176).jpg",
-    "author": "Reinhard Link from Germany",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "width": 2048,
-    "height": 1152,
-    "file": "images/fc-editorial-026.webp",
-    "sha256": "e0c4090216dd2291848030a15c9584416e5e8fa620d5e8c5d0e050a7f51e662a",
-    "pixels": [
-      1100,
-      619
-    ],
-    "page": "mortgage-calculator.html",
-    "slot": "content-1"
   },
   {
     "category": "gulf",
@@ -2067,25 +1581,6 @@
     ],
     "page": "buyer-financing-preapproval.html",
     "slot": "content-2"
-  },
-  {
-    "category": "marina",
-    "title": "File:Delray Beach FL Marina Historic District 11.JPG",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Delray_Beach_FL_Marina_Historic_District_11.JPG/1280px-Delray_Beach_FL_Marina_Historic_District_11.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Delray_Beach_FL_Marina_Historic_District_11.JPG",
-    "author": "Pietro",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "width": 4000,
-    "height": 3000,
-    "file": "images/fc-editorial-105.webp",
-    "sha256": "6842feec9aec7bae22be6bf80df75ffaa0ff56cbe4741dc99ef953b85b6c76bc",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "cape-haze.html",
-    "slot": "content-1"
   },
   {
     "category": "charlotte",
@@ -2203,25 +1698,6 @@
   },
   {
     "category": "golf",
-    "title": "File:Golf course at sun 'n lake.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Golf_course_at_sun_%27n_lake.jpg/1280px-Golf_course_at_sun_%27n_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Golf_course_at_sun_%27n_lake.jpg",
-    "author": "MzMissey",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 4032,
-    "height": 2268,
-    "file": "images/fc-editorial-056.webp",
-    "sha256": "ee44dbaf22b9634516d869c5ecc06fedaad19502f4ecde05db8b7ff468ed4624",
-    "pixels": [
-      1100,
-      619
-    ],
-    "page": "home-valuation.html",
-    "slot": "content-1"
-  },
-  {
-    "category": "golf",
     "title": "File:Eastwood Golf Course - panoramio.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Eastwood_Golf_Course_-_panoramio.jpg/1280px-Eastwood_Golf_Course_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Eastwood_Golf_Course_-_panoramio.jpg",
@@ -2238,25 +1714,6 @@
     ],
     "page": "home-valuation.html",
     "slot": "content-2"
-  },
-  {
-    "category": "town",
-    "title": "File:Biscayne Wall Downtown Miami Florida - 1 May 2023.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Biscayne_Wall_Downtown_Miami_Florida_-_1_May_2023.jpg/1280px-Biscayne_Wall_Downtown_Miami_Florida_-_1_May_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Biscayne_Wall_Downtown_Miami_Florida_-_1_May_2023.jpg",
-    "author": "Phillip Pessar",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "width": 4032,
-    "height": 3024,
-    "file": "images/fc-editorial-145.webp",
-    "sha256": "d365d013c1a104f45dd1b0a4c1c9906a79ebae12982c4d3b5942955f53c6bbcd",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "venice.html",
-    "slot": "content-1"
   },
   {
     "category": "town",
@@ -2374,25 +1831,6 @@
   },
   {
     "category": "siesta",
-    "title": "File:Red Lifeguard Stand at Siesta Key Beach.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Red_Lifeguard_Stand_at_Siesta_Key_Beach.jpg/1280px-Red_Lifeguard_Stand_at_Siesta_Key_Beach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Red_Lifeguard_Stand_at_Siesta_Key_Beach.jpg",
-    "author": "Mickey Luigi Logitmark",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "width": 6000,
-    "height": 3376,
-    "file": "images/fc-local-074.webp",
-    "sha256": "c5d27a5fa6447c193aa5e89a5b05bafd9bcdc663ec4f6ef0db53bed0a395ada4",
-    "pixels": [
-      1100,
-      619
-    ],
-    "page": "boca-grande-florida-real-estate.html",
-    "slot": "content-1"
-  },
-  {
-    "category": "siesta",
     "title": "File:Siesta Key Beach. Sarasota - panoramio - 4net (1).jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_%281%29.jpg/1280px-Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_(1).jpg",
@@ -2469,25 +1907,6 @@
   },
   {
     "category": "nature",
-    "title": "File:Florida Lake Griffin State Park02.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Florida_Lake_Griffin_State_Park02.jpg/1280px-Florida_Lake_Griffin_State_Park02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Florida_Lake_Griffin_State_Park02.jpg",
-    "author": "Ebyabe",
-    "license": "CC BY 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
-    "width": 3264,
-    "height": 2448,
-    "file": "images/fc-editorial-160.webp",
-    "sha256": "c53c830330ef00429a64e8ca906e71bfb272d2cd77b197e3f12c1034ef13dfa3",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "punta-gorda-isles.html",
-    "slot": "content-1"
-  },
-  {
-    "category": "nature",
     "title": "File:Florida Lake Griffin State Park05.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Florida_Lake_Griffin_State_Park05.jpg/1280px-Florida_Lake_Griffin_State_Park05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Florida_Lake_Griffin_State_Park05.jpg",
@@ -2532,25 +1951,6 @@
   },
   {
     "category": "nature",
-    "title": "File:Florida Lake Griffin State Park04.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Florida_Lake_Griffin_State_Park04.jpg/1280px-Florida_Lake_Griffin_State_Park04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Florida_Lake_Griffin_State_Park04.jpg",
-    "author": "Ebyabe",
-    "license": "CC BY 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
-    "width": 3264,
-    "height": 2448,
-    "file": "images/fc-editorial-162.webp",
-    "sha256": "fc934c6a9fd2a9f34420d5092fbbcd3b846af2ba8e2927f9927743173f2449ea",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "punta-gorda-isles-florida-real-estate.html",
-    "slot": "content-1"
-  },
-  {
-    "category": "nature",
     "title": "File:Gfp-florida-everglades-national-park-lake-in-the-everglades.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Gfp-florida-everglades-national-park-lake-in-the-everglades.jpg/1280px-Gfp-florida-everglades-national-park-lake-in-the-everglades.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Gfp-florida-everglades-national-park-lake-in-the-everglades.jpg",
@@ -2586,25 +1986,6 @@
     ],
     "page": "punta-gorda-isles-florida-real-estate.html",
     "slot": "content-3"
-  },
-  {
-    "category": "nature",
-    "title": "File:Trail to Lake Munson Dam.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Trail_to_Lake_Munson_Dam.jpg/1280px-Trail_to_Lake_Munson_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Trail_to_Lake_Munson_Dam.jpg",
-    "author": "The Bushranger",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "width": 3264,
-    "height": 2448,
-    "file": "images/fc-editorial-169.webp",
-    "sha256": "9e36c646065d7adb138c53e87a76406bab754e7ed5690ea767cf900f97eab2bc",
-    "pixels": [
-      1100,
-      825
-    ],
-    "page": "florida-gulf-coast-condos-for-sale.html",
-    "slot": "content-1"
   },
   {
     "category": "siesta",
@@ -2681,25 +2062,6 @@
     ],
     "page": "buyer-property-search.html",
     "slot": "content-2"
-  },
-  {
-    "category": "nature",
-    "title": "File:Lake Jackson Bridge.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Lake_Jackson_Bridge.jpg/1280px-Lake_Jackson_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Lake_Jackson_Bridge.jpg",
-    "author": "Operator 16",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "width": 5712,
-    "height": 3213,
-    "file": "images/fc-editorial-184.webp",
-    "sha256": "f2ca3993b91ca000cc73a3310212a633550fdf194e8d83bfaeae7113474733ac",
-    "pixels": [
-      1100,
-      619
-    ],
-    "page": "florida-gulf-coast-homes-for-sale.html",
-    "slot": "content-1"
   },
   {
     "category": "nature",
