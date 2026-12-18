@@ -72,3 +72,8 @@ Scope: review of the 49 public HTML page headings, main content structure, known
 - Contact: retained synchronized lead form and direct contacts; compressed duplicated bios, contact links and property update explanation.
 - Guides: replaced duplicate directory with coastal due-diligence resource center, official links, distinct Caspersen Beach image moved from a redirected route, existing legacy anchors retained.
 - Seller checklist padding and two buyer guide hero crops refined.
+
+## Home and property search reconstruction (2026-12-18)
+- Home now has four distinct service pathways, a featured Port Charlotte listing, two accurately labeled community photographs and a concise professional introduction. Removed moving ribbon, dormant slider, duplicate directory, brokerage and international sections, repeated calls to action and stale photograph credits.
+- Search Properties keeps both City / Community and ZIP modes, all 44 choices and Stellar MLS destinations. The owner's property's photograph is the featured listing. Replaced nine repetitive photo cards (including unrelated regional photographs) with clearly grouped direct MLS links covering all 12 city choices (Port Charlotte in the featured listing), including Sarasota, and one community comparison link. No MLS feed is represented as integrated or independently filtered.
+- Kept shared lead form, navigation, and footer. Calculators and Questions not changed.

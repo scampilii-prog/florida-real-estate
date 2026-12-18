@@ -433,54 +433,6 @@
     "slot": "content-10"
   },
   {
-    "page": "search-properties.html",
-    "slot": "content-1",
-    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Rotonda.jpg?width=900",
-    "retained": true
-  },
-  {
-    "page": "search-properties.html",
-    "slot": "content-2",
-    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Boca%20Grande%20Lighthouse.jpg?width=900",
-    "retained": true
-  },
-  {
-    "page": "search-properties.html",
-    "slot": "content-4",
-    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Caspersen%20Beach%2C%20Manasota%20Key%2C%20Florida.jpg?width=900",
-    "retained": true
-  },
-  {
-    "page": "search-properties.html",
-    "slot": "content-5",
-    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Venice%20Florida%20Banner.jpg?width=900",
-    "retained": true
-  },
-  {
-    "page": "search-properties.html",
-    "slot": "content-6",
-    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Nokomis%20Beach.jpg?width=900",
-    "retained": true
-  },
-  {
-    "page": "search-properties.html",
-    "slot": "content-7",
-    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Gilchrist%20Park%20Punta%20Gorda%20FL%2001.jpg?width=900",
-    "retained": true
-  },
-  {
-    "page": "search-properties.html",
-    "slot": "content-8",
-    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Siesta%20Beach%20looking%20north.jpg?width=900",
-    "retained": true
-  },
-  {
-    "page": "search-properties.html",
-    "slot": "content-9",
-    "file": "https://commons.wikimedia.org/wiki/Special:FilePath/Venetian%20Waterway%20Park.JPG?width=900",
-    "retained": true
-  },
-  {
     "category": "boca",
     "title": "File:FL Boca Grande HD Anchor Inn03.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/FL_Boca_Grande_HD_Anchor_Inn03.jpg/1280px-FL_Boca_Grande_HD_Anchor_Inn03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
