@@ -13,6 +13,7 @@ for(const x of [...source.cities,...source.zipCodes]){
 }
 for(const m of html.matchAll(/(?:href|value)="(https:\/\/www\.showingnew\.com\/[^"<>]+)"/g))assert(m[1]===source.source||approved(m[1]),'Unapproved New Construction link '+m[1]);
 assert(!html.includes('stellarmls.com/homes-for-sale/'),'New Construction must not use Stellar MLS');
+assert(html.includes('href="https://www.showingnew.com/sabatinocampilii" target="_self" rel="noopener noreferrer" data-fc-same-tab>Search Anywhere in Florida</a>'),'Statewide search must open personalized ShowingNew in the same tab');
 assert(!/<iframe\b/i.test(html),'Search should direct visitors to ShowingNew, not embed it');
 assert.match(html,/<form\b[^>]*id="nc-quick-form"[^>]*data-fc-location-search/);
 assert.match(html,/<select id="nc-quick-location" required>/);
