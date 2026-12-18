@@ -16,8 +16,8 @@ assert(!html.includes('stellarmls.com/homes-for-sale/'),'New Construction must n
 assert(html.includes('href="https://www.showingnew.com/sabatinocampilii" target="_self" rel="noopener noreferrer" data-fc-same-tab>Search Anywhere in Florida</a>'),'Statewide search must open personalized ShowingNew in the same tab');
 assert(!/<iframe\b/i.test(html),'Search should direct visitors to ShowingNew, not embed it');
 assert.match(html,/<form\b[^>]*id="nc-quick-form"[^>]*data-fc-location-search/);
-assert.match(html,/<select id="nc-quick-location" required>/);
-assert.equal((html.match(/<option value="https:\/\/www\.showingnew\.com\//g)||[]).length,42);
+assert.match(html,/<select id="nc-quick-location" required><option value="https:\/\/www\.showingnew\.com\/sabatinocampilii" selected>All Florida<\/option>/);
+assert.equal((html.match(/<option value="https:\/\/www\.showingnew\.com\//g)||[]).length,43);
 for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
  const page=read(p);
  if(p==='new-construction.html')continue;
@@ -34,9 +34,9 @@ assert.equal(qualifies(anchor('https://www.showingnew.com/sabatinocampilii3/')),
 let selected='',handler,assigned='',prevented=false;
 const form={hasAttribute:name=>name==='data-fc-new-construction',querySelector:()=>({value:selected}),addEventListener:(name,fn)=>{assert.equal(name,'submit');handler=fn}};
 vm.runInNewContext(read('assets/fc-location-search.js'),{document:{querySelectorAll:()=>[form]},window:{location:{assign:u=>assigned=u}}});
-for(const entry of [...source.cities,...source.zipCodes]){selected=entry.url;handler({preventDefault(){prevented=true}});assert(prevented);assert.equal(assigned,entry.url)}
+for(const entry of [{url:source.source},...source.cities,...source.zipCodes]){selected=entry.url;handler({preventDefault(){prevented=true}});assert(prevented);assert.equal(assigned,entry.url)}
 for(const value of ['https://portal.onehome.com/','https://stellarmls.com.example.com/','https://www.stellarmls.com/homes-for-sale/33903?referrer=123','https://www.stellarmls.com/homes-for-sale/33903?referrer=278015732','https://www.showingnew.com/sabatinocampilii3/homes/florida/fort-myers/postalcode-33903','']){selected=value;assigned='';handler({preventDefault(){}});assert.equal(assigned,'','Unapproved destination '+value)}
-console.log('ShowingNew: 16 city/community selections and 26 ZIP links; personalized portal, same-tab search, and no ShowingNew on other public pages verified.');
+console.log('ShowingNew: All Florida plus 16 city/community selections and 26 ZIP links; personalized portal, same-tab search, and no ShowingNew on other public pages verified.');
 
 const home=read('index.html'), search=read('search-properties.html');
 for(const page of [home,search]){
