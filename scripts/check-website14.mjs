@@ -212,3 +212,13 @@ const buyerStages=['buyer-preparation.html','buyer-financing-preapproval.html','
 const stageImages=new Set();
 for(const page of buyerStages){const html=read(page),main=html.match(/<main\b[\s\S]*?<\/main>/i)?.[0];assert(main&&main.includes('fc-practical-guide'),page+' lacks practical guidance');assert(!main.includes('id="point0"'),page+' contains old generic repeated placeholder');assert(!html.includes('<nav class="fc-section-navigation fc-page-band"'),page+' contains duplicated generic navigation');const photo=html.match(/<style id="fc-local-hero-photo">[\s\S]*?url\(images\/([^)]+)\)/)?.[1];assert(photo&&!stageImages.has(photo),page+' missing or reused stage photo');stageImages.add(photo);assert((main.match(/<h2\b/g)||[]).length>=4,page+' must explain practical decisions');assert(main.includes('class="pg-next"'),page+' lacks a next action');}
 const sellerGuide=read('sellers-guide.html');for(const term of ['Before you renovate','Living areas & bedrooms','Kitchen & bathrooms','Ready for professional photography','Before each showing'])assert(sellerGuide.includes(term),'Seller preparation missing '+term);assert(!read('sell.html').includes('7 Smart Moves to Help Your Home Sell Faster'),'Duplicate seller preparation block returned');console.log('Buyer stage content and practical seller preparation editorial safeguards passed.');
+
+// Focused home, search and community content safeguards.
+assert(!home.includes('<div class="fc-coast-ribbon"'),'Duplicated moving community ribbon returned');
+assert(!home.includes('id="fc-community-slider-script"'),'Inactive carousel returned');
+assert(home.includes('12198 Kneeland Terrace'),'Featured listing missing from Home');
+assert(read('search-properties.html').includes('fc-location-directory-grid'),'Search directory missing');
+assert(!read('communities.html').includes('href="boca-grande-florida-real-estate.html#fc-community-qa"'),'Community guide incorrectly skips its introduction');
+assert(!read('communities.html').includes('images/fc-editorial-134.webp'),'Unrelated West Palm Beach photo returned');
+assert(read('new-construction.html').includes('This is not a new-construction-only feed.'),'MLS scope disclosure missing');
+console.log('Home, property directory, New Construction and Communities editorial checks passed.');
