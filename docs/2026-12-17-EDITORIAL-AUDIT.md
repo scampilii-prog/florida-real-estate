@@ -52,3 +52,10 @@ Scope: review of the 49 public HTML page headings, main content structure, known
 - Removed unrelated golf/beach photos from repeated inquiries, irrelevant topic photographs and misleading hero pictures; forms remain available. Port Charlotte added to inquiry selector.
 - Home features the sourced images of Boca Grande, Rotonda West and Sarasota; all communities remain in their directory.
 - Remaining live click-through and additional factual/source verification are not certified by this commit.
+
+## Live verification after second publication
+- Opened all 34 unique page destinations linked by the published Site Map; 45 links including direct anchors accounted for, all destinations rendered main content, common header/footer and every referenced ID existed. All 11 main pages remained.
+- Verified the featured listing at /private-preview/12198-kneeland-terrace rendered its property heading and common shell.
+- New Construction initially showed transient horizontal overflow during load; rechecked after navigation settled at a 1363px browser viewport, 1348px document width; no overflow. It explicitly discloses that MLS results include new and resale homes.
+- Browser layout workflow succeeded for the second publication. Structural test identified two retired Homes/Condos fallback canonical tags with attributes in reverse order; corrected the canonical metadata here. Structural QA must pass again before declaring this build verified.
+- Not a certification of every third-party link, every factual claim in the Q&A corpus, or submission of real leads/agreements.
