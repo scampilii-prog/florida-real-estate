@@ -829,3 +829,5 @@ Petición de Tino: no navegar a otra página para mostrar el selector; incorpora
 ## 18 diciembre 2026 — Google Analytics Florida Costiera
 - GA4 Measurement ID G-8W6C9LCS43 (solo Florida Costiera). Integración central en middleware de producción, incluido Kneeland, sin cambios de diseño ni enlaces. Preview sin analítica. Aviso existente con opción explícita permitir/declinar; publicidad desactivada y URL inicial sin parámetros. Política de privacidad actualizada. No tocar OceanFL, ShowingNew ni casasfl.com. Sin nuevos planes de pago. Pendiente comprobar despliegue y recepción de datos en GA4 Realtime; no afirmar recepción hasta verificar.
  - Prueba local Node: syntax de ambos JS, ausencia de carga sin permiso o en preview, carga con permiso y URL sin query, inyección Home y Kneeland aprobadas. Prueba de interacción visual y GA4 pendiente.
+
+- Verificación pública de c47de2a: Home muestra etiqueta y opciones Analytics. Se detecta carrera de carga con el aviso anterior (dos botones de privacidad); corregir esperando evento load y conservar un solo aviso. Permitir nuevamente activa consentimiento tras retirada. Pendiente comprobación final y Realtime.

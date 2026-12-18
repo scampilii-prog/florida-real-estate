@@ -26,7 +26,7 @@ export async function onRequest(context){
    let output=source.replace(/(assets\/page-layout\.css)(?:\?[^"'\s<>]*)?/g,'$1?v=20261216-release3').replace(/(assets\/language-dropdown\.js)(?:\?[^"'\s<>]*)?/g,'$1?v=20261216-release3').replace(/<!-- FC-MASTER-HEADER -->|<header\b[^>]*class="[^"]*\bfc-site-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/i,()=>header.trim()).replace(/<!-- FC-MASTER-FOOTER -->|<footer\b[^>]*class="[^"]*\b(?:sc-unified-footer|sc-cc-footer)\b[^"]*"[^>]*>[\s\S]*?<\/footer>/i,()=>footer.trim());
    // Only production HTML receives analytics, including the existing listing URL.
    if(production&&!/googletagmanager\.com\/(?:gtag\/js|gtm\.js)|id=["']fc-analytics-loader["']/i.test(output)){
-    output=output.replace(/<\/head>/i,'<script id="fc-analytics-loader" defer src="/assets/fc-analytics.js?v=20261218"></script></head>');
+    output=output.replace(/<\/head>/i,'<script id="fc-analytics-loader" defer src="/assets/fc-analytics.js?v=20261218-2"></script></head>');
    }
    return new Response(output,{status:response.status,headers});
   }

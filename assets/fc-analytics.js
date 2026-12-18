@@ -7,7 +7,7 @@
  try{choice=localStorage.getItem(key)}catch{}
  const cleanURL=value=>{try{const u=new URL(value);return u.origin+u.pathname}catch{return ''}};
  function start(){
-  if(started)return;started=true;window['ga-disable-'+id]=false;
+  if(started){window['ga-disable-'+id]=false;window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});return;}started=true;window['ga-disable-'+id]=false;
   window.dataLayer=window.dataLayer||[];
   window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
   window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
@@ -50,5 +50,5 @@
   allow.addEventListener('click',()=>{setChoice('allow');box.hidden=true;try{localStorage.setItem('fc_privacy_notice_20261107','acknowledged')}catch{}});
   box.hidden=choice==='allow'||choice==='deny';
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ if(document.readyState==='complete')init();else window.addEventListener('load',init,{once:true});
 })();
