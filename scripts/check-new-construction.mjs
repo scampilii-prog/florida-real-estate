@@ -74,3 +74,13 @@ assert.equal(qScroll,712);assert.equal(qHash,'#coast-inquiry');assert(qFocus&&qP
 console.log('Questions CTA: actual shared inquiry container receives focus and scroll; one collapsed credit section.');
 
 assert(!home.includes('<a class="gold" href="search-properties.html#property-search">Search Properties</a>'),'duplicated Home search action');assert(!home.includes('src="images/fc-editorial-055.webp"'),'unrelated hotel image remains on Home');
+
+// The original directory remains as a recoverable source; the public route bypasses it.
+const middleware=vm.runInNewContext(read('functions/_middleware.js').replace('export async function onRequest','async function onRequest')+'\n;onRequest',{URL,Response,Headers,Request});
+for(const path of ['/new-construction','/new-construction.html','/new-construction/']){
+ const response=await middleware({request:new Request('https://floridacostiera.com'+path+'?utm_source=local-test'),next:()=>{throw Error('Do not serve intermediate new construction page')}});
+ assert.equal(response.status,302);assert.equal(response.headers.get('Location'),source.source);assert.equal(response.headers.get('Cache-Control'),'no-store');
+}
+assert(!read('sitemap.xml').includes('<loc>https://floridacostiera.com/new-construction</loc>'),'External redirect must not be indexed as a local page');
+const other=await middleware({request:new Request('https://floridacostiera.com/search-properties'),next:()=>new Response('Stellar MLS search',{headers:{'Content-Type':'text/plain'}})});assert.equal(await other.text(),'Stellar MLS search');
+console.log('New Construction route: direct personalized portal redirect; clean URL; Stellar route unchanged.');
