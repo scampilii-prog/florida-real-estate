@@ -103,3 +103,27 @@ html body .fc-location-search-form .fc-search-field select{border-radius:8px;min
 html body .fc-location-search-form .fc-search-submit{min-height:50px;border-radius:8px;margin-top:2px}
 html body .fc-location-search-form .fc-search-zip-help{font:400 12px/1.4 Manrope,Arial,sans-serif;color:#e1eaf0}
 @media(max-width:600px){html body .fc-location-search-form .fc-search-field select{font-size:16px}html body .fc-location-search-form .fc-search-mode span{font-size:13px;min-height:42px}}
+
+
+/* Compact, shared location search — visible choice, one clear action. */
+html body .home-hero .fc-location-search-card,html body .fc-idx-hero.fc-page-hero .fc-location-search-card{container-type:inline-size}
+html body .home-hero .fc-location-search-card h2,html body .fc-idx-hero.fc-page-hero .fc-location-search-card h2{margin-bottom:13px!important}
+html body .fc-location-search-form{gap:14px;align-items:start}
+html body .fc-location-search-form .fc-search-modes{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;width:max-content;max-width:100%;gap:8px 18px;padding:0;margin:0;border:0;border-radius:0;background:none}
+html body .fc-location-search-form .fc-search-mode{flex:0 1 auto}
+html body .fc-location-search-form .fc-search-mode span{min-height:36px;padding:7px 3px;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#e4ebf1;font-size:13px;box-shadow:none}
+html body .fc-location-search-form .fc-search-mode input:checked+span{background:transparent;color:#f5d9a5;border-bottom-color:#e1bd80;box-shadow:none}
+html body .fc-location-search-form .fc-search-mode:hover span{background:transparent;color:white}
+html body .fc-location-search-form .fc-search-field{gap:5px}
+html body .fc-location-search-form .fc-search-field select{min-height:44px;padding:9px 32px 9px 12px;border-radius:6px}
+html body .fc-location-search-form .fc-search-submit{width:auto!important;min-width:0;max-width:100%;min-height:44px;padding:9px 17px;margin:0;border-radius:6px;justify-self:start;justify-content:center;gap:10px;box-shadow:none}
+html body .fc-location-search-card :is(button,select,a):focus-visible{outline:2px solid #f3d89e!important;outline-offset:3px!important}
+html body .home-hero .fc-location-search-card .fc-location-note,html body .fc-idx-hero.fc-page-hero .fc-location-search-card .fc-location-note{margin:15px 0 0!important;line-height:1.55!important}
+html body .fc-location-search-card .fc-location-links{justify-content:flex-start;gap:8px 22px;margin-top:15px;padding-top:11px}
+@container (min-width:380px){
+  html body .fc-location-search-form{grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:12px}
+  html body .fc-location-search-form .fc-search-modes{grid-column:1/-1}
+  html body .fc-location-search-form .fc-search-field{grid-column:1;grid-row:2}
+  html body .fc-location-search-form .fc-search-submit{grid-column:2;grid-row:2;margin-top:23px}
+}
+@media(max-width:600px){html body .fc-location-search-form .fc-search-field select{font-size:16px}html body .fc-location-search-form .fc-search-mode span{min-height:40px}}
