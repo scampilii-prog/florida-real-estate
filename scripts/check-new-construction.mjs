@@ -28,6 +28,18 @@ assert(html.includes('Powered by&nbsp;&nbsp;'));
 assert(html.includes('images/fc-new-construction-sunset.webp'));
 assert(html.includes('/sabatino-campilii-i.jpg'));
 assert(!/<iframe\b/i.test(html),'Use official HTML widget, not a copy of whole ShowingNew site');
+const guide=html.match(/<section id="fc-newbuild-diligence-20261012"[\s\S]*?<\/section>/)[0];
+assert.equal((guide.match(/class="fc-nc-guide-stage"/g)||[]).length,4);
+assert.equal((guide.match(/<article>/g)||[]).length,12);
+assert(guide.includes('https://www.floridabar.org/public/consumer/pamphlet006/'));
+assert(guide.includes('https://www.flsenate.gov/Laws/Statutes/2026/553.837'));
+assert(guide.includes('https://flsenate.gov/Laws/Statutes/2026/475.278'));
+assert(guide.includes('https://www.nar.realtor/the-facts/consumer-guide-to-written-buyer-agreements'));
+assert(guide.includes('Compensation is negotiable'));
+assert(guide.includes('payment by the builder is not guaranteed'));
+assert(guide.includes('Plan your builder visit with Sabatino'));
+assert(html.includes('href="#fc-newbuild-diligence-20261012">Buyer guide'));
+
 for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
  const page=read(p);
  if(p==='new-construction.html')continue;
