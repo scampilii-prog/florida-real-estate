@@ -48,6 +48,9 @@ assert(guide.includes('Before visiting a builder'));
 assert(guide.includes('Your buyer’s agent can accompany you and register you with the builder according to its policy.'));
 assert(html.includes('.fc-nc-buyer-guide .fc-nc-guide-grid{border-left:3px solid #b58b4e}'));
 assert(guide.includes('Select any question to learn what to do and why it matters.'));
+assert.equal((guide.match(/href="#fc-nc-alert-title"/g)||[]).length,2);
+assert(html.includes('id="fc-nc-alert-title"'));
+assert(html.includes('#fc-nc-alert-title{scroll-margin-top:125px}'));
 
 for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
  const page=read(p);
