@@ -9,6 +9,17 @@
   // Google Translate integration there without installing a second widget.
   if(!menu||!select||!label)return;
   menu.classList.add('notranslate');menu.setAttribute('translate','no');
+  // Keep the public menu and native translation source in sync even when a cached
+  // or server-rendered header has only the previous four languages.
+  var languageList=menu.querySelector('.fc-header-language-menu');
+  Object.keys(names).forEach(function(code){
+   if(!Array.from(select.options).some(function(option){return option.value===code})){
+    var option=document.createElement('option');option.value=code;option.textContent=names[code];select.appendChild(option);
+   }
+   if(languageList&&!languageList.querySelector('[data-fc-language="'+code+'"]')){
+    var button=document.createElement('button');button.type='button';button.dataset.fcLanguage=code;button.textContent=names[code];button.setAttribute('aria-pressed','false');languageList.appendChild(button);
+   }
+  });
   if(!document.getElementById('universal-language-js')&&!document.querySelector('script[src*="translate_a/element.js"]')&&typeof window.googleTranslateElementInit!=='function'){
    var stored='en';try{stored=localStorage.getItem('sc_site_language')||'en'}catch(e){}
    select.value=names[stored]?stored:'en';
