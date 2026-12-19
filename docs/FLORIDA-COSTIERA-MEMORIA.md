@@ -881,3 +881,6 @@ Applied the 3px gold left accent to every question group across all five stages,
 
 ### 2026-12-18 — Buyer-agent education, not personal promotion
 Rewrote every buyer guide question and answer to concentrate on practical value of the buyer's own agent: registration, negotiating full purchase package, deposits, attorney review, financing, schedule, change orders, inspections, closing and warranty follow-up. Added 16th question about possible closing-cost credit from brokerage compensation, with approval/disclosure and no-guarantee qualification (Florida Realtors compensation and advertising resources). $0 out-of-pocket only when full agreed fee covered by builder. Removed Sabatino-specific promotion from advisory and guide, retaining official identity elsewhere and a return to ShowingNew search CTA. 16 questions, 5 stages, 15 source links, 60 directory links. Local checks passed. Main page e97adc2e5b1d93cf5bb7079ceb9246ce65123dc1; QA 2a35dce9dba1c17a99d647ca3d8d2038d486d388.
+
+### 2026-12-18 — Exact return navigation
+Added Back to buyer advice links at guide heading and final panel, targeting #fc-nc-alert-title with sticky-header scroll offset (125px desktop, 103px mobile). Preserved separate Explore new homes link. Page commit a84e7002d3ad948220ef257969e0ceb8c6f08f82; QA b5aa80f3df815892f2cca342e0a30a26d3e39198.
