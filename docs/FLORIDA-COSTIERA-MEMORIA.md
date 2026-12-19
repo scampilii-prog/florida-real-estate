@@ -864,3 +864,10 @@ Petición de Tino: no navegar a otra página para mostrar el selector; incorpora
 - Replaced the text-heavy card grid with four stages, twelve accessible native disclosure questions, visible one-line takeaways, and retained detailed guidance and 13 source references; shortened the adviser panel and placed its fee/relationship explanation in an expandable disclosure.
 - Official ShowingNew form and 60 locality links unchanged. Updated and passed `check-new-construction.mjs` locally. General `check-website14.mjs` could not run in the partial validation workspace because `site-map.html` is absent.
 - Main page commit: 03515573e62d24f1f7cdaa709cab89540e5e69a7; QA commit: 13c17154aeb12d116d6af24abfbdc45a49672ded.
+
+
+### 2026-12-18 — Integrated first-visit buyer advisory
+- At Tino’s request, the guide is now one continuous five-stage sequence, with the former separate dark adviser panel integrated as the first stage, followed by the original four stages and a dark final contact CTA.
+- A prominent advisory recommends involving an agent before making first contact with or registering with the builder. Three visible questions explain first-visit registration, negotiated compensation (builder payment may cover fees, but no universal guarantee), and why buying directly does not guarantee a discount. Ask for a written like-for-like comparison. No accusations against builders or guarantees of free services.
+- All 15 expandable questions, 13 source links, official ShowingNew form and 60 directory links retained; removed duplicate guide link from directory heading. Local `check-new-construction.mjs` passes.
+- Page commit 8450a31fe0f28c0dc65c34f948b264155595d160; test commit 65f1810ec7523e8af75fd33a4ffe70f4d7c4c756.
