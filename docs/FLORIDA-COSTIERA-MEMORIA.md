@@ -890,3 +890,7 @@ Added a visible search choice below the New Construction title: Search anywhere 
 
 ### 2026-12-18 — Final guide button corrected
 Per Tino’s clarification, the final dark guide panel now has a single Back to the buyer’s guide button targeting the guide heading (#fc-newbuild-diligence-20261012), not the hero search options. Local checks passed. Page commit 700d43b71c68ccd0bf4cbdfebfa9533810f7ebc6; QA cb927b69f988a35dd224447d673fef3e46f57028.
+
+
+### 2026-12-19 — Branded locality introduction before results
+At Tino’s request, the market dropdown’s 22 manual city/county selections now open a local panoramic introduction with a location-specific title, enlarged original transparent portrait, and explicit link to official ShowingNew results. Existing city/county directory links with matching destinations use the same introduction. Featured daily-update link remains the official ShowingNew automatic market; no claim that other city results are a provider daily feed. State persists through the market URL and browser back. Original search, filters, guide, and official destinations preserved. JavaScript syntax validated; GitHub main commit a0315a1201d1a2476aa2caae1bad0fb7b09c417f. Production still showed previous version on first check; live deployment pending verification.
