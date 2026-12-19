@@ -54,7 +54,7 @@ assert(html.includes('#fc-nc-alert-title{scroll-margin-top:125px}'));
 assert(html.includes('id="fc-nc-search-choice"'));
 assert(html.includes('href="#nc-area-search" data-fc-nc-scroll>Browse cities &amp; ZIP codes'));
 assert(html.includes('href="#nc-showing-search" data-fc-nc-scroll>Search anywhere in Florida'));
-assert(guide.includes('href="#fc-nc-search-choice" data-fc-nc-scroll>Choose where to search'));
+assert(guide.includes('href="#fc-newbuild-diligence-20261012" data-fc-nc-scroll>Back to the buyer’s guide'));
 assert(html.includes('id="fc-nc-exact-navigation"'));
 
 for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
