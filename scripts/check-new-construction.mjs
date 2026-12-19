@@ -4,9 +4,11 @@ import vm from 'node:vm';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const html=read('new-construction.html');
 const source=JSON.parse(read('assets/new-construction-locations.json'));
-const approved=u=>{const x=new URL(u);return x.protocol==='https:'&&x.hostname==='www.showingnew.com'&&x.pathname.startsWith('/sabatinocampilii/homes/florida/')&&/\/(city-|postalcode-)[a-z0-9-]+\/?$/.test(x.pathname)&&!x.search;};
-assert.equal(source.cities.length,16);assert.equal(source.zipCodes.length,26);
-for(const x of [...source.cities,...source.zipCodes]){
+const allLinks=[...source.cities,...source.zipCodes,...source.counties,...source.amenities,source.allCommunities];
+const official=new Set(allLinks.map(x=>x.url));
+const approved=u=>{const x=new URL(u);return x.protocol==='https:'&&x.hostname==='www.showingnew.com'&&x.pathname.startsWith('/sabatinocampilii/')&&official.has(u);};
+assert.equal(source.cities.length,18);assert.equal(source.zipCodes.length,29);assert.equal(source.counties.length,4);assert.equal(source.amenities.length,8);
+for(const x of allLinks){
  assert(approved(x.url),x.url);
  const anchor=[...html.matchAll(/<a\b[^>]*>/g)].map(m=>m[0]).find(a=>a.includes('href="'+x.url.replaceAll('&','&amp;')+'"'));
  assert(anchor,x.url+' missing');assert(anchor.includes('target="_self"'));assert(anchor.includes('data-fc-same-tab'));
@@ -19,7 +21,8 @@ assert.match(html,/<input\b[^>]*name="SearchText"[^>]*value="" required/);
 for(const field of ['QuickMoveIn','PriceLow','PriceHigh','BedRooms','Bathrooms','SqFtLow'])assert(html.includes('name="'+field+'"'),field);
 assert(!html.includes('id="nc-quick-form"'),'Duplicate search form remains');
 assert(!html.includes('value="Tampa-St. Petersburg, FL Area"'),'Unwanted Tampa default');
-assert.equal((html.match(/class="fc-nc-link-details"/g)||[]).length,3);
+assert.equal((html.match(/class="fc-nc-region"/g)||[]).length,6);
+const directory=html.match(/<section id="nc-area-search"[\s\S]*?<\/section>/)[0];assert(!directory.includes("<details"),"Location links must be visible without expanding");
 assert(html.indexOf('id="nc-area-search"')<html.indexOf('class="fc-nc-paths"'));
 assert(html.includes('Powered by&nbsp;&nbsp;'));
 assert(html.includes('images/fc-new-construction-sunset.webp'));
@@ -38,7 +41,7 @@ const link=anchor(source.cities[0].url,{target:'_self','data-fc-same-tab':''});
 assert.equal(qualifies(link),false);assert.equal(link.target,'_self');assert(link.hasAttribute('data-fc-same-tab'));assert(!link.hasAttribute('data-fc-external'));assert(!link.hasAttribute('aria-description'));
 assert.equal(qualifies(anchor('https://stellarmls.com.example.com/')),true);
 assert.equal(qualifies(anchor('https://www.showingnew.com/sabatinocampilii3/')),true);
-console.log('ShowingNew: official personalized HTML widget, empty location, 42 verified city and ZIP links grouped into three regions, same-tab navigation and provider attribution.');
+console.log('ShowingNew: official personalized HTML widget, empty location, 18 cities and communities, 29 ZIPs, 4 counties and 8 scoped amenities visible, same-tab navigation and provider attribution.');
 const home=read('index.html'), search=read('search-properties.html');
 for(const page of [home,search]){
  assert.match(page,/<form\b[^>]*data-fc-search-modes/);

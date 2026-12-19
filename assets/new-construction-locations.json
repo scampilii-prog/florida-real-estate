@@ -76,6 +76,16 @@
       "name": "Wellen Park area (ZIP 34293)",
       "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34293",
       "searchCoverage": "ZIP 34293 includes areas outside Wellen Park; the general Wellen Park community-name search returned no homes."
+    },
+    {
+      "name": "Saint Cloud",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/orlando/city-saint-cloud",
+      "searchCoverage": "Official popular community search link"
+    },
+    {
+      "name": "Hollywood",
+      "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/broward-county-ft.-lauderdale/city-hollywood/",
+      "searchCoverage": "Official city results previously viewed"
     }
   ],
   "zipCodes": [
@@ -182,12 +192,80 @@
     {
       "zip": "34293",
       "url": "https://www.showingnew.com/sabatinocampilii/homes/florida/sarasota-bradenton/postalcode-34293"
+    },
+    {
+      "zip": "33953",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda/postalcode-33953"
+    },
+    {
+      "zip": "33914",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/fort-myers/postalcode-33914"
+    },
+    {
+      "zip": "34771",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/orlando/postalcode-34771"
     }
   ],
-  "scope": "ShowingNew new homes only; inventory and counts change. All location result destinations opened and confirmed on Sabatino Campilii's personal portal.",
+  "scope": "ShowingNew new homes only; inventory changes. Original home destinations and Hollywood viewed previously. Additional popular search links were read directly from the personalized ShowingNew homepage on 2026-12-18; amenities are explicitly Punta Gorda area only.",
   "zeroResultsAtCheck": [
     "33909",
     "33954",
     "34285"
-  ]
+  ],
+  "counties": [
+    {
+      "name": "Sarasota County",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/sarasota-bradenton/county-sarasota"
+    },
+    {
+      "name": "Charlotte County",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda/county-charlotte"
+    },
+    {
+      "name": "Lee County",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/fort-myers/county-lee"
+    },
+    {
+      "name": "Hillsborough County",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/sarasota-bradenton/county-hillsborough"
+    }
+  ],
+  "amenities": [
+    {
+      "name": "Green features",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda?green=true"
+    },
+    {
+      "name": "Pool",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda?pool=true"
+    },
+    {
+      "name": "Golf course",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda?golfcourse=true"
+    },
+    {
+      "name": "Gated community",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda?gated=true"
+    },
+    {
+      "name": "Parks",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda?parks=true"
+    },
+    {
+      "name": "Nature areas",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda?natureareas=true"
+    },
+    {
+      "name": "Views",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda?views=true"
+    },
+    {
+      "name": "Sports facilities",
+      "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda?sportsfacilities=true"
+    }
+  ],
+  "allCommunities": {
+    "name": "View all Punta Gorda area communities",
+    "url": "https://www.showingnew.com/sabatinocampilii/communities/florida/punta-gorda"
+  }
 }
