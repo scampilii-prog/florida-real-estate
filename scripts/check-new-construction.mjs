@@ -41,16 +41,21 @@ assert(guide.includes('must be disclosed to all interested parties'));
 assert(guide.includes('no credit is guaranteed'));
 assert(guide.includes('Going alone does not guarantee a discount'));
 assert(!/sabatino/i.test(guide));
-assert(html.includes('href="#fc-newbuild-diligence-20261012">Read the buyer’s guide ↓'));
+assert(html.includes('href="#fc-newbuild-diligence-20261012" data-fc-nc-scroll>Read the buyer’s guide ↓'));
 assert(html.indexOf('class="fc-nc-buy-alert"')<html.indexOf('id="nc-area-search"'));
 assert(guide.includes('Your new construction buyer’s guide'));
 assert(guide.includes('Before visiting a builder'));
 assert(guide.includes('Your buyer’s agent can accompany you and register you with the builder according to its policy.'));
 assert(html.includes('.fc-nc-buyer-guide .fc-nc-guide-grid{border-left:3px solid #b58b4e}'));
 assert(guide.includes('Select any question to learn what to do and why it matters.'));
-assert.equal((guide.match(/href="#fc-nc-alert-title"/g)||[]).length,2);
+assert.equal((guide.match(/href="#fc-nc-alert-title"/g)||[]).length,1);
 assert(html.includes('id="fc-nc-alert-title"'));
 assert(html.includes('#fc-nc-alert-title{scroll-margin-top:125px}'));
+assert(html.includes('id="fc-nc-search-choice"'));
+assert(html.includes('href="#nc-area-search" data-fc-nc-scroll>Browse cities &amp; ZIP codes'));
+assert(html.includes('href="#nc-showing-search" data-fc-nc-scroll>Search anywhere in Florida'));
+assert(guide.includes('href="#fc-nc-search-choice" data-fc-nc-scroll>Choose where to search'));
+assert(html.includes('id="fc-nc-exact-navigation"'));
 
 for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
  const page=read(p);
