@@ -4,7 +4,7 @@
   var header=document.querySelector('.fc-site-header');if(!header)return;
   var menu=header.querySelector('.fc-header-language'),select=header.querySelector('#oc-lang-static');
   var label=header.querySelector('[data-fc-language-label]');
-  var names={en:'English',es:'Español',it:'Italiano',pt:'Português'};
+  var names={en:'English',es:'Español',it:'Italiano',pt:'Português',fr:'Français'};
   // Some content pages have no inline translation engine. Provide the same
   // Google Translate integration there without installing a second widget.
   if(!menu||!select||!label)return;
@@ -28,7 +28,7 @@
    var target=document.getElementById('google_translate_element');
    if(!target){target=document.createElement('div');target.id='google_translate_element';document.body.appendChild(target)}
    window.googleTranslateElementInit=function(){
-    new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,es,it,pt',autoDisplay:false},'google_translate_element');
+    new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,es,it,pt,fr',autoDisplay:false},'google_translate_element');
     var count=0,timer=setInterval(function(){if(applyLanguage()||++count>35)clearInterval(timer)},200);
    };
    var script=document.createElement('script');script.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';script.async=true;document.body.appendChild(script);
