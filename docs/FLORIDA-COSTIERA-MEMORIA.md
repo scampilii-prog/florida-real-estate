@@ -875,3 +875,6 @@ Petición de Tino: no navegar a otra página para mostrar el selector; incorpora
 
 ### 2026-12-18 — Concise first-visit guidance
 Replaced the three first-visit answers with short practical language: accompany/register with agent, advocate for buyer's interests, potential $0 out-of-pocket brokerage fee when builder fully covers agreed fee, and no automatic discount for purchasing without an agent. Removed the technical fee paragraph as requested, without promising universal free representation or accusing builders. All 15 questions and 60 links remain; local New Construction check passed. Page commit fb1e6a9ab7299739cf4a32dee454cc06d1950517; QA commit 2ac56ea2f7f068d384116e9f306469d2a0bb0ad7.
+
+### 2026-12-18 — Consistent guide styling
+Applied the 3px gold left accent to every question group across all five stages, not only the first visit. No text, links or behavior changed. Page commit a7c02a800ce0d7538f7cba962d2a07fae2b6d7b9.
