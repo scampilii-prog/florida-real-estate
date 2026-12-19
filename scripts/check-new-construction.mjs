@@ -35,8 +35,8 @@ assert(guide.includes('https://www.floridabar.org/public/consumer/pamphlet006/')
 assert(guide.includes('https://www.flsenate.gov/Laws/Statutes/2026/553.837'));
 assert(guide.includes('https://flsenate.gov/Laws/Statutes/2026/475.278'));
 assert(guide.includes('https://www.nar.realtor/the-facts/consumer-guide-to-written-buyer-agreements'));
-assert(guide.includes('Compensation is negotiable'));
-assert(guide.includes('payment by the builder is not guaranteed'));
+assert(guide.includes('When the builder covers the agreed fee in full, your out-of-pocket brokerage fee is $0.'));
+assert(guide.includes('Confirm the arrangement with your agent before your first visit.'));
 assert(guide.includes('Plan your builder visit with Sabatino'));
 assert(html.includes('href="#fc-newbuild-diligence-20261012">Read the buyer’s guide ↓'));
 
@@ -45,9 +45,9 @@ assert(guide.includes('Your new construction buyer’s guide'));
 assert(guide.includes('Could I lose my deposit?'));
 assert(guide.includes('Before visiting a builder'));
 assert(guide.includes('Will I get a lower price if I buy without an agent?'));
-assert(guide.includes('Buying directly does not guarantee a lower price.'));
+assert(guide.includes('Buying without an agent does not automatically save you money.'));
 assert(guide.includes('Will I have to pay my own agent?'));
-assert(guide.includes('Some builders require your agent to register you or accompany you on the first visit.'));
+assert(guide.includes('Your buyer’s agent accompanies you to the builder and registers you as their client.'));
 assert(!guide.includes('<aside class="fc-nc-adviser"'));
 assert(guide.includes('Select any question to learn what to do and why it matters.'));
 
