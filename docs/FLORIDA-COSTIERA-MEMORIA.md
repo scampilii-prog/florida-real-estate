@@ -884,3 +884,6 @@ Rewrote every buyer guide question and answer to concentrate on practical value 
 
 ### 2026-12-18 — Exact return navigation
 Added Back to buyer advice links at guide heading and final panel, targeting #fc-nc-alert-title with sticky-header scroll offset (125px desktop, 103px mobile). Preserved separate Explore new homes link. Page commit a84e7002d3ad948220ef257969e0ceb8c6f08f82; QA b5aa80f3df815892f2cca342e0a30a26d3e39198.
+
+### 2026-12-18 — Statewide vs. location search
+Added a visible search choice below the New Construction title: Search anywhere in Florida targets the original ShowingNew widget; Browse cities & ZIP codes targets the location directory. Replaced the duplicate final guide links with one Choose where to search CTA pointing to the choice; retained the small upper guide Back to buyer advice link. Exact local anchor handling with header offsets; original widget and all 60 listing links unchanged. Local check-new-construction passes. Page commit 13f855d88a804a6fb3e8bf05d614072075e90308; QA bdd9b0541fa6c92f0bf6a0f7c07c0814b950fade.
