@@ -887,3 +887,6 @@ Added Back to buyer advice links at guide heading and final panel, targeting #fc
 
 ### 2026-12-18 — Statewide vs. location search
 Added a visible search choice below the New Construction title: Search anywhere in Florida targets the original ShowingNew widget; Browse cities & ZIP codes targets the location directory. Replaced the duplicate final guide links with one Choose where to search CTA pointing to the choice; retained the small upper guide Back to buyer advice link. Exact local anchor handling with header offsets; original widget and all 60 listing links unchanged. Local check-new-construction passes. Page commit 13f855d88a804a6fb3e8bf05d614072075e90308; QA bdd9b0541fa6c92f0bf6a0f7c07c0814b950fade.
+
+### 2026-12-18 — Final guide button corrected
+Per Tino’s clarification, the final dark guide panel now has a single Back to the buyer’s guide button targeting the guide heading (#fc-newbuild-diligence-20261012), not the hero search options. Local checks passed. Page commit 700d43b71c68ccd0bf4cbdfebfa9533810f7ebc6; QA cb927b69f988a35dd224447d673fef3e46f57028.
