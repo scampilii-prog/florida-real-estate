@@ -878,3 +878,6 @@ Replaced the three first-visit answers with short practical language: accompany/
 
 ### 2026-12-18 — Consistent guide styling
 Applied the 3px gold left accent to every question group across all five stages, not only the first visit. No text, links or behavior changed. Page commit a7c02a800ce0d7538f7cba962d2a07fae2b6d7b9.
+
+### 2026-12-18 — Buyer-agent education, not personal promotion
+Rewrote every buyer guide question and answer to concentrate on practical value of the buyer's own agent: registration, negotiating full purchase package, deposits, attorney review, financing, schedule, change orders, inspections, closing and warranty follow-up. Added 16th question about possible closing-cost credit from brokerage compensation, with approval/disclosure and no-guarantee qualification (Florida Realtors compensation and advertising resources). $0 out-of-pocket only when full agreed fee covered by builder. Removed Sabatino-specific promotion from advisory and guide, retaining official identity elsewhere and a return to ShowingNew search CTA. 16 questions, 5 stages, 15 source links, 60 directory links. Local checks passed. Main page e97adc2e5b1d93cf5bb7079ceb9246ce65123dc1; QA 2a35dce9dba1c17a99d647ca3d8d2038d486d388.
