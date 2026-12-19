@@ -29,8 +29,8 @@ assert(html.includes('images/fc-new-construction-sunset.webp'));
 assert(html.includes('/sabatino-campilii-i.jpg'));
 assert(!/<iframe\b/i.test(html),'Use official HTML widget, not a copy of whole ShowingNew site');
 const guide=html.match(/<section id="fc-newbuild-diligence-20261012"[\s\S]*?<\/section>/)[0];
-assert.equal((guide.match(/class="fc-nc-guide-stage"/g)||[]).length,4);
-assert.equal((guide.match(/<details class="fc-nc-question">/g)||[]).length,12);
+assert.equal((guide.match(/class="fc-nc-guide-stage(?: fc-nc-first-visit)?"/g)||[]).length,5);
+assert.equal((guide.match(/<details class="fc-nc-question">/g)||[]).length,15);
 assert(guide.includes('https://www.floridabar.org/public/consumer/pamphlet006/'));
 assert(guide.includes('https://www.flsenate.gov/Laws/Statutes/2026/553.837'));
 assert(guide.includes('https://flsenate.gov/Laws/Statutes/2026/475.278'));
@@ -38,12 +38,18 @@ assert(guide.includes('https://www.nar.realtor/the-facts/consumer-guide-to-writt
 assert(guide.includes('Compensation is negotiable'));
 assert(guide.includes('payment by the builder is not guaranteed'));
 assert(guide.includes('Plan your builder visit with Sabatino'));
-assert(html.includes('href="#fc-newbuild-diligence-20261012">Before you sign'));
+assert(html.includes('href="#fc-newbuild-diligence-20261012">Read the buyer’s guide ↓'));
 
 assert(html.indexOf('class="fc-nc-buy-alert"')<html.indexOf('id="nc-area-search"'));
-assert(guide.includes('Before you sign a builder’s contract'));
+assert(guide.includes('Your new construction buyer’s guide'));
 assert(guide.includes('Could I lose my deposit?'));
-assert(guide.includes('Select any question to read the practical advice.'));
+assert(guide.includes('Before visiting a builder'));
+assert(guide.includes('Will I get a lower price if I buy without an agent?'));
+assert(guide.includes('Buying directly does not guarantee a lower price.'));
+assert(guide.includes('Will I have to pay my own agent?'));
+assert(guide.includes('Some builders require your agent to register you or accompany you on the first visit.'));
+assert(!guide.includes('<aside class="fc-nc-adviser"'));
+assert(guide.includes('Select any question to learn what to do and why it matters.'));
 
 for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
  const page=read(p);
