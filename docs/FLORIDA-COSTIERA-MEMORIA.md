@@ -871,3 +871,7 @@ Petición de Tino: no navegar a otra página para mostrar el selector; incorpora
 - A prominent advisory recommends involving an agent before making first contact with or registering with the builder. Three visible questions explain first-visit registration, negotiated compensation (builder payment may cover fees, but no universal guarantee), and why buying directly does not guarantee a discount. Ask for a written like-for-like comparison. No accusations against builders or guarantees of free services.
 - All 15 expandable questions, 13 source links, official ShowingNew form and 60 directory links retained; removed duplicate guide link from directory heading. Local `check-new-construction.mjs` passes.
 - Page commit 8450a31fe0f28c0dc65c34f948b264155595d160; test commit 65f1810ec7523e8af75fd33a4ffe70f4d7c4c756.
+
+
+### 2026-12-18 — Concise first-visit guidance
+Replaced the three first-visit answers with short practical language: accompany/register with agent, advocate for buyer's interests, potential $0 out-of-pocket brokerage fee when builder fully covers agreed fee, and no automatic discount for purchasing without an agent. Removed the technical fee paragraph as requested, without promising universal free representation or accusing builders. All 15 questions and 60 links remain; local New Construction check passed. Page commit fb1e6a9ab7299739cf4a32dee454cc06d1950517; QA commit 2ac56ea2f7f068d384116e9f306469d2a0bb0ad7.
