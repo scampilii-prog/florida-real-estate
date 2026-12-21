@@ -406,7 +406,7 @@ function submitSiteSearch(event){
  const condo=/condo|condom|apartament|appartament|apartamento|condomínio|condominio/.test(q);
  const rotonda=/rotonda/.test(q);
  const homes=/home|house|casa|casas|immobil|imóve|property|propert|vivienda|new construction|construcci|nuova costruzione/.test(q);
- let url=rotonda?'rotonda-west.html':condo?'search-properties.html?type=condo':homes?'search-properties.html?type=house':'search-properties.html';
+ let url=/port\s+charlotte/.test(q)?'port-charlotte.html':rotonda?'rotonda-west.html':condo?'search-properties.html?type=condo':homes?'search-properties.html?type=house':'search-properties.html';
  window.location.href=url; return false;
 }
 window.addEventListener('siteLanguageChanged',updateSiteSearchPlaceholder);
