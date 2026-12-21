@@ -104,7 +104,7 @@ function siteDirectoryReply(q,lang){
   if(explicitNew){const hits=cityLinks(SITE_DIRECTORY.show,explicitMLS?parts.filter(p=>newRx.test(p)).join(' ')||s:s);out.push(t.new,...(hits.length?hits.map(([name,url])=>link(name,url)):[link(t.search,'new-construction#nc-area-search')]),t.builder,link(t.advice,'new-construction#fc-newbuild-diligence-20261012'));}
   return out.join('\n\n');
  }
- if(navigation.test(s)&&/\b(?:link\w*|enlace\w*|donde|where|dove|ou|onde|guide|guia|calculator|calculadora)\b/.test(s)){
+ if(navigation.test(s)&&/\b(?:link\w*|enlace\w*|donde|where|dove|ou|onde|guide|guia|calculator|calculadora)\b/.test(s)&&(!detailed.test(s)||/\b(?:link\w*|enlace\w*|pagina|page|site|sitio|guide|guia|calculator|calculadora|calculateur|calcolatrice)\b/.test(s))){
  const routes=[
  [/closing costs|gastos de cierre|costos de cierre|spese di chiusura|custos de fechamento|frais de cloture/,/seller|vendedor|venditore|vendeur/.test(s)?'calculators#seller-net':/calculator|calculadora|calcolatrice|calculateur/.test(s)?'calculators#buyer-costs':'buyer-closing-costs'],
  [/financing|financiamiento|financiacion|pre.approval|preaprobacion|preapprovazione|financiamento|financement/,'buyer-financing-preapproval'],
