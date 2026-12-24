@@ -14,7 +14,7 @@ export async function onRequest({request}){
  let body;try{const text=await request.text();if(text.length>16000)return json({error:'Request too large.'},413);body=JSON.parse(text);}catch{return json({error:'Invalid JSON.'},400);}
  const message=typeof body?.message==='string'?body.message.trim():'';
  if(!message||message.length>2000)return json({error:'Enter 1–2,000 characters.'},400);
- const lang=language(message,body.language);
+ const lang=['en','es','it','pt','fr'].includes(body.language)?body.language:language(message,'en');
  const history=Array.isArray(body.history)?body.history:[];
  if(sensitiveInput(message)||history.some(item=>item?.role==='user'&&sensitiveInput(item.content)))return json({reply:sensitiveReply(lang),criteria:{},language:lang});
  let previous={};
@@ -32,9 +32,10 @@ export async function onRequest({request}){
  const prompt=upstreamPrompt(message,criteria,lang,history);if(!prompt)return respond(copy(lang).long);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),24000);
  try{
-  const response=await fetch(UPSTREAM,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt}),signal:controller.signal});
+  const response=await fetch(UPSTREAM,{method:'POST',headers:{'Content-Type':'application/json','Origin':'https://floridacostiera.com'},body:JSON.stringify({message:prompt,language:lang}),signal:controller.signal});
   if(!response.ok)throw Error('Upstream unavailable');
   let data=await response.json(),reply=data?.reply??data;
+  if(data?.version!=='V6'||data?.language!==lang)throw Error('Unexpected upstream version or language');
   for(let depth=0;depth<4;depth++){
    if(typeof reply==='string'&&reply.trim().startsWith('{')){try{reply=JSON.parse(reply);}catch{break;}}
    if(reply&&typeof reply==='object')reply=reply.reply??reply.choices?.[0]?.message?.content??'';else break;
@@ -42,7 +43,7 @@ export async function onRequest({request}){
   if(typeof reply!=='string'||!reply.trim())throw Error('Empty reply');
   const checked=validateModelReply(reply.trim().replace(/\\n/g,'\n').replace(/\*\*/g,''),lang);
   if(/no sé|no se (?:la respuesta|como responder)|no tengo (?:esa|informacion|información)|cannot answer|do not know|don't know/i.test(checked))return respond(usefulFallback(lang));
-  return respond(checked);
+  return json({reply:checked,criteria,language:lang,version:data.version,source:'worker'});
  }catch{return respond(copy(lang).error+usefulFallback(lang));}
  finally{clearTimeout(timer);}
 }
