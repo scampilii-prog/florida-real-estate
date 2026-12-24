@@ -1,2 +1,1 @@
-// Compatibility entry point: use the identical module URL as the shared loader.
-import('/assets/ask-tino-client.js?v=20261109-chooser2');
+(function(){if(document.getElementById('fc-ask-tino-clean'))return;var s=document.createElement('script');s.id='fc-ask-tino-clean';s.src=new URL('ask-tino-browser.js?v=20261224-sendfix',document.currentScript.src).href;document.head.appendChild(s);})();
