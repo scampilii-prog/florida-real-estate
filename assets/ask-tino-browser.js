@@ -401,7 +401,19 @@ async function submit(event){
  }
  state.busy=true;state.lang=selectedLanguage();privacyNotice(state.lang);state.criteria=updateCriteria(state.criteria,message);
  const history=state.history.slice(-4);state.history.push({role:'user',content:message.slice(0,600)});state.history=state.history.slice(-4);
- const user=document.createElement('div');user.className='tino-bubble notranslate';user.setAttribute('translate','no');user.textContent=message;user.style.background='#e8f3f0';messages.append(user);input.value='';
+ const user=document.createElement('div');user.className='tino-bubble notranslate';user.setAttribute('translate','no');user.textContent=message;
+ const preserveOriginal=()=>{
+  if(user.textContent!==message){
+   user.textContent=message;
+  }
+ };
+ const originalObserver=new MutationObserver(preserveOriginal);
+ originalObserver.observe(user,{
+  childList:true,
+  characterData:true,
+  subtree:true
+ });
+ user.style.background='#e8f3f0';messages.append(user);input.value='';
  const reply=document.createElement('div');reply.className='tino-bubble';reply.textContent=({es:'Estoy preparando tu respuesta y, si hace falta, consultando fuentes oficiales…',en:'Preparing your answer and consulting official sources if needed…',it:'Sto preparando la risposta e, se necessario, consultando fonti ufficiali…',pt:'Estou preparando a resposta e, se necessário, consultando fontes oficiais…',fr:'Je prépare votre réponse et, si nécessaire, je consulte des sources officielles…'}[state.lang]||'…');messages.append(reply);reply.scrollIntoView({behavior:'smooth',block:'end'});
  const myEpoch=resetEpoch,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),28000);
  activeController=controller;
