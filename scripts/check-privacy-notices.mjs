@@ -10,7 +10,7 @@ class Element{
  replaceChildren(...nodes){this.children=nodes}
  setAttribute(k,v){this[k]=v}
  getAttribute(k){return this[k]??null}
- scrollIntoView(){}
+ scrollIntoView(){} addEventListener(type,fn){(this.events??={})[type]=fn} after(node){this.nextSibling=node}
  before(node){notices.push(node)}
 }
 const notices=[],form=new Element(),input=new Element(),messages=new Element(),panel=new Element(),launcher=new Element();

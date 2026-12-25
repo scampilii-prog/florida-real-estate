@@ -14,6 +14,7 @@ return null;}
 
 // Exactly one sender; page-local structured state, not a shrinking list of facts.
 const state={criteria:{},history:[],lang:'en',busy:false};
+let transcript=[];
 const privacyCopy={
  en:['Messages are processed by this website and may be sent to an external AI service. Do not share identity documents, passwords or bank details. ','Privacy Policy'],
  es:['El sitio procesa tus mensajes y puede enviarlos a un servicio externo de IA. No compartas documentos de identidad, contraseñas ni datos bancarios. ','Política de privacidad'],
@@ -26,7 +27,10 @@ function privacyNotice(lang='en'){
  let notice=form.parentNode.querySelector('.tino-data-notice');
  if(!notice){notice=document.createElement('p');notice.className='tino-data-notice notranslate';notice.setAttribute('translate','no');notice.style.cssText='margin:8px 12px;font-size:12px;line-height:1.5;color:#435b6c';form.before(notice);}
  const text=privacyCopy[lang]||privacyCopy.en,link=document.createElement('a');link.href='/privacy#ask-tino-privacy';link.textContent=text[1];link.style.cssText='color:#153e59;text-decoration:underline';
- notice.replaceChildren(document.createTextNode(text[0]),link);
+ const compact=typeof transcript!=='undefined' && transcript.some(m=>m.role==='user');
+ notice.style.cssText=compact?'margin:2px 12px;font-size:11px;line-height:1.3;text-align:center;color:#435b6c':'margin:8px 12px;font-size:12px;line-height:1.5;color:#435b6c';
+ notice.replaceChildren(document.createTextNode(compact?'':text[0]),link);
+ const chooser=document.querySelector?.('#tinoPanel .tino-help-chooser');if(chooser){chooser.style.setProperty('display',compact?'none':'','important');if(compact)chooser.removeAttribute('open');}
 }
 function selectedLanguage(){
  const supported=['en','es','it','pt','fr'];
@@ -68,19 +72,19 @@ function renderReply(bubble,text,lang){
  }
 }
 const transcriptKey='fc-ask-tino-session-v1';
-let transcript=[];
+
 function persistTranscript(){try{sessionStorage.setItem(transcriptKey,JSON.stringify({messages:transcript,criteria:state.criteria,history:state.history}));}catch{}}
-function rememberMessage(role,content,lang){if(sensitiveInput(content))return;transcript.push({role,content,lang});persistTranscript();}
+function rememberMessage(role,content,lang){if(sensitiveInput(content))return;transcript.push({role,content,lang});persistTranscript();privacyNotice(lang);}
 function restoreTranscript(){
  const messages=document.getElementById('tinoMessages');if(!messages||messages.fcRestored)return;
  messages.fcRestored='1';
  try{const saved=JSON.parse(sessionStorage.getItem(transcriptKey)||'null');if(saved&&Array.isArray(saved.messages)){transcript=saved.messages.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&!sensitiveInput(m.content));state.criteria=cleanCriteria(saved.criteria||{});state.history=Array.isArray(saved.history)?saved.history.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&!sensitiveInput(m.content)).slice(-8):[];}}catch{}
  for(const m of transcript){const b=document.createElement('div');b.className='tino-bubble notranslate';b.setAttribute('translate','no');if(m.role==='user'){b.textContent=m.content;b.style.background='#e8f3f0';}else renderReply(b,m.content,m.lang);messages.append(b);}
- if(transcript.length)messages.scrollTop=messages.scrollHeight;
+ if(transcript.length)messages.scrollTop=messages.scrollHeight;privacyNotice(selectedLanguage());
  const panel=document.getElementById('tinoPanel');if(!panel)return;
  const reset=document.createElement('button');reset.type='button';reset.className='notranslate';reset.setAttribute('translate','no');reset.style.cssText='align-self:center;background:none;border:0;text-decoration:underline;font-size:12px;cursor:pointer;color:inherit';
  const update=()=>{reset.textContent=({en:'New conversation',es:'Nueva conversación',it:'Nuova conversazione',pt:'Nova conversa',fr:'Nouvelle conversation'})[selectedLanguage()];};update();document.addEventListener('change',update);window.addEventListener('siteLanguageChanged',update);
- reset.addEventListener('click',()=>{if(state.busy)return;transcript=[];state.history=[];state.criteria={};try{sessionStorage.removeItem(transcriptKey);}catch{}while(messages.children.length>1)messages.lastElementChild.remove();});messages.after(reset);
+ reset.addEventListener('click',()=>{if(state.busy)return;transcript=[];state.history=[];state.criteria={};try{sessionStorage.removeItem(transcriptKey);}catch{}while(messages.children.length>1)messages.lastElementChild.remove();privacyNotice(selectedLanguage());});messages.after(reset);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreTranscript,{once:true});else restoreTranscript();
 async function submit(event){
