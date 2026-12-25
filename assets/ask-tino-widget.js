@@ -1,1 +1,1 @@
-(function(){if(document.getElementById('fc-ask-tino-clean'))return;var s=document.createElement('script');s.id='fc-ask-tino-clean';s.src=new URL('ask-tino-browser.js?v=20261224-sendfix',document.currentScript.src).href;document.head.appendChild(s);})();
+(function(){if(document.getElementById('fc-ask-tino-clean'))return;var s=document.createElement('script');s.id='fc-ask-tino-clean';s.src=new URL('ask-tino-browser.js?v=20261225-memoryfix',document.currentScript.src).href;document.head.appendChild(s);})();

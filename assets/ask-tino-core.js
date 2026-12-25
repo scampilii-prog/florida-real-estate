@@ -65,11 +65,14 @@ export function cleanCriteria(value={}) {
  const cb=value.conditionalBudget;
  if(!c.budgetAny&&c.budget&&cb&&typeof cb==='object'&&typeof cb.amount==='string'&&/^\$[\d,.]+(?:\s*[km])?$/i.test(cb.amount)&&cb.amount.length<25&&Number.isInteger(cb.assignedParkingSpaces)&&cb.assignedParkingSpaces>0&&cb.assignedParkingSpaces<=10)c.conditionalBudget={amount:cb.amount,assignedParkingSpaces:cb.assignedParkingSpaces};
  if(value.accessibility==='wheelchair')c.accessibility='wheelchair';
+ if(['yes','no'].includes(value.waterfront))c.waterfront=value.waterfront;
  if (['yes','no','any'].includes(value.pool)) c.pool=value.pool;
  return c;
 }
 export function updateCriteria(previous, text) {
  const c=cleanCriteria(previous);
+ if(/without waterfront|sin acceso al agua|senza accesso all.acqua|sem acesso a agua|sans acces a l.eau/i.test(text))c.waterfront='no';
+ else if(/waterfront (?:home|house|property)|casa (?:frente al agua|con acceso al agua)|casa (?:sul waterfront|con accesso all.acqua)|casa com acesso a agua|maison au bord de l.eau/i.test(text))c.waterfront='yes';
  if(/wheelchair|silla de ruedas|sedia a rotelle|cadeira de rodas/i.test(text))c.accessibility='wheelchair';
  if(/busco|cerco|procuro|looking for|quiero|prefiero|preferisco|prefer|quero/i.test(text)){if(/terreno|\bland\b|\blot\b/i.test(text))c.propertyType='land';else if(/condomin|\bcondo\b/i.test(text))c.propertyType='condo';else if(/casa|house|home/i.test(text))c.propertyType='house';}
  if(/mascotas|pets|animali|animais/i.test(text)){if(/sin mascotas|no pets|senza animali|sem animais/i.test(text))c.pets='no';else if(/permita|permit|allowed|indispens|necesit|need|accept|ammess|aceit/i.test(text))c.pets='yes';}
@@ -156,6 +159,7 @@ const COPY={
 export const copy=lang=>COPY[lang]||COPY.en;
 export function criteriaText(state,lang='en',only) {
  const c=cleanCriteria(state),t=copy(lang),parts=[];
+ if(!only&&c.waterfront)parts.push(({en:'Waterfront',es:'Frente al agua',it:'Accesso all’acqua',pt:'Frente à água',fr:'Bord de l’eau'}[lang])+': '+t[c.waterfront]);
  if(!only&&c.cities)parts.push(({en:'Cities to consider',es:'Ciudades a considerar',it:'Città da considerare',pt:'Cidades a considerar',fr:'Villes envisagées'}[lang]||'Cities')+': '+c.cities.join(' / '));
  if(!only&&c.garageSpaces)parts.push(({en:'Garage spaces',es:'Garaje para carros',it:'Posti auto in garage',pt:'Vagas na garagem',fr:'Places de garage'}[lang]||'Garage spaces')+': '+c.garageSpaces);
  if(!only&&c.hoa)parts.push(({en:'Association',es:'Asociación',it:'Associazione',pt:'Associação',fr:'Association (HOA)'}[lang]||'Association')+': '+t[c.hoa]);
@@ -216,11 +220,11 @@ export function knownReply(message,state,lang='en') {
  }[lang]);
  if(/prepar|draft|redact/.test(message.toLowerCase())&&/resum|summary|riepilog/.test(message.toLowerCase())&&/sabatino/i.test(message))return ({en:'Draft for you to copy and send; I have not sent it.\n\nHello Sabatino,\nHere are the preferences I have shared:\n',es:'Borrador para que lo copies y envíes; no lo he enviado.\n\nHola, Sabatino:\nEstos son los requisitos que he indicado:\n',it:'Bozza da copiare e inviare; non l’ho inviata.\n\nCiao Sabatino,\nEcco le preferenze indicate:\n',pt:'Rascunho para copiar e enviar; não o enviei.\n\nOlá Sabatino,\nEstas são minhas preferências:\n',fr:'Brouillon à copier et envoyer ; je ne l’ai pas envoyé.\n\nBonjour Sabatino,\nVoici les préférences que j’ai indiquées :\n'}[lang]||'Draft:\n')+criteriaText(state,lang);
  const recallExplicit=/\b(ricordi|ricorda|recuerdas|recuerda|remember|lembra|rappelles?)\b|(?:qual|what|cu[aá]l|quel).{0,40}(?:mio|my|mi |meu|mon ).{0,15}(?:budget|presupuesto|orçamento)/i.test(message);
- const recallWord=/\b(summari[sz]e|summary|resumen|resume|resuma|riassumi|riassumere|riepilogo|r[eé]sum[eé]|r[eé]sumer)\b/i.test(message);
+ const recallWord=/\b(summari[sz]e|summary|resumen|resume|resuma|riassumi|riassumere|riepilogo|riepilogare|riepiloghi|r[eé]sum[eé]|r[eé]sumer)\b/i.test(message);
  const topicSummary=/\b(condo|condomini\w*|hoa|escrow|apr|pmi|closing|cierre|impuest\w*|tax\w*|impost\w*|ley\w*|law\w*|statut\w*|contrat\w*|contract\w*|segur\w*|insur\w*|assicur\w*|flood|inund\w*|alluv\w*|diferenc\w*|difference\w*|differenz\w*|compar\w*|cost\w*|gast\w*|spes\w*|hipotec\w*|mortgage|mutu\w*|rotonda|venice|englewood|port charlotte|punta gorda|sarasota|wellen|nokomis|boca grande|cape haze|placida|siesta key|longboat|north port|1031|firpta|radon|lead|plomo|homestead|wind mitigation|four.point|title|titulo|titolo|appraisal|tasacion|perizia|inspection|inspeccion|ispezione)\b/i.test(message);
- const personalSummary=/\b(my|mis|miei|meus|mes|criteri\w*|preferenc\w*|preferenz\w*|search|b[uú]squeda|ricerca|pesquisa|recherche|budget|presupuesto|or[cç]amento|tudo|todo|tutto|tout|everything|all)\b/i.test(message);
+ const personalSummary=/\b(my|mis|miei|mie|meus|mes|caratteristiche|esigenze|criteri\w*|preferenc\w*|preferenz\w*|search|b[uú]squeda|ricerca|pesquisa|recherche|budget|presupuesto|or[cç]amento|tudo|todo|tutto|tout|everything|all)\b/i.test(message);
  const recall=recallExplicit||(recallWord&&(personalSummary||!topicSummary));
- if(recall){if(/aclarar|clarif|chiarir|esclarec/i.test(message)&&!state.bedrooms)return criteriaText(state,lang)+'\n\n'+({en:'How many bedrooms do you need?',es:'¿Cuántas habitaciones necesitas?',it:'Quante camere da letto ti servono?',pt:'De quantos quartos precisa?',fr:'Combien de chambres vous faut-il ?'}[lang]||'How many bedrooms?');const only=/budget|presupuesto|orçamento/i.test(message)&&!/criteria|criteri|preferenc|search|ricerca|b[uú]squeda|pesquisa|recherche|città|city|ciudad|ville|piscina|pool|piscine/i.test(message)?'budget':undefined;return criteriaText(state,lang,only);}
+ if(recall){if(/aclarar|clarif|chiarir|esclarec/i.test(message)&&!state.bedrooms)return criteriaText(state,lang)+'\n\n'+({en:'How many bedrooms do you need?',es:'¿Cuántas habitaciones necesitas?',it:'Quante camere da letto ti servono?',pt:'De quantos quartos precisa?',fr:'Combien de chambres vous faut-il ?'}[lang]||'How many bedrooms?');const only=/budget|presupuesto|orçamento/i.test(message)&&!/criteria|criteri|preferenc|esigenz|caratteristic|requisit|requirement|search|ricerca|b[uú]squeda|pesquisa|recherche|città|city|ciudad|ville|piscina|pool|piscine/i.test(message)?'budget':undefined;return criteriaText(state,lang,only);}
  const calculation=calculationReply(message,lang);if(calculation)return calculation;
  if(/garant|guarantee/i.test(message)&&/vend|sell|sale|prezzo|precio|price|giorni|d[ií]as|days/i.test(message))return t.guarantee;
  if(/prenot|book|reserv|concertar|agendar/i.test(message)&&/visit|tour|appunt|cita|appointment/i.test(message))return t.virtual+'\n'+CONTACT.form;
