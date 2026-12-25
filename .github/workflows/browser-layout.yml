@@ -35,7 +35,7 @@ jobs:
                 try {
                   await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded',timeout:15000});
                   const privacy=page.locator('#fc-privacy-notice');
-                  if(await privacy.isVisible()){await privacy.getByRole('button',{name:'Got it'}).click();if(await privacy.isVisible())throw Error('privacy notice did not dismiss');}
+                  if(await privacy.isVisible()){await privacy.getByRole('button',{name:'Reject Optional'}).click();if(await privacy.isVisible())throw Error('privacy notice did not dismiss');}
                   const result = await page.evaluate(() => {
                     const h=document.querySelector('header'), f=document.querySelector('footer.sc-unified-footer'), m=document.querySelector('main');
                     return {header:!!h&&h.getBoundingClientRect().height>0,footer:!!f&&f.getBoundingClientRect().height>0,main:!!m&&m.getBoundingClientRect().width>0,footerGrid:getComputedStyle(f.querySelector('.sc-uf-grid')).display==='grid',overflow:document.documentElement.scrollWidth-innerWidth};
@@ -66,10 +66,10 @@ jobs:
                     const selected=destinations[1];await page.route('https://www.stellarmls.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>Stellar MLS handoff test</h1>'}));
                     await card.locator('label.fc-search-mode').filter({hasText:'ZIP Code'}).click();
                     if(!(await zip.isVisible())||!(await select.isDisabled())||await zip.locator('option').count()!==33)throw Error('ZIP mode failed');
-                    await zip.selectOption('https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732');await Promise.all([page.waitForURL('https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732'),card.getByRole('button',{name:'Search Properties'}).click()]);
+                    await zip.selectOption('https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732');await Promise.all([page.waitForURL('https://www.stellarmls.com/homes-for-sale/33981?referrer=278015732'),card.locator('button.fc-search-submit').click()]);
                     if(!(await page.getByRole('heading',{name:'Stellar MLS handoff test'}).isVisible()))throw Error('ZIP search not routed');
                     await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});
-                    await select.selectOption(selected);await Promise.all([page.waitForURL(selected),card.getByRole('button',{name:'Search Properties'}).click()]);
+                    await select.selectOption(selected);await Promise.all([page.waitForURL(selected),card.locator('button.fc-search-submit').click()]);
                     if(!(await page.getByRole('heading',{name:'Stellar MLS handoff test'}).isVisible()))throw Error('community search not routed');
                     await page.unroute('https://www.stellarmls.com/**');await page.goto('http://127.0.0.1:8765/'+file,{waitUntil:'domcontentloaded'});
                   }

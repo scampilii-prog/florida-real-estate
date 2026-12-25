@@ -65,3 +65,27 @@ html body main .tool-nav a:focus-visible{outline:2px solid #6f94ae;outline-offse
 html[data-fc-calculators],html[data-fc-calculators] body{scroll-behavior:auto!important}
 .fc-calc-export-name{flex-basis:100%;display:block;color:#153e59;font-size:13px;line-height:1.5}
 .tool-box:focus{outline:none}
+
+.fc-calc-export [data-fc-email-status]{flex:1 1 260px;min-width:0;font-size:12px;line-height:1.5;color:#526b7d;overflow-wrap:anywhere}
+.fc-calc-export button[data-calc-action="email"]{background:#102b43;color:#fff;border-color:#102b43}
+
+.fc-calc-export [data-fc-email-status]{flex:0 0 100%;max-width:540px;font-size:12px;line-height:1.5;margin:0}
+
+.fc-calc-export .fc-export-choice{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:0 1 270px;min-width:0}.fc-calc-export .fc-export-choice small{flex:none;margin:0;text-align:center;font-size:12px;line-height:1.5}.fc-calc-export .fc-export-choice button[data-calc-action="pdf"]{background:#fff;color:#102b43;border-color:#bccbd6}@media(max-width:600px){.fc-calc-export .fc-export-choice{flex:1 1 100%}}
+
+/* Compact investment guidance: native expandable panels, blue disclosure arrows. */
+.fc-invest-extras{margin:4px 0 24px}
+.fc-invest-extras .fc-invest-detail{margin:5px 0;border-radius:7px}
+.fc-invest-extras .fc-invest-detail>summary{display:flex;align-items:center;gap:8px;list-style:none;padding:7px 12px;min-height:32px;box-sizing:border-box;font-size:13px;line-height:1.35}
+.fc-invest-extras .fc-invest-detail>summary::-webkit-details-marker{display:none}
+.fc-invest-extras .fc-invest-detail>summary::before{content:"";width:7px;height:7px;flex:0 0 7px;border-right:2px solid #17669c;border-top:2px solid #17669c;transform:rotate(45deg);margin-right:3px}
+.fc-invest-extras .fc-invest-detail[open]>summary::before{transform:rotate(135deg)}
+.fc-invest-extras .fc-invest-actions{padding:9px 12px;gap:8px 16px;margin-top:7px;border-radius:7px}
+.fc-invest-extras .fc-invest-actions p{margin:0;line-height:1.4}
+
+/* Two-row investment tools; expanded panels retain full width. */
+@media(min-width:900px){html body .fc-invest-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;align-items:start}html body .fc-invest-extras .fc-invest-detail{margin:0;min-width:0}html body .fc-invest-extras .fc-invest-detail[open]{grid-column:1/-1}html body .fc-invest-extras .fc-invest-actions{grid-column:1/-1;margin:0}html body .fc-invest-extras .fc-invest-detail>summary{min-height:38px;font-size:12px}}
+html body .fc-invest-extras .fc-invest-detail>summary::before{border-color:#102b43!important;border-width:3px!important}html body .fc-invest-extras .fc-invest-actions a{color:#102b43!important}
+
+/* Fixed investment navigation; independent full-width panels */
+html body #investment-guide{display:block!important} #investment-guide .fc-invest-tabbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} #investment-guide .fc-invest-tab{display:flex;align-items:center;gap:9px;background:#2478b5!important;color:#fff!important;border:1px solid #2478b5!important;border-radius:7px;padding:9px 12px;font:inherit;font-size:13px;font-weight:650;text-align:left;cursor:pointer;min-height:40px} #investment-guide .fc-invest-tab[aria-expanded=true]{background:#d8ebfa!important;color:#174b78!important;border-color:#2478b5!important} .fc-invest-arrow{width:7px;height:7px;flex:0 0 7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)} [aria-expanded=true]>.fc-invest-arrow{transform:rotate(135deg)} #investment-guide .fc-invest-panel[hidden]{display:none!important} #investment-guide .fc-invest-panel{background:white;border:1px solid #d6e0e7;border-radius:8px;margin-top:8px} html body #investment-guide .fc-invest-actions{margin-top:7px} @media(max-width:650px){#investment-guide .fc-invest-tabbar{grid-template-columns:1fr}}

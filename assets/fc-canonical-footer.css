@@ -2,3 +2,66 @@ html body footer.sc-unified-footer{display:block!important;background:#102b43!im
 html body footer.sc-unified-footer .sc-uf-legal a,html body footer.sc-unified-footer .sc-uf-policies a{color:#e6c58c!important;text-decoration:underline!important;text-underline-offset:4px!important;text-decoration-thickness:1px!important;font-weight:700!important}html body footer.sc-unified-footer .sc-uf-legal a:hover,html body footer.sc-unified-footer .sc-uf-legal a:focus-visible{color:#fff!important;text-decoration-thickness:2px!important;outline-offset:4px!important}
 
 @media(max-width:530px){html body .sc-uf-brand{grid-column:1/-1}html body .sc-uf-grid{overflow-wrap:anywhere}html body .sc-uf-legal{padding-inline:14px}}
+
+/* Approved footer layout 2026-12-23 */
+html body footer.sc-unified-footer .fc-footer-brandrow{display:flex!important;align-items:center;justify-content:space-between;gap:24px;max-width:1190px;margin:0 auto 22px;padding:0 0 20px;border-bottom:1px solid #ffffff32;box-sizing:border-box}
+html body footer.sc-unified-footer .fc-footer-brandrow>a:first-child{display:block;width:350px;max-width:65%;margin:0!important}html body footer.sc-unified-footer .fc-footer-brandrow svg{display:block;width:100%!important;height:auto!important;max-width:100%!important}html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo{margin:0!important;width:220px!important;max-width:32%!important}html body footer.sc-unified-footer .sc-uf-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:20px!important;padding-bottom:20px!important}html body footer.sc-unified-footer .sc-uf-grid h2{font:800 13px/1.5 Manrope,Arial,sans-serif!important;color:#d7b47c!important;margin:5px 0 13px!important}html body footer.sc-unified-footer .sc-uf-grid p{margin:0 0 8px!important}html body footer.sc-unified-footer .fc-sitemap-prominent,html body footer.sc-unified-footer .fc-footer-sitemap-center,html body footer.sc-unified-footer .fc-footer-coastal-mark,html body footer.sc-unified-footer .fc-mail-heading{display:none!important}html body footer.sc-unified-footer .fc-footer-brandrow{width:100%}html body footer.sc-unified-footer .fc-email-directory{padding-block:18px!important}html body footer.sc-unified-footer .fc-mail-grid{align-items:stretch!important}html body footer.sc-unified-footer .fc-mail-grid>a{height:100%;box-sizing:border-box} @media(max-width:900px){html body footer.sc-unified-footer .sc-uf-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body footer.sc-unified-footer .sc-uf-brand{grid-column:1/-1}}@media(max-width:530px){html body footer.sc-unified-footer .fc-footer-brandrow{flex-direction:column;align-items:flex-start;gap:14px}html body footer.sc-unified-footer .fc-footer-brandrow>a:first-child{max-width:100%}html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo{max-width:75%!important}}
+
+/* Footer reference: generous typography, aligned columns and brand row. */
+html body footer.sc-unified-footer{padding-block:32px 30px!important;background:#102b40!important}
+html body footer.sc-unified-footer .fc-footer-brandrow{width:min(1220px,calc(100% - 48px))!important;max-width:none!important;margin:0 auto 28px!important;padding:0 0 25px!important}
+html body footer.sc-unified-footer .fc-footer-brandrow>a:first-child{width:440px!important;max-width:64%!important}
+html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo,html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo img{width:265px!important;height:auto!important}
+html body footer.sc-unified-footer .sc-uf-grid{gap:24px!important;padding-bottom:24px!important}
+html body footer.sc-unified-footer .sc-uf-grid h2,html body footer.sc-unified-footer .sc-uf-grid h3{font:600 17px/1.4 Manrope,Arial,sans-serif!important;letter-spacing:0!important;color:#e6c58c!important;margin:0 0 15px!important}
+html body footer.sc-unified-footer .sc-uf-grid nav a,html body footer.sc-unified-footer .sc-uf-grid p{font:500 16px/1.5 Manrope,Arial,sans-serif!important;margin:0 0 10px!important;color:#f4f7fa!important}
+html body footer.sc-unified-footer .sc-uf-grid .fc-business-phone small{font-size:14px!important}
+html body footer.sc-unified-footer .fc-email-directory{padding-block:24px 0!important;margin-block:0 20px!important}
+html body footer.sc-unified-footer .fc-mail-grid{gap:12px!important}
+html body footer.sc-unified-footer .fc-mail-grid a{background:transparent!important;padding:15px 14px!important;border-radius:10px!important;gap:5px!important;font:500 14px/1.45 Manrope,Arial,sans-serif!important}
+html body footer.sc-unified-footer .fc-mail-grid a b{font:500 17px/1.4 Manrope,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body footer.sc-unified-footer .fc-mail-grid a span{font-size:14px!important}
+html body footer.sc-unified-footer .sc-uf-legal{border-top:0!important;padding-top:8px!important;margin-top:0!important}
+html body footer.sc-unified-footer .sc-uf-policies a,html body footer.sc-unified-footer .sc-uf-policies span{font:500 15px/1.5 Manrope,Arial,sans-serif!important;color:#f4f7fa!important}
+html body footer.sc-unified-footer .sc-uf-legal p{font-size:13px!important;line-height:1.6!important}
+html body footer.sc-unified-footer .sc-uf-legal p:last-child a{font-size:15px!important;color:#e6c58c!important}
+@media(max-width:900px){html body footer.sc-unified-footer .sc-uf-grid{gap:20px!important}}
+@media(max-width:530px){html body footer.sc-unified-footer .fc-footer-brandrow>a:first-child{max-width:100%!important}html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo{max-width:75%!important}html body footer.sc-unified-footer .sc-uf-grid nav a{font-size:15px!important}}
+
+/* Final reference proportions: shared footer only. */
+html body footer.sc-unified-footer .fc-footer-brandrow{width:100%!important;margin:0 auto 26px!important;padding:0 0 24px!important}
+html body footer.sc-unified-footer .fc-footer-brandrow>a:first-child{width:350px!important;max-width:64%!important}
+html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo,html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo img{width:180px!important;height:auto!important}
+html body footer.sc-unified-footer .sc-uf-grid{gap:18px!important;padding-bottom:18px!important}
+html body footer.sc-unified-footer .sc-uf-grid h2,html body footer.sc-unified-footer .sc-uf-grid h3{font-weight:500!important;font-size:16px!important;margin-bottom:12px!important}
+html body footer.sc-unified-footer .sc-uf-grid nav a,html body footer.sc-unified-footer .sc-uf-grid p{font-size:15px!important;line-height:1.45!important;margin-bottom:8px!important}
+html body footer.sc-unified-footer .fc-mail-grid a{min-height:48px!important;justify-content:center!important;padding:10px 14px!important;border-radius:9px!important}
+html body footer.sc-unified-footer .fc-mail-grid a span{display:none!important}
+html body footer.sc-unified-footer .fc-mail-grid a b{font-size:16px!important;font-weight:500!important}
+html body footer.sc-unified-footer .sc-uf-policies{gap:0!important}
+html body footer.sc-unified-footer .sc-uf-policies>*+*::before{content:' · ';display:inline-block;margin:0 6px;color:#f4f7fa}
+html body footer.sc-unified-footer .sc-uf-policies a{text-decoration:none!important}
+@media(max-width:530px){html body footer.sc-unified-footer .fc-footer-brandrow>a:first-child{max-width:100%!important}html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo{max-width:75%!important}}
+
+/* Align both brand marks to the same content grid, not the viewport. */
+html body footer.sc-unified-footer .fc-footer-brandrow{width:min(var(--fc-page-max,1190px),calc(100% - 2 * var(--fc-page-gutter,24px)))!important;max-width:100%!important;min-width:0!important;margin-inline:auto!important;box-sizing:border-box!important;gap:24px!important}
+html body footer.sc-unified-footer .fc-footer-brandrow>a:first-child{flex:0 1 350px!important;min-width:0!important}
+html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo{flex:0 1 180px!important;min-width:0!important}
+html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo img{max-width:100%!important}
+@media(max-width:530px){html body footer.sc-unified-footer .fc-footer-brandrow>a:first-child,html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo{flex:0 1 auto!important}}
+
+/* Balanced four navigation columns and accessible legal links */
+@media(min-width:901px){html body footer.sc-unified-footer .sc-uf-grid{grid-template-columns:minmax(0,1.18fr) repeat(4,minmax(0,1fr))!important;gap:14px!important}}
+html body footer.sc-unified-footer .sc-uf-policies a{font-size:16px!important;color:#fff!important;text-decoration:underline!important;text-underline-offset:3px!important}html body footer.sc-unified-footer .sc-uf-policies{row-gap:8px!important}
+
+/* Final professional contact and legal typography */
+html body footer.sc-unified-footer .sc-uf-brand p{font:400 14px/1.55 Manrope,Arial,sans-serif!important;letter-spacing:0!important;margin:0 0 5px!important}html body footer.sc-unified-footer .sc-uf-brand .fc-business-phone a{font:500 14px/1.5 Manrope,Arial,sans-serif!important;letter-spacing:0!important;color:#e6c58c!important;text-decoration:none!important}html body footer.sc-unified-footer .sc-uf-legal .sc-uf-policies a{font:500 12px/1.6 Manrope,Arial,sans-serif!important;color:#e6c58c!important;text-decoration:none!important}html body footer.sc-unified-footer .sc-uf-legal .sc-uf-policies a:hover,html body footer.sc-unified-footer .sc-uf-legal .sc-uf-policies a:focus-visible{text-decoration:underline!important;color:#fff!important}
+
+/* Broker logo: balanced 150px width, original aspect ratio. */
+html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo{width:150px!important;flex:0 1 150px!important}html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo img{width:150px!important;max-width:100%!important;height:auto!important}
+@media(max-width:530px){html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo{flex:0 1 auto!important}}
+
+/* Supplied original broker artwork, proportionate footer size. */
+html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo{width:165px!important;flex:0 1 165px!important}html body footer.sc-unified-footer .fc-footer-brandrow .sc-uf-logo img{width:165px!important;max-width:100%!important;height:auto!important}
+html body footer.sc-unified-footer .sc-uf-legal .sc-uf-policies .fc-cookie-settings-btn{background:transparent!important;border:0!important;padding:0!important;margin:0!important;font:500 12px/1.6 Manrope,Arial,sans-serif!important;color:#e6c58c!important;text-decoration:none!important;cursor:pointer!important;display:inline!important}
+html body footer.sc-unified-footer .sc-uf-legal .sc-uf-policies .fc-cookie-settings-btn:hover,html body footer.sc-unified-footer .sc-uf-legal .sc-uf-policies .fc-cookie-settings-btn:focus-visible{text-decoration:underline!important;color:#fff!important;outline:2px solid #e6c58c;outline-offset:3px}

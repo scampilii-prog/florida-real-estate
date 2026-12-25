@@ -93,20 +93,6 @@
   'html body footer.footer a.lokation-logo-link .sc-lokation-wordmark{display:flex!important;flex-direction:column!important;align-items:center!important;color:#fff!important}'+
   'html body footer.footer a.lokation-logo-link .sc-lokation-wordmark strong{font:700 25px/1.08 Manrope,Arial,sans-serif!important;letter-spacing:.18em!important;color:#fff!important}'+
   'html body footer.footer a.lokation-logo-link .sc-lokation-wordmark small{font:600 10px/1.35 Manrope,Arial,sans-serif!important;letter-spacing:.20em!important;color:#fff!important}';
-  var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-  var image='';
-  if(/rotonda|golf/.test(page))image='images/florida-golf-course.webp';
-  else if(/waterfront|boca-grande|cape-haze|punta-gorda|condos/.test(page))image='images/florida-waterfront-homes.webp';
-  else if(/venice|englewood|siesta|nokomis|wellen|communities/.test(page))image='images/florida-gulf-coast-beach.webp';
-  else if(/calculat|mortgage|closing-cost|financing|offers|title|inspections|preparation|questions/.test(page))image='questions_real_estate_consultation.jpg';
-  else image='about-gulf-coast-hero.jpg';
-  if(document.body.getAttribute('data-fc-hero-photo'))image=document.body.getAttribute('data-fc-hero-photo');
-  if(page!=='index.html' && page!=='about.html' && page!=='privacy.html' && page!=='terms.html'){
-    css += 'html body section.hero:not(.contact-feature-hero){background:linear-gradient(90deg,rgba(248,251,253,.97),rgba(248,251,253,.84) 51%,rgba(248,251,253,.17)),url("'+image+'") center/cover no-repeat!important;color:#102b43!important;min-height:300px!important;padding-top:65px!important;padding-bottom:65px!important}'+
-    'html body section.hero:not(.contact-feature-hero) h1,html body section.hero:not(.contact-feature-hero) h1 *{color:#102b43!important;text-shadow:none!important}'+
-    'html body section.hero:not(.contact-feature-hero) p,html body section.hero:not(.contact-feature-hero) .subtitle,html body section.hero:not(.contact-feature-hero) #lead{color:#435a70!important;text-shadow:none!important}'+
-    'html body section.hero:not(.contact-feature-hero) .eyebrow,html body section.hero:not(.contact-feature-hero) small{color:#ad8039!important}';
-  }
   css += 'html body footer.footer .sc-footer-language{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;column-gap:24px!important;row-gap:12px!important}'+
   'html body footer.footer .sc-footer-language>.sc-footer-copyright{grid-column:1!important;justify-self:start!important}'+
   'html body footer.footer .sc-footer-language>.sc-footer-bottom-logo{grid-column:2!important;justify-self:center!important;margin:0!important;padding:0!important;min-height:34px!important}'+
@@ -117,141 +103,7 @@
   css += 'html body footer.footer .sc-legal-bottom nav a.sc-send-inquiry{color:#e0be7b!important;font-weight:750!important;text-decoration:none!important;white-space:nowrap!important}html body footer.footer .sc-legal-bottom nav a.sc-send-inquiry:hover{text-decoration:underline!important;text-underline-offset:4px!important}';
   css += 'html body footer.footer .footer-inner a.sc-inquiry-footer-link{display:block!important;color:#e0be7b!important;font-weight:750!important;text-decoration:none!important;margin-top:9px!important}html body footer.footer .footer-inner a.sc-inquiry-footer-link:hover{text-decoration:underline!important;text-underline-offset:4px!important}';
 
-  function installFullScreenMenu(){
-    // Retired: the approved Site Map is a separate page. Never create a competing fullscreen overlay.
-    return;
-    if(document.querySelector('header.site-header[data-fc-shared-special]'))return;
-    var menu=document.querySelector('.oc-shell .oc-menu');
-    if(!menu){
-      var toggle=document.querySelector('.menu-button,button[onclick*="openMenu"]');
-      if(toggle){
-        document.body.classList.add('oc-shell');
-        menu=document.createElement('nav');menu.className='oc-menu';menu.hidden=true;menu.setAttribute('aria-label','Explore the website');document.body.appendChild(menu);
-        toggle.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden));document.body.style.overflow=menu.hidden?'':'hidden';},true);
-      }
-    }
-    if(!menu||menu.dataset.scFullMenu)return;
-    // Existing oc-shell headers already contain a hidden menu. Attach their toggle
-    // before decorating it; retired inline controls may no longer be present.
-    var existingToggle=document.querySelector('.oc-shell [data-oc-menu]');
-    if(existingToggle&&!existingToggle.dataset.fcFullMenuBound){
-      existingToggle.dataset.fcFullMenuBound='1';
-      existingToggle.addEventListener('click',function(e){
-        e.preventDefault();e.stopImmediatePropagation();
-        menu.hidden=!menu.hidden;
-        existingToggle.setAttribute('aria-expanded',String(!menu.hidden));
-        document.body.style.overflow=menu.hidden?'':'hidden';
-      },true);
-    }
-    menu.dataset.scFullMenu='1';
-    var groups=[
-      {title:'Find Your Property',intro:'Explore homes along the coast',items:[['Search All Properties','search-properties.html'],['Waterfront Living','waterfront.html'],['New Construction','new-construction.html']]},
-      {title:'Discover Communities',intro:'Local guides and property considerations',items:[['All Communities','communities.html'],['Boca Grande','boca-grande-florida-real-estate.html'],['Cape Haze & Placida','cape-haze-placida-florida-real-estate.html'],['Englewood & Manasota Key','englewood-manasota-key-florida-real-estate.html'],['Rotonda West','rotonda-west.html'],['Venice','venice-florida-real-estate.html'],['Wellen Park','wellen-park-florida-real-estate.html'],['Nokomis & Casey Key','nokomis-casey-key-florida-real-estate.html'],['Punta Gorda Isles','punta-gorda-isles-florida-real-estate.html'],['Siesta Key & Longboat Key','siesta-key-longboat-key-florida-real-estate.html'],['Sarasota','sarasota.html'],['Port Charlotte','port-charlotte.html']]},
-      {title:'Buying a Home',intro:'From your first search to closing',items:[['Buying Overview','buy.html'],['Complete Buyers Guide','buyers-guide.html'],['Getting Ready to Buy','buyer-preparation.html'],['Finding the Right Property','buyer-property-search.html'],['Financing & Pre-Approval','buyer-financing-preapproval.html'],['Making an Offer','buyer-offers-contracts.html'],['Inspections & Appraisals','buyer-inspections-appraisals.html'],['Title & Financing','buyer-title-financing.html']]},
-      {title:'Selling a Home',intro:'Plan your sale with confidence',items:[['Selling Overview','sell.html'],['Complete Sellers Guide','sellers-guide.html'],['Home Valuation','home-valuation.html'],['Seller Closing Costs','calculators.html#seller-net']]},
-      {title:'Calculators & Answers',intro:'Helpful numbers and clear explanations',items:[['All Calculators','calculators.html'],['Mortgage Calculator','calculators.html#mortgage'],['Buyer Closing Costs','buyer-closing-costs.html'],['Seller Closing Costs','calculators.html#seller-net'],['1,000 Questions & Answers','questions.html']]},
-      {title:'Meet & Connect',intro:'Personal guidance, your way',items:[['About Sabatino','about.html'],['Contact','contact.html'],['Request an Appointment','request-appointment.html']]}
-    ];
-    var shortcuts=[
-      ['First-Time Buyer','questions.html?q=before%20looking%20at%20homes','Start with the essentials'],
-      ['Pre-Approval & Financing','buyer-financing-preapproval.html','Know your buying power'],
-      ['Buying a Waterfront Home','waterfront.html','Explore coastal living'],
-      ['New Construction','new-construction.html','Find newly built homes'],
-      ['What Is My Home Worth?','home-valuation.html','Plan a smart sale'],
-      ['Closing Costs','calculators.html','Estimate your expenses'],
-      ['Home Inspections','buyer-inspections-appraisals.html','Know what to check'],
-      ['Ask a Real Estate Question','questions.html','Explore the answers']
-    ];
-    function link(label,url,klass){var el=document.createElement('a');el.href=url;el.textContent=label;if(klass)el.className=klass;return el;}
-    menu.replaceChildren();
-    var wrap=document.createElement('div');wrap.className='sc-editorial';
-    var head=document.createElement('header');head.className='sc-editorial-head';
-    var headcopy=document.createElement('div');headcopy.innerHTML='<small>SABATINO CAMPILII · FLORIDA GULF COAST</small><h2>Discover your Florida</h2><p>Explore homes, communities and expert guidance, all in one place.</p>';
-    var close=document.createElement('button');close.type='button';close.setAttribute('data-oc-close','');close.setAttribute('aria-label','Close menu');close.textContent='×';head.append(headcopy,close);wrap.appendChild(head);
-    // Force the same editorial heading on pages with legacy global header rules.
-    function force(el,props){Object.keys(props).forEach(function(k){el.style.setProperty(k,props[k],'important');});}
-    force(head,{'display':'flex','flex-direction':'row','align-items':'flex-start','justify-content':'space-between','background':'transparent','background-image':'none','color':'#102b43','width':'100%','height':'auto','min-height':'0','max-height':'none','padding':'0','margin':'0 0 24px','border':'0','box-shadow':'none','position':'relative','overflow':'visible','text-align':'left'});
-    force(headcopy,{'display':'block','visibility':'visible','opacity':'1','background':'transparent','width':'auto','height':'auto','padding':'0','margin':'0','color':'#102b43','text-align':'left'});
-    force(headcopy.querySelector('small'),{'display':'block','visibility':'visible','opacity':'1','color':'#ae8346','font-size':'10px','font-weight':'700','line-height':'1.5','letter-spacing':'.17em','margin':'0'});
-    force(headcopy.querySelector('h2'),{'display':'block','visibility':'visible','opacity':'1','color':'#102b43','font-family':'Manrope,Arial,sans-serif','font-size':'clamp(30px,4vw,52px)','font-weight':'700','line-height':'1.2','letter-spacing':'-.035em','margin':'9px 0 6px','text-align':'left','background':'none','-webkit-text-fill-color':'#102b43'});
-    force(headcopy.querySelector('p'),{'display':'block','visibility':'visible','opacity':'1','color':'#617587','font-family':'Manrope,Arial,sans-serif','font-size':'14px','font-weight':'400','line-height':'1.6','margin':'0','text-align':'left'});
-    force(close,{'position':'static','display':'block','visibility':'visible','opacity':'1','width':'46px','height':'46px','min-width':'46px','flex':'0 0 46px','background':'#eae5db','color':'#102b43','border':'0','border-radius':'50%','font-size':'30px','line-height':'1','cursor':'pointer'});
-    var main=document.createElement('nav');main.className='sc-editorial-main';main.setAttribute('aria-label','Main pages');
-    [['Home','/index.html'],['Search Properties','/search-properties.html'],['Buy','/buy.html'],['Sell','/sell.html'],['Communities','/communities.html'],['About','/about.html'],['Contact','/contact.html']].forEach(function(it){main.appendChild(link(it[0],it[1]));});
-    wrap.appendChild(main);
-    var feature=document.createElement('div');feature.className='sc-editorial-feature';feature.innerHTML='<span>COASTAL LIVING · PERSONAL GUIDANCE</span><strong>Find a place that feels like home.</strong>';wrap.appendChild(feature);
-    var nav=document.createElement('div');nav.className='sc-editorial-grid';
-    groups.forEach(function(g){var section=document.createElement('section');section.className='sc-editorial-category';var h=document.createElement('h3');h.textContent=g.title;var intro=document.createElement('p');intro.textContent=g.intro;section.append(h,intro);var links=document.createElement('div');links.className='sc-editorial-links';g.items.forEach(function(it){links.appendChild(link(it[0],it[1],it[0]==='Send an Inquiry'?'sc-editorial-gold':''));});section.appendChild(links);nav.appendChild(section);});
-    wrap.appendChild(nav);
-    var quick=document.createElement('section');quick.className='sc-editorial-quick';quick.innerHTML='<small>QUICK ANSWERS & NEXT STEPS</small><h3>What can we help you with?</h3><p>Go straight to the information you need.</p>';
-    var tiles=document.createElement('div');tiles.className='sc-editorial-tiles';shortcuts.forEach(function(it){var a=link(it[0],it[1]);var sub=document.createElement('span');sub.textContent=it[2];a.appendChild(sub);tiles.appendChild(a);});quick.appendChild(tiles);wrap.appendChild(quick);
-    var bottom=document.createElement('div');bottom.className='sc-editorial-bottom';var prompt=document.createElement('div');prompt.innerHTML='<strong>Ready to make your move?</strong><span>Let’s talk about your plans on Florida’s Gulf Coast.</span>';bottom.append(prompt,link('Send an Inquiry ↗','contact.html#tell-us-your-plans'));wrap.appendChild(bottom);
-    menu.appendChild(wrap);
-    var toTop=document.createElement('button');toTop.type='button';toTop.className='sc-editorial-top';toTop.setAttribute('aria-label','Back to top of menu');toTop.title='Back to top · Close with ×';toTop.textContent='↑';menu.appendChild(toTop);
-    toTop.addEventListener('click',function(){menu.scrollTo({top:0,behavior:'smooth'});});
-    menu.addEventListener('scroll',function(){toTop.hidden=menu.scrollTop<260;},{passive:true});toTop.hidden=true;
-    function shut(){menu.hidden=true;document.body.style.overflow='';var t=document.querySelector('[data-oc-menu],.menu-button');if(t){t.setAttribute('aria-expanded','false');t.focus();}}
-    close.addEventListener('click',shut);
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)shut();});
-    menu.addEventListener('click',function(e){if(e.target===menu)shut();});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installFullScreenMenu);else installFullScreenMenu();
-
-  css += '.oc-shell .oc-menu[data-sc-full-menu="1"]{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;background:linear-gradient(130deg,#102b43,#0b2032 70%)!important;color:#f7f8fa!important;padding:0!important;z-index:99999!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-family:Manrope,Arial,sans-serif!important}'+
-  '.oc-shell .oc-menu[data-sc-full-menu="1"][hidden]{display:none!important}'+
-  '.oc-shell .oc-menu .sc-mega-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;max-width:1450px!important;margin:auto!important;padding:32px clamp(24px,5vw,75px) 20px!important;border-bottom:1px solid #ffffff2a!important}'+
-  '.oc-shell .oc-menu .sc-mega-head small{display:block!important;color:#c6a46d!important;font-size:10px!important;letter-spacing:.21em!important;margin-bottom:8px!important}'+
-  '.oc-shell .oc-menu .sc-mega-head strong{display:block!important;font-size:clamp(22px,3vw,37px)!important;font-weight:700!important;color:#fff!important}'+
-  '.oc-shell .oc-menu .sc-mega-head button{background:transparent!important;border:1px solid #ffffff55!important;border-radius:50%!important;width:46px!important;height:46px!important;min-width:46px!important;color:white!important;font-size:31px!important;cursor:pointer!important}'+
-  '.oc-shell .oc-menu .sc-mega-body{display:grid!important;grid-template-columns:minmax(220px,.85fr) minmax(0,1.6fr)!important;gap:clamp(30px,5vw,95px)!important;max-width:1450px!important;margin:0 auto!important;padding:32px clamp(24px,5vw,75px) 42px!important}'+
-  '.oc-shell .oc-menu .sc-mega-primary{display:flex!important;flex-direction:column!important;gap:0!important}'+
-  '.oc-shell .oc-menu .sc-mega-primary a{display:flex!important;align-items:center!important;gap:19px!important;padding:11px 0!important;border-bottom:1px solid #ffffff29!important;color:#fff!important;text-decoration:none!important;font-size:clamp(18px,2.2vw,30px)!important;line-height:1.3!important;font-weight:500!important}'+
-  '.oc-shell .oc-menu .sc-mega-primary a span{font-size:10px!important;letter-spacing:.1em!important;color:#c6a46d!important;min-width:22px!important}'+
-  '.oc-shell .oc-menu .sc-mega-groups{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 42px!important;align-content:start!important}'+
-  '.oc-shell .oc-menu .sc-mega-groups section{display:flex!important;flex-direction:column!important;min-width:0!important}'+
-  '.oc-shell .oc-menu .sc-mega-groups h2{color:#c6a46d!important;font:700 11px/1.5 Manrope,Arial,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;margin:0 0 12px!important}'+
-  '.oc-shell .oc-menu .sc-mega-groups a{display:block!important;color:#e3ebf0!important;font:500 12px/1.5 Manrope,Arial,sans-serif!important;text-decoration:none!important;padding:7px 0!important;border-bottom:1px solid #ffffff1d!important}'+
-  '.oc-shell .oc-menu a:hover,.oc-shell .oc-menu a:focus-visible{color:#e7c583!important}'+
-  '.oc-shell .oc-menu .sc-mega-groups a.sc-mega-inquiry{color:#e7c583!important;font-weight:800!important}'+
-  '.oc-shell .oc-menu .sc-mega-foot{text-align:center!important;color:#ffffff75!important;font-size:10px!important;letter-spacing:.12em!important;padding:18px!important;border-top:1px solid #ffffff21!important}'+
-  '@media(max-width:750px){.oc-shell .oc-menu .sc-mega-body{grid-template-columns:1fr!important;gap:30px!important}.oc-shell .oc-menu .sc-mega-primary a{font-size:21px!important;padding:10px 0!important}.oc-shell .oc-menu .sc-mega-groups{grid-template-columns:1fr 1fr!important;gap:24px!important}}'+
-  '@media(max-width:420px){.oc-shell .oc-menu .sc-mega-groups{grid-template-columns:1fr!important}}';
-  css += '.oc-shell .oc-menu[data-sc-full-menu="1"]{background:#f7f5f0!important;color:#102b43!important;font-family:Manrope,Arial,sans-serif!important}'+
-  '.oc-shell .oc-menu[data-sc-full-menu="1"] .sc-editorial{max-width:1370px!important;margin:0 auto!important;padding:35px clamp(20px,5vw,72px) 50px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-head{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:20px!important;margin-bottom:24px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-head small,.oc-shell .oc-menu .sc-editorial-quick>small{display:block!important;font:700 10px/1.5 Manrope,Arial,sans-serif!important;letter-spacing:.17em!important;color:#ae8346!important}'+
-  '.oc-shell .oc-menu .sc-editorial-head h2{font:700 clamp(30px,4vw,52px)/1.2 Manrope,Arial,sans-serif!important;color:#102b43!important;letter-spacing:-.035em!important;margin:9px 0 6px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-head p,.oc-shell .oc-menu .sc-editorial-quick>p{font:400 14px/1.6 Manrope,Arial,sans-serif!important;color:#617587!important;margin:0!important}'+
-  '.oc-shell .oc-menu .sc-editorial-head button{position:static!important;flex:0 0 46px!important;width:46px!important;height:46px!important;border:0!important;border-radius:50%!important;background:#eae5db!important;color:#102b43!important;font-size:30px!important;cursor:pointer!important}'+
-  '.oc-shell .oc-menu .sc-editorial-feature{display:flex!important;flex-direction:column!important;justify-content:end!important;min-height:155px!important;padding:24px 32px!important;border-radius:13px!important;background:linear-gradient(110deg,#102b43,#315971)!important;margin-bottom:38px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-feature span{color:#f1d49e!important;font-size:10px!important;letter-spacing:.18em!important;font-weight:700!important}'+
-  '.oc-shell .oc-menu .sc-editorial-feature strong{color:#fff!important;font-size:clamp(19px,2.6vw,33px)!important;line-height:1.3!important;margin-top:9px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:36px 52px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-category h3{color:#102b43!important;font:700 23px/1.3 Manrope,Arial,sans-serif!important;letter-spacing:-.025em!important;margin:0 0 6px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-category p{color:#7b8891!important;font:400 12px/1.5 Manrope,Arial,sans-serif!important;margin:0 0 17px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-links{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-links a{display:block!important;color:#29455b!important;font:500 13px/1.5 Manrope,Arial,sans-serif!important;text-decoration:none!important;border:0!important;padding:0!important}'+
-  '.oc-shell .oc-menu .sc-editorial-links a.sc-editorial-gold{color:#a4793e!important;font-weight:800!important}'+
-  '.oc-shell .oc-menu .sc-editorial-quick{margin-top:48px!important;padding:30px!important;border-radius:15px!important;background:#eee9df!important}'+
-  '.oc-shell .oc-menu .sc-editorial-quick h3{color:#102b43!important;font:700 clamp(23px,3vw,34px)/1.25 Manrope,Arial,sans-serif!important;margin:8px 0!important}'+
-  '.oc-shell .oc-menu .sc-editorial-tiles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin-top:24px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-tiles a{display:flex!important;flex-direction:column!important;gap:5px!important;padding:17px!important;border-radius:10px!important;background:#fff!important;color:#102b43!important;text-decoration:none!important;font:700 13px/1.35 Manrope,Arial,sans-serif!important;min-height:76px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-tiles a span{font:400 11px/1.5 Manrope,Arial,sans-serif!important;color:#708092!important}'+
-  '.oc-shell .oc-menu .sc-editorial-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;background:#e7dfd1!important;border-radius:12px!important;padding:25px 30px!important;margin-top:25px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-bottom strong,.oc-shell .oc-menu .sc-editorial-bottom span{display:block!important;color:#102b43!important}'+
-  '.oc-shell .oc-menu .sc-editorial-bottom strong{font-size:17px!important}.oc-shell .oc-menu .sc-editorial-bottom span{font-size:12px!important;margin-top:5px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-bottom>a{display:inline-block!important;background:#102b43!important;color:#fff!important;border-radius:7px!important;padding:14px 20px!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;white-space:nowrap!important}'+
-  '.oc-shell .oc-menu .sc-editorial a:hover,.oc-shell .oc-menu .sc-editorial a:focus-visible{color:#b18a4d!important;text-decoration:underline!important;text-underline-offset:4px!important}'+
-  '.oc-shell .oc-menu .sc-editorial-bottom>a:hover{color:#fff!important;background:#244963!important}'+
-  '@media(max-width:850px){.oc-shell .oc-menu .sc-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px!important}.oc-shell .oc-menu .sc-editorial-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}'+
-  '@media(max-width:550px){.oc-shell .oc-menu .sc-editorial-grid{grid-template-columns:1fr!important}.oc-shell .oc-menu .sc-editorial-feature{min-height:115px!important;padding:20px!important}.oc-shell .oc-menu .sc-editorial-quick{padding:20px!important}.oc-shell .oc-menu .sc-editorial-bottom{flex-direction:column!important;align-items:stretch!important}.oc-shell .oc-menu .sc-editorial-tiles{grid-template-columns:1fr 1fr!important}.oc-shell .oc-menu .sc-editorial-head h2{font-size:30px!important}}';
-  css += '.oc-shell .oc-menu .sc-editorial-main{display:flex!important;flex-wrap:wrap!important;gap:9px 21px!important;align-items:center!important;margin:0 0 24px!important;padding:0!important;border:0!important}'+
-  '.oc-shell .oc-menu .sc-editorial-main a{font:700 13px/1.5 Manrope,Arial,sans-serif!important;color:#102b43!important;text-decoration:none!important;padding:7px 0!important;border:0!important;white-space:nowrap!important}'+
-  '.oc-shell .oc-menu .sc-editorial-main a:first-child{color:#a4793e!important}'+
-  '@media(max-width:550px){.oc-shell .oc-menu .sc-editorial-main{gap:7px 15px!important}.oc-shell .oc-menu .sc-editorial-main a{font-size:12px!important}}';
-  css += '.oc-shell .oc-menu .sc-editorial-top{position:fixed!important;right:clamp(16px,3vw,44px)!important;bottom:24px!important;width:49px!important;height:49px!important;z-index:100002!important;border:1px solid #c6a46d!important;border-radius:50%!important;background:#102b43!important;color:#fff!important;font-size:25px!important;cursor:pointer!important;box-shadow:0 6px 20px #102b432c!important}'+
-  '.oc-shell .oc-menu .sc-editorial-top[hidden]{display:none!important}'+
-  '.oc-shell .oc-menu .sc-editorial-head button{cursor:pointer!important}';
+  // Retired fullscreen overlay menu removed; site-map.html serves as the navigation directory.
 
   function installContextNavigation(){
     if(document.querySelector('.sc-context-nav'))return;
@@ -344,15 +196,6 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-/* Site Map is a real page; intercept legacy menu overlays sitewide. */
-(function(){
- function wire(){
-  // Preserve each page's native hamburger menu. Site Map remains linked in the footer.
-  document.querySelectorAll('footer').forEach(function(f){if(f.querySelector('.sc-site-map-footer'))return;var a=document.createElement('a');a.className='sc-site-map-footer';a.href='site-map.html';a.textContent='Site Map';a.style.cssText='display:inline-block;margin:12px 18px;color:inherit;text-decoration:underline;text-underline-offset:3px';f.appendChild(a);});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
-})();
-
 /* Consistent, high-contrast Ask Tino outline on light and dark backgrounds. */
 (function(){
   function styleAskTino(){
@@ -429,13 +272,13 @@
 (function(){
  function placeSiteMap(){
   var footer=document.querySelector('footer.sc-unified-footer');
-  if(!footer||footer.querySelector('.fc-footer-sitemap-center'))return;
+  if(!footer||footer.querySelector('.fc-footer-brandrow')||footer.querySelector('.fc-footer-sitemap-center'))return;
   var legal=footer.querySelector('.sc-uf-legal');if(!legal)return;
   var links=Array.from(footer.querySelectorAll('a[href]')).filter(function(a){return /(?:^|\/)site-map(?:\.html)?(?:[?#].*)?$/.test(a.getAttribute('href')||'');});
   if(!links.length)return;
   links.forEach(function(a){a.remove()});
   var wrap=document.createElement('div');wrap.className='fc-footer-sitemap-center';
-  var link=document.createElement('a');link.href='site-map.html';link.textContent='Site Map';wrap.appendChild(link);
+  var link=document.createElement('a');link.href='/site-map.html';link.textContent='Site Map';wrap.appendChild(link);
   legal.appendChild(wrap);
   var st=document.createElement('style');st.id='fc-footer-sitemap-center-style';
   st.textContent='html body footer.sc-unified-footer .fc-footer-sitemap-center{text-align:center!important;margin:22px auto 0!important;padding:17px 12px 0!important;border-top:1px solid rgba(230,197,140,.25)!important}html body footer.sc-unified-footer .fc-footer-sitemap-center a{display:inline-block!important;color:#e6c58c!important;text-decoration:underline!important;text-underline-offset:5px!important;font:700 13px/1.4 Manrope,Arial,sans-serif!important;letter-spacing:.02em!important;margin:0!important}html body footer.sc-unified-footer .fc-footer-sitemap-center a:hover{color:#fff!important}';
@@ -451,9 +294,9 @@
   var foot=document.querySelector('footer.sc-cc-footer');
   if(!foot||document.getElementById('fc-closing-footer-refined'))return;
   var legal=foot.querySelector('.sc-cc-legal');if(!legal)return;
-  var links=Array.from(foot.querySelectorAll('a[href="site-map.html"]'));links.forEach(function(a){a.remove()});
+  var links=Array.from(foot.querySelectorAll('a[href="site-map.html"],a[href="/site-map.html"]'));links.forEach(function(a){a.remove()});
   var wrap=document.createElement('div');wrap.className='fc-cc-site-map-center';
-  var link=document.createElement('a');link.href='site-map.html';link.textContent='Site Map';wrap.appendChild(link);legal.insertBefore(wrap,legal.firstChild);
+  var link=document.createElement('a');link.href='/site-map.html';link.textContent='Site Map';wrap.appendChild(link);legal.insertBefore(wrap,legal.firstChild);
   var st=document.createElement('style');st.id='fc-closing-footer-refined';
   st.textContent="html body footer.sc-cc-footer{background:#102b43!important;color:#eaf0f5!important;padding-block:66px 0!important;overflow:hidden!important}html body footer.sc-cc-footer .sc-cc-footer-grid{margin-block:0 0!important;padding-block:0 50px!important;display:grid!important;grid-template-columns:minmax(220px,1.33fr) repeat(4,minmax(135px,1fr))!important;gap:clamp(22px,2.8vw,42px)!important}html body footer.sc-cc-footer .sc-cc-footer-grid h3{color:#e3c38b!important;letter-spacing:.14em!important}html body footer.sc-cc-footer .sc-cc-legal{max-width:none!important;margin:0!important;padding:27px clamp(22px,5vw,62px) 28px!important;background:#1a3b52!important;border-top:1px solid rgba(222,192,137,.42)!important;text-align:center!important}html body footer.sc-cc-footer .sc-cc-legal p{text-align:center!important;max-width:960px!important;margin:14px auto!important}html body footer.sc-cc-footer .fc-cc-site-map-center{text-align:center!important;margin:0 auto 24px!important}html body footer.sc-cc-footer .fc-cc-site-map-center a{color:#f0d5a6!important;text-decoration:none!important;border-bottom:1px solid rgba(240,213,166,.72)!important;padding:0 2px 5px!important;font:800 13px/1.4 Manrope,Arial,sans-serif!important}@media (max-width:1060px){html body footer.sc-cc-footer .sc-cc-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body footer.sc-cc-footer .sc-cc-footer-grid>section:first-child{grid-column:1/-1!important}}@media (max-width:600px){html body footer.sc-cc-footer .sc-cc-footer-grid{grid-template-columns:1fr!important;padding-block:0 32px!important}html body footer.sc-cc-footer .sc-cc-footer-grid>section:first-child{grid-column:auto!important}html body footer.sc-cc-footer .sc-cc-legal{padding:28px 23px 33px!important}}";
   document.head.appendChild(st);
@@ -478,8 +321,7 @@
   var p=document.createElement('p');p.className='fc-business-phone notranslate';
   p.setAttribute('translate','no');
   var a=document.createElement('a');a.href='tel:+19412704877';a.textContent='(941) 270-4877';a.setAttribute('aria-label','Call Florida Costiera at 941 270 4877');
-  var hint=document.createElement('small');hint.textContent='Florida Costiera · Direct phone';
-  p.appendChild(hint);p.appendChild(a);
+  p.appendChild(a);
   var logo=brand.querySelector('.sc-uf-logo, a:has(img)');
   if(logo)brand.insertBefore(p,logo);else brand.appendChild(p);
  }
@@ -518,10 +360,10 @@
 (function(){function add(){document.querySelectorAll('footer.sc-unified-footer,footer.sc-cc-footer').forEach(function(footer){if(footer.querySelector('.fc-email-directory'))return;var section=document.createElement('div');section.className='fc-email-directory';section.setAttribute('aria-label','Florida Costiera email contacts');section.innerHTML='<strong>CONTACT FLORIDA COSTIERA</strong><a href="mailto:info@floridacostiera.com">General inquiries · info@floridacostiera.com</a><a href="mailto:sabatino@floridacostiera.com">Contact Sabatino · sabatino@floridacostiera.com</a><a href="mailto:italo@floridacostiera.com">Contact Italo · Technical support, advertising &amp; photography · italo@floridacostiera.com</a>';var grid=footer.querySelector('.sc-uf-grid,.sc-cc-footer-grid');if(grid)grid.insertAdjacentElement('afterend',section);else footer.prepend(section)});if(!document.getElementById('fc-email-directory-styles')){var st=document.createElement('style');st.id='fc-email-directory-styles';st.textContent=".fc-email-directory{margin-block:0 0;padding-block:18px 24px;border-top:1px solid rgba(230,197,140,.26);display:flex;flex-wrap:wrap;gap:9px 22px;align-items:baseline;color:#f1f5f7!important;font:500 12px/1.65 Manrope,Arial,sans-serif}.fc-email-directory strong{color:#e6c58c;font-size:10px;letter-spacing:.12em;margin-right:12px}.fc-email-directory a{color:#f1f5f7!important;text-decoration:none!important;overflow-wrap:anywhere}.fc-email-directory a:hover,.fc-email-directory a:focus-visible{color:#e6c58c!important;text-decoration:underline!important}@media (max-width:680px){.fc-email-directory{flex-direction:column;align-items:flex-start;gap:9px}}";document.head.appendChild(st)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();
 
 /* Refined, high-visibility email directory in every footer. */
-(function(){function render(){document.querySelectorAll('footer .fc-email-directory').forEach(function(el){el.setAttribute('role','group');el.setAttribute('aria-label','Email Florida Costiera');el.innerHTML='<div class="fc-mail-heading">GET IN TOUCH <span>Choose the right contact</span></div><div class="fc-mail-grid"><a href="mailto:info@floridacostiera.com"><b>GENERAL INQUIRIES</b><span>info@floridacostiera.com</span></a><a href="mailto:sabatino@floridacostiera.com"><b>CONTACT SABATINO</b><span>Real estate guidance</span><span>sabatino@floridacostiera.com</span></a><a href="mailto:italo@floridacostiera.com"><b>CONTACT ITALO</b><span>Technical support · Advertising · Photography</span><span>italo@floridacostiera.com</span></a></div>'});if(!document.getElementById('fc-mail-cards-final')){var st=document.createElement('style');st.id='fc-mail-cards-final';st.textContent="html body footer .fc-email-directory{display:block!important;margin-block:8px 16px!important;padding-block:14px 0!important;border-top:1px solid rgba(230,197,140,.34)!important;color:#fff!important}.fc-mail-heading{display:flex;align-items:baseline;gap:14px;color:#e6c58c;font:800 11px Manrope,Arial,sans-serif;letter-spacing:.14em;margin-bottom:9px}.fc-mail-heading span{color:#cfdae2;font-weight:500;letter-spacing:0;text-transform:none;font-size:12px}.fc-mail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fc-mail-grid a{display:flex!important;flex-direction:column;gap:3px;border:1px solid rgba(234,240,245,.24);background:rgba(255,255,255,.055);padding:10px 12px;border-radius:7px;color:#fff!important;text-decoration:none!important;font:600 13px/1.5 Manrope,Arial,sans-serif;overflow-wrap:anywhere}.fc-mail-grid a b{color:#e6c58c;font-size:10px;letter-spacing:.10em}.fc-mail-grid a span:nth-child(2){color:#f6f8f9}.fc-mail-grid a span:nth-child(3){font-size:12px;color:#d7e4ed}.fc-mail-grid a:hover,.fc-mail-grid a:focus-visible{border-color:#e6c58c;background:rgba(230,197,140,.12);outline-offset:3px}@media (max-width:750px){.fc-mail-grid{grid-template-columns:1fr}.fc-mail-heading{display:block}.fc-mail-heading span{display:block;margin-top:6px}}";document.head.appendChild(st)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render()})();
+(function(){function render(){document.querySelectorAll('footer .fc-email-directory').forEach(function(el){el.setAttribute('role','group');el.setAttribute('aria-label','Email Florida Costiera');el.innerHTML='<div class="fc-mail-heading">GET IN TOUCH <span>Choose the right contact</span></div><div class="fc-mail-grid"><a href="mailto:info@floridacostiera.com"><b>General Inquiries</b><span>info@floridacostiera.com</span></a><a href="mailto:sabatino@floridacostiera.com"><b>Contact Sabatino</b><span>Real estate guidance</span><span>sabatino@floridacostiera.com</span></a><a href="mailto:italo@floridacostiera.com"><b>Contact Italo</b><span>Technical support · Advertising · Photography</span><span>italo@floridacostiera.com</span></a></div>'});if(!document.getElementById('fc-mail-cards-final')){var st=document.createElement('style');st.id='fc-mail-cards-final';st.textContent="html body footer .fc-email-directory{display:block!important;margin-block:8px 16px!important;padding-block:14px 0!important;border-top:1px solid rgba(230,197,140,.34)!important;color:#fff!important}.fc-mail-heading{display:flex;align-items:baseline;gap:14px;color:#e6c58c;font:800 11px Manrope,Arial,sans-serif;letter-spacing:.14em;margin-bottom:9px}.fc-mail-heading span{color:#cfdae2;font-weight:500;letter-spacing:0;text-transform:none;font-size:12px}.fc-mail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fc-mail-grid a{display:flex!important;flex-direction:column;gap:3px;border:1px solid rgba(234,240,245,.24);background:rgba(255,255,255,.055);padding:10px 12px;border-radius:7px;color:#fff!important;text-decoration:none!important;font:600 13px/1.5 Manrope,Arial,sans-serif;overflow-wrap:anywhere}.fc-mail-grid a b{color:#e6c58c;font-size:10px;letter-spacing:.10em}.fc-mail-grid a span:nth-child(2){color:#f6f8f9}.fc-mail-grid a span:nth-child(3){font-size:12px;color:#d7e4ed}.fc-mail-grid a:hover,.fc-mail-grid a:focus-visible{border-color:#e6c58c;background:rgba(230,197,140,.12);outline-offset:3px}@media (max-width:750px){.fc-mail-grid{grid-template-columns:1fr}.fc-mail-heading{display:block}.fc-mail-heading span{display:block;margin-top:6px}}";document.head.appendChild(st)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render()})();
 
 /* Lift Site Map above the contact cards, leaving the existing five-column footer untouched. */
-(function(){function apply(){document.querySelectorAll('footer.sc-unified-footer,footer.sc-cc-footer').forEach(function(footer){var directory=footer.querySelector('.fc-email-directory');if(!directory)return;var old=footer.querySelectorAll('.fc-footer-sitemap-center,.fc-cc-site-map-center');old.forEach(function(node){node.remove()});footer.querySelectorAll('nav a[href="site-map.html"]').forEach(function(a){a.remove()});var bar=footer.querySelector('.fc-sitemap-prominent');if(!bar){bar=document.createElement('div');bar.className='fc-sitemap-prominent';bar.innerHTML='<a href="site-map.html" aria-label="Explore the Florida Costiera site map">Explore Our Site Map <span aria-hidden="true">↗</span></a>';}directory.insertAdjacentElement('beforebegin',bar)});if(!document.getElementById('fc-sitemap-prominent-css')){var st=document.createElement('style');st.id='fc-sitemap-prominent-css';st.textContent="html body footer .fc-sitemap-prominent{margin-block:0 0!important;padding-block:0 8px;text-align:center}html body footer .fc-sitemap-prominent a{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(230,197,140,.65);border-radius:999px;background:rgba(230,197,140,.08);padding:8px 18px;color:#f5d69c!important;text-decoration:none!important;font:800 13px/1.3 Manrope,Arial,sans-serif;letter-spacing:.025em;box-shadow:0 5px 18px #0617261f}html body footer .fc-sitemap-prominent a:hover,html body footer .fc-sitemap-prominent a:focus-visible{background:rgba(230,197,140,.18);border-color:#f5d69c;outline-offset:3px}@media (max-width:650px){html body footer .fc-sitemap-prominent{padding-block:0 14px}}";document.head.appendChild(st)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply()})();
+(function(){function apply(){document.querySelectorAll('footer.sc-unified-footer,footer.sc-cc-footer').forEach(function(footer){var directory=footer.querySelector('.fc-email-directory');if(!directory||footer.querySelector('.fc-footer-brandrow'))return;var old=footer.querySelectorAll('.fc-footer-sitemap-center,.fc-cc-site-map-center');old.forEach(function(node){node.remove()});footer.querySelectorAll('nav a[href="site-map.html"],nav a[href="/site-map.html"]').forEach(function(a){a.remove()});var bar=footer.querySelector('.fc-sitemap-prominent');if(!bar){bar=document.createElement('div');bar.className='fc-sitemap-prominent';bar.innerHTML='<a href="/site-map.html" aria-label="Explore the Florida Costiera site map">Explore Our Site Map <span aria-hidden="true">↗</span></a>';}directory.insertAdjacentElement('beforebegin',bar)});if(!document.getElementById('fc-sitemap-prominent-css')){var st=document.createElement('style');st.id='fc-sitemap-prominent-css';st.textContent="html body footer .fc-sitemap-prominent{margin-block:0 0!important;padding-block:0 8px;text-align:center}html body footer .fc-sitemap-prominent a{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(230,197,140,.65);border-radius:999px;background:rgba(230,197,140,.08);padding:8px 18px;color:#f5d69c!important;text-decoration:none!important;font:800 13px/1.3 Manrope,Arial,sans-serif;letter-spacing:.025em;box-shadow:0 5px 18px #0617261f}html body footer .fc-sitemap-prominent a:hover,html body footer .fc-sitemap-prominent a:focus-visible{background:rgba(230,197,140,.18);border-color:#f5d69c;outline-offset:3px}@media (max-width:650px){html body footer .fc-sitemap-prominent{padding-block:0 14px}}";document.head.appendChild(st)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply()})();
 
 /* Florida Costiera: consistent tasteful Acromatico credit on shared footers. */
 (function(){
@@ -575,7 +417,7 @@
   style.textContent='.fc-external-link-tip{position:fixed;z-index:2147483600;max-width:min(290px,calc(100vw - 24px));padding:10px 14px;background:#102b43;color:#fff;border:1px solid #d5b47b;border-radius:8px;box-shadow:0 8px 25px #0004;font:700 12px/1.5 Manrope,Arial,sans-serif;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .12s ease}.fc-external-link-tip[data-open="true"]{visibility:visible;opacity:1}@media(hover:none){.fc-external-link-tip{display:none}}';
   document.head.appendChild(style);
   var tip=document.createElement('div');tip.className='fc-external-link-tip';tip.id='fc-external-link-tip';tip.setAttribute('role','tooltip');tip.textContent='External website — opens in a new tab';document.body.appendChild(tip);
-  function qualifies(a){if(a){var portal;try{portal=new URL(a.href,location.href)}catch(e){}if(portal&&/^https?:$/.test(portal.protocol)&&/(^|\.)(stellarmls\.com)$/i.test(portal.hostname)){if(a.classList.contains('fc-mls-open')){a.removeAttribute('data-fc-same-tab');return true}a.target='_self';a.setAttribute('data-fc-same-tab','');a.removeAttribute('data-fc-external');a.removeAttribute('aria-description');return false}}if(!a||a.hasAttribute('download')||a.hasAttribute('data-fc-same-tab')||a.getAttribute('target')==='_self')return false;var u;try{u=new URL(a.href,location.href)}catch(e){return false}return /^https?:$/.test(u.protocol)&&u.hostname!==location.hostname&&!/^(www\.)?floridacostiera\.com$/i.test(u.hostname);}
+  function qualifies(a){if(a){var portal;try{portal=new URL(a.href,location.href)}catch(e){}if(portal&&/^https?:$/.test(portal.protocol)&&/(^|\.)(stellarmls\.com)$/i.test(portal.hostname)){a.setAttribute('data-fc-same-tab','true');a.target='_self';a.removeAttribute('data-fc-external');a.removeAttribute('aria-description');return false}}if(!a||a.hasAttribute('download')||a.hasAttribute('data-fc-same-tab')||a.getAttribute('target')==='_self')return false;var u;try{u=new URL(a.href,location.href)}catch(e){return false}return /^https?:$/.test(u.protocol)&&u.hostname!==location.hostname&&!/^(www\.)?floridacostiera\.com$/i.test(u.hostname);}
   document.querySelectorAll('a[href]').forEach(function(a){if(!qualifies(a))return;a.target='_blank';a.rel='noopener noreferrer';a.dataset.fcExternal='true';a.setAttribute('aria-description','External website; opens in a new tab');});
   function position(a){var b=a.getBoundingClientRect(),width=tip.offsetWidth||275,left=Math.min(Math.max(12,b.left),innerWidth-width-12);tip.style.left=left+'px';var y=b.bottom+10;if(y+tip.offsetHeight>innerHeight-8)y=Math.max(8,b.top-tip.offsetHeight-10);tip.style.top=y+'px'}
   var current=null;
@@ -593,12 +435,12 @@
 (function(){
   function installFooterMark(){
     var footer=document.querySelector('footer.sc-unified-footer');
-    if(!footer || footer.querySelector('.fc-footer-coastal-mark'))return;
+    if(!footer || footer.querySelector('.fc-footer-brandrow') || footer.querySelector('.fc-footer-coastal-mark'))return;
     var legal=footer.querySelector('.sc-uf-legal');
     if(!legal)return;
     var link=document.createElement('a');
     link.className='fc-footer-coastal-mark';
-    link.href='index.html';
+    link.href='/index.html';
     link.setAttribute('aria-label','Florida Costiera — Back to Home');
     link.title='Florida Costiera · Home';
     var mark=document.createElement('img');
@@ -744,29 +586,8 @@
 /* One shared search controller for every header variant. */
 (function(){if(document.getElementById('fc-shared-search-script'))return;var s=document.createElement('script');s.id='fc-shared-search-script';s.src='/assets/site-search.js?v=20261216-release2';document.head.appendChild(s)})();
 
-/* First-visit privacy information. Dismissal acknowledges the notice, not tracking consent. */
-(function(){
- var key='fc_privacy_notice_20261107';
- function init(){
-  if(document.getElementById('fc-privacy-notice'))return;
-  var style=document.createElement('style');
-  style.textContent='#fc-privacy-notice{position:fixed;inset:auto 12px 80px;z-index:2147483001;max-width:800px;margin:auto;box-sizing:border-box;padding:12px 16px;background:#fffdf9;color:#17374d;border:1px solid #d8bf91;border-top:3px solid #c6a16b;border-radius:12px;box-shadow:0 10px 35px #102b4330;font:400 13px/1.6 Manrope,Arial,sans-serif;display:flex;gap:12px;align-items:center}#fc-privacy-notice[hidden]{display:none}#fc-privacy-notice p{margin:4px 0}#fc-privacy-notice strong{font-size:15px}#fc-privacy-notice a{color:#17374d;text-decoration:underline;text-underline-offset:3px}#fc-privacy-notice button{background:#17374d;color:white;border:1px solid #17374d;border-radius:6px;padding:12px 22px;min-height:44px;font:700 13px Manrope,Arial,sans-serif;cursor:pointer;white-space:nowrap}#fc-privacy-notice :focus-visible{outline:3px solid #b48031;outline-offset:4px}.fc-privacy-reopen{font:inherit!important;color:#e6c58c!important;background:transparent!important;border:0!important;padding:0!important;text-decoration:underline;cursor:pointer}@media(max-width:600px){#fc-privacy-notice{inset:auto 10px 72px;padding:12px;display:grid;gap:7px;max-height:44vh;overflow:auto;font-size:12px;line-height:1.45}#fc-privacy-notice button{margin-top:0;width:auto;justify-self:end;min-height:40px;padding:8px 16px}}';
-  document.head.appendChild(style);
-  var box=document.createElement('aside');box.id='fc-privacy-notice';box.setAttribute('aria-label','Privacy and cookies');box.setAttribute('role','region');
-  var copy=document.createElement('div'),title=document.createElement('strong'),p=document.createElement('p'),link=document.createElement('a'),dismiss=document.createElement('button');
-  title.textContent='Your privacy matters';
-  p.textContent='We use browser storage for language and timeline preferences. Ask Tino may send submitted messages to an external AI service. Translation and appointment providers may also process information under their own policies.';
-  link.href='privacy.html';link.textContent='Privacy Policy & your choices';
-  dismiss.type='button';dismiss.textContent='Got it';
-  copy.append(title,p,link);box.append(copy,dismiss);document.body.appendChild(box);
-  function close(){box.hidden=true;try{localStorage.setItem(key,'acknowledged')}catch(e){}}
-  dismiss.addEventListener('click',close);
-  try{box.hidden=localStorage.getItem(key)==='acknowledged'}catch(e){}
-  var footer=document.querySelector('footer .sc-uf-policies,footer .sc-cc-legal,footer');
-  if(footer){var reopen=document.createElement('button');reopen.type='button';reopen.className='fc-privacy-reopen';reopen.textContent='Privacy notice';reopen.addEventListener('click',function(){box.hidden=false;dismiss.focus()});footer.appendChild(reopen);}
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
+/* Unified 5-language cookie & privacy consent manager (replaces legacy "Got it" notice). */
+(function(){if(document.getElementById('fc-analytics-loader')||window.__fcConsentManager)return;var s=document.createElement('script');s.id='fc-analytics-loader';s.defer=true;s.src='/assets/fc-analytics.js?v=20261224-v6-consent';document.head.appendChild(s);})();
 
 
 

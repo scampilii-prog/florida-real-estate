@@ -117,7 +117,7 @@
     "title": "Florida Costiera",
     "description": "Analyze Florida Gulf Coast real estate investments with interactive cash flow, cap rate and cash-on-cash return estimates.",
     "keywords": "investment center",
-    "url": "/investment-center"
+    "url": "/calculators#investment-calculator"
   },
   {
     "title": "Southwest Florida New Construction Homes",
@@ -220,5 +220,17 @@
     "description": "Explore Wellen Park FL homes for sale, new construction, neighborhoods and amenities near Venice, Florida. Local guidance from Sabatino Campilii, REALTOR®.",
     "keywords": "wellen park florida real estate",
     "url": "/wellen-park-florida-real-estate"
+  },
+  {
+    "title": "Port Charlotte Real Estate | Florida Costiera",
+    "description": "Explore Port Charlotte homes, waterfront living, new construction and local property search resources on Florida’s Gulf Coast.",
+    "keywords": "port charlotte charlotte county waterfront new construction homes for sale",
+    "url": "/port-charlotte"
+  },
+  {
+    "title": "Equal Housing Opportunity | Florida Costiera",
+    "description": "Read the Equal Housing Opportunity statement for Florida Costiera and Sabatino Campilii, Realtor® with LoKation® Real Estate.",
+    "keywords": "equal housing opportunity fair housing legal compliance",
+    "url": "/equal-housing"
   }
 ]

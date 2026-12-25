@@ -1,5 +1,5 @@
-// Florida Gulf Coast multilingual site translations — English, Español, Italiano, Português.
-const SITE_LANGUAGES = ["en", "es", "it", "pt"];
+// Florida Gulf Coast multilingual site translations — English, Español, Italiano, Português, Français.
+const SITE_LANGUAGES = ["en", "es", "it", "pt", "fr"];
 function getSiteLanguage() {
   try { const lang=localStorage.getItem("siteLanguage"); return SITE_LANGUAGES.includes(lang) ? lang : "en"; }
   catch (_) { return "en"; }
@@ -64,7 +64,7 @@ const SITE_TRANSLATIONS = {
     "searchSelect": "Select a community to view available properties on Stellar MLS.",
     "viewProperties": "View Properties →",
     "requestProperties": "Request Properties →",
-    "searchNotice": "Listings are displayed by Stellar MLS on its public website. Availability and property details can change. Use your browser’s Back button to return to Florida Costiera.",
+    "searchNotice": "Listings are displayed by Stellar MLS on its public website. Availability and property details can change. Stellar MLS opens in a new tab; Florida Costiera stays open.",
     "locRotonda": "Golf communities, peaceful neighborhoods and Gulf Coast living.",
     "locBoca": "Island living, beaches and distinctive coastal homes.",
     "locCape": "Waterfront neighborhoods and access to the Gulf.",
@@ -144,7 +144,7 @@ const SITE_TRANSLATIONS = {
     "searchSelect": "Selecciona una comunidad para ver las propiedades disponibles en Stellar MLS.",
     "viewProperties": "Ver propiedades →",
     "requestProperties": "Solicitar propiedades →",
-    "searchNotice": "Los anuncios se muestran en el sitio público de Stellar MLS. Confirma su disponibilidad y detalles. Usa el botón Atrás del navegador para volver a Florida Costiera.",
+    "searchNotice": "Los anuncios se muestran en el sitio público de Stellar MLS. Confirma su disponibilidad y detalles. Stellar MLS se abre en otra pestaña; Florida Costiera permanece abierta.",
     "locRotonda": "Comunidades de golf, vecindarios tranquilos y vida junto al Golfo.",
     "locBoca": "Vida isleña, playas y viviendas costeras singulares.",
     "locCape": "Barrios frente al agua y acceso al Golfo.",
@@ -224,7 +224,7 @@ const SITE_TRANSLATIONS = {
     "searchSelect": "Seleziona una comunità per vedere gli immobili disponibili su Stellar MLS.",
     "viewProperties": "Visualizza immobili →",
     "requestProperties": "Richiedi immobili →",
-    "searchNotice": "Gli annunci sono pubblicati sul sito pubblico di Stellar MLS. Verifica disponibilità e dettagli. Usa il pulsante Indietro del browser per tornare a Florida Costiera.",
+    "searchNotice": "Gli annunci sono pubblicati sul sito pubblico di Stellar MLS. Verifica disponibilità e dettagli. Stellar MLS si apre in una nuova scheda; Florida Costiera rimane aperta.",
     "locRotonda": "Comunità golfistiche, quartieri tranquilli e vita sulla costa del Golfo.",
     "locBoca": "Vita sull’isola, spiagge e caratteristiche case costiere.",
     "locCape": "Quartieri sull’acqua e accesso al Golfo.",
@@ -304,7 +304,7 @@ const SITE_TRANSLATIONS = {
     "searchSelect": "Selecione uma comunidade para ver imóveis disponíveis no Stellar MLS.",
     "viewProperties": "Ver imóveis →",
     "requestProperties": "Solicitar imóveis →",
-    "searchNotice": "Os anúncios são exibidos no site público do Stellar MLS. Confirme disponibilidade e detalhes. Use o botão Voltar do navegador para retornar a Florida Costiera.",
+    "searchNotice": "Os anúncios são exibidos no site público do Stellar MLS. Confirme disponibilidade e detalhes. Stellar MLS abre em uma nova aba; Florida Costiera permanece aberta.",
     "locRotonda": "Comunidades de golfe, bairros tranquilos e vida na costa do Golfo.",
     "locBoca": "Vida em ilha, praias e casas costeiras diferenciadas.",
     "locCape": "Bairros à beira d’água e acesso ao Golfo.",
@@ -330,6 +330,86 @@ const SITE_TRANSLATIONS = {
     "rotondaCta": "Encontre seu imóvel em Rotonda West",
     "rotondaCtaText": "Consulte casas, condomínios e outros imóveis residenciais disponíveis.",
     "rotondaListings": "Ver imóveis em Rotonda West →"
+  },
+  "fr": {
+    "brandSubtitle": "Immobilier sur la côte du Golfe de Floride",
+    "backHome": "← Retour à l’accueil",
+    "backCommunities": "← Explorer les communautés",
+    "search": "Rechercher des biens",
+    "buy": "Acheter",
+    "sell": "Vendre",
+    "newConstruction": "Construction neuve",
+    "waterfront": "Bord de l’eau",
+    "communities": "Secteurs et communautés",
+    "calculators": "Calculatrices",
+    "qa": "1 000 Q&R",
+    "about": "À propos",
+    "contact": "Contact",
+    "heroLabel": "Côte du Golfe de Floride",
+    "heroTitle": "Trouvez votre place sur la côte du Golfe de Floride",
+    "heroDescription": "Maisons au bord de l’eau, constructions neuves et communautés d’exception de Boca Grande à Sarasota.",
+    "findHouse": "Trouver une maison",
+    "findCondo": "Trouver un condo",
+    "introLabel": "Sud-Ouest de la Floride",
+    "introTitle": "Un accompagnement immobilier simple et clair",
+    "introDescription": "Explorez les maisons, communautés et opportunités de la côte du Golfe de Floride avec des informations claires pour acheteurs et vendeurs.",
+    "choiceHome": "Trouver un logement",
+    "choiceHomeDescription": "Recherchez des biens disponibles sur toute la côte du Golfe de Floride.",
+    "choiceSearch": "Rechercher des biens →",
+    "choiceNewDescription": "Découvrez les nouvelles communautés, constructeurs et maisons neuves.",
+    "choiceNewLink": "Explorer le neuf →",
+    "choiceWaterDescription": "Explorez les biens avec accès au Golfe, sur canal et en bord de l’eau.",
+    "choiceWaterLink": "Explorer le bord de l’eau →",
+    "footerTagline": "Votre guide immobilier sur la côte du Golfe de Floride.",
+    "footerExplore": "Explorer",
+    "footerContact": "Contact et agence",
+    "footerLicense": "Licence de Floride #SL3363040",
+    "footerRights": "Tous droits réservés.",
+    "footerDisclaimer": "Informations générales ; la disponibilité des biens n’est pas garantie.",
+    "askTino": "Demander à Tino",
+    "tinoSubtitle": "Assistant immobilier de la côte du Golfe de Floride",
+    "tinoWelcome": "Bienvenue ! Je suis l’assistant virtuel de Tino. Souhaitez-vous acheter, vendre, investir ou simplement explorer la côte du Golfe de Floride ?",
+    "tinoBuy": "Je veux acheter",
+    "tinoSell": "Je veux vendre",
+    "tinoInvest": "Je veux investir",
+    "tinoCall": "Planifier un appel",
+    "tinoPlaceholder": "Posez votre question à Tino...",
+    "tinoDisclaimer": "Assistant virtuel · N’est pas un agent immobilier agréé",
+    "tinoThinking": "Tino réfléchit...",
+    "tinoUnavailable": "Tino est temporairement indisponible. Veuillez réessayer.",
+    "searchTitleHouse": "Trouver une maison sur la côte du Golfe",
+    "searchTitleCondo": "Trouver un condo sur la côte du Golfe",
+    "searchIntro": "Explorez les opportunités immobilières dans les communautés côtières les plus recherchées du sud-ouest de la Floride. Choisissez le type de bien et le secteur souhaité.",
+    "searchByLocation": "Explorer par secteur",
+    "searchSelect": "Sélectionnez une communauté pour consulter les biens disponibles sur Stellar MLS.",
+    "viewProperties": "Voir les biens →",
+    "requestProperties": "Demander des biens →",
+    "searchNotice": "Les annonces sont affichées sur le site public de Stellar MLS. La disponibilité et les détails peuvent changer. Stellar MLS s’ouvre dans un nouvel onglet ; Florida Costiera reste ouverte.",
+    "locRotonda": "Communautés de golf, quartiers paisibles et art de vivre du Golfe.",
+    "locBoca": "Vie insulaire, plages et résidences côtières d’exception.",
+    "locCape": "Quartiers en bord de l’eau et accès au Golfe.",
+    "locEnglewood": "Communautés côtières entre plages et navigation.",
+    "locVenice": "Charme du centre historique et quartiers du Golfe.",
+    "locNokomis": "Douceur côtière et propriétés au bord de l’eau.",
+    "locPunta": "Quartiers sur canaux et style de vie nautique.",
+    "locSiesta": "Vie sur les îles-barrières et résidences côtières.",
+    "locWellen": "Communautés récentes et quartiers en essor du sud-ouest de la Floride.",
+    "rotondaLabel": "Comté de Charlotte · Sud-Ouest de la Floride",
+    "rotondaTitle": "Découvrir Rotonda West",
+    "rotondaHero": "Explorez une communauté résidentielle paisible réputée pour ses parcours de golf, ses canaux d’eau douce, ses loisirs en plein air et son accès facile à la côte du Golfe de Floride.",
+    "rotondaExplore": "Explorer les biens disponibles →",
+    "rotondaLiving": "Vivre à Rotonda West, Floride",
+    "rotondaIntro": "Rotonda West est une communauté résidentielle planifiée située dans le comté de Charlotte, au sud-ouest de la Floride. Connue pour son tracé circulaire, ses golfs, ses canaux d’eau douce et ses quartiers calmes, elle séduit les résidents permanents comme saisonniers. À proximité se trouvent Englewood, Cape Haze, Placida et Boca Grande.",
+    "rotondaGolf": "Golf et loisirs",
+    "rotondaGolfText": "Profitez de parcours de golf, d’espaces verts et d’activités de plein air.",
+    "rotondaCanals": "Canaux et vie résidentielle",
+    "rotondaCanalsText": "Découvrez des quartiers établis, des canaux d’eau douce et diverses options résidentielles.",
+    "rotondaBeaches": "Plages du Golfe à proximité",
+    "rotondaBeachesText": "Accédez facilement aux plages d’Englewood Beach et de Boca Grande.",
+    "rotondaPhotoNote": "Les photographies illustrent le mode de vie en Floride et ne représentent pas nécessairement des lieux ou biens de Rotonda West.",
+    "rotondaCta": "Trouvez votre bien à Rotonda West",
+    "rotondaCtaText": "Consultez les maisons, condos et autres biens résidentiels disponibles.",
+    "rotondaListings": "Voir les biens à Rotonda West →"
   }
 };
 function siteText(key) {
@@ -340,7 +420,7 @@ function applySiteLanguage() {
   const lang = getSiteLanguage();
   document.documentElement.lang = lang;
   const indicator = document.getElementById("currentLanguage");
-  if (indicator) indicator.textContent = ({en:"English",es:"Español",it:"Italiano",pt:"Português"})[lang];
+  if (indicator) indicator.textContent = ({en:"English",es:"Español",it:"Italiano",pt:"Português",fr:"Français"})[lang];
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
     if (SITE_TRANSLATIONS[lang][key]) el.textContent = SITE_TRANSLATIONS[lang][key];
@@ -355,19 +435,22 @@ function applySiteLanguage() {
       en: 'Florida Gulf Coast Real Estate | Sabatino Campilii',
       es: 'Bienes raíces en la costa del Golfo de Florida | Sabatino Campilii',
       it: 'Immobili sulla costa del Golfo della Florida | Sabatino Campilii',
-      pt: 'Imóveis na costa do Golfo da Flórida | Sabatino Campilii'
+      pt: 'Imóveis na costa do Golfo da Flórida | Sabatino Campilii',
+      fr: 'Immobilier sur la côte du Golfe de Floride | Sabatino Campilii'
     },
     'search-properties.html': {
       en: 'Search Properties | Florida Gulf Coast Real Estate',
       es: 'Buscar propiedades | Costa del Golfo de Florida',
       it: 'Cerca immobili | Costa del Golfo della Florida',
-      pt: 'Buscar imóveis | Costa do Golfo da Flórida'
+      pt: 'Buscar imóveis | Costa do Golfo da Flórida',
+      fr: 'Rechercher des biens | Côte du Golfe de Floride'
     },
     'rotonda-west.html': {
       en: 'Rotonda West Homes & Condos | Sabatino Campilii',
       es: 'Casas y condominios en Rotonda West | Sabatino Campilii',
       it: 'Case e condomini a Rotonda West | Sabatino Campilii',
-      pt: 'Casas e condomínios em Rotonda West | Sabatino Campilii'
+      pt: 'Casas e condomínios em Rotonda West | Sabatino Campilii',
+      fr: 'Maisons et condos à Rotonda West | Sabatino Campilii'
     }
   };
   if (pageTitles[page]) document.title = pageTitles[page][lang];
@@ -386,7 +469,8 @@ else applySiteLanguage();
 // Shared accessible header search: internal navigation, not a live MLS listing search.
 const SITE_SEARCH_PLACEHOLDERS = {
  en:'Search properties or communities...', es:'Buscar propiedades o comunidades...',
- it:'Cerca immobili o località...', pt:'Buscar imóveis ou comunidades...'
+ it:'Cerca immobili o località...', pt:'Buscar imóveis ou comunidades...',
+ fr:'Rechercher des biens ou des communautés...'
 };
 function updateSiteSearchPlaceholder(){
  const input=document.getElementById('siteSearchInput');
@@ -405,7 +489,7 @@ function submitSiteSearch(event){
  if(!q)return false;
  const condo=/condo|condom|apartament|appartament|apartamento|condomínio|condominio/.test(q);
  const rotonda=/rotonda/.test(q);
- const homes=/home|house|casa|casas|immobil|imóve|property|propert|vivienda|new construction|construcci|nuova costruzione/.test(q);
+ const homes=/home|house|casa|casas|maison|immobil|imóve|property|propert|vivienda|new construction|construcci|nuova costruzione|construction neuve/.test(q);
  let url=/port\s+charlotte/.test(q)?'port-charlotte.html':rotonda?'rotonda-west.html':condo?'search-properties.html?type=condo':homes?'search-properties.html?type=house':'search-properties.html';
  window.location.href=url; return false;
 }

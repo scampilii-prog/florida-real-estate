@@ -1,0 +1,11 @@
+/* Shared editorial hero geometry; retain original photographs. */
+html body .fc-resource-hero,html body .fc-destination-intro{box-sizing:border-box;min-height:560px!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;}
+html body .fc-destination-intro{position:relative;isolation:isolate;display:flex!important;align-items:center!important;color:white!important;background:#102b43!important;}
+html body .fc-destination-intro figure{position:absolute!important;inset:0;z-index:-2;min-height:0!important;}
+html body .fc-destination-intro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,33,49,.88),rgba(9,33,49,.58) 55%,rgba(9,33,49,.12));pointer-events:none;}
+html body .fc-destination-intro-copy{box-sizing:border-box;width:100%;padding:44px max(20px,calc((100% - 1220px)/2));}
+html body .fc-destination-intro h1{color:white!important;font-size:clamp(32px,4.2vw,53px)!important;max-width:780px;}
+html body .fc-destination-intro p{color:white!important;max-width:730px;font-size:clamp(16px,1.8vw,19px);}
+html body .fc-destination-intro nav a{color:#fff!important;}
+html body .fc-destination-intro figcaption{left:auto;right:0;}
+@media(max-width:720px){html body .fc-resource-hero,html body .fc-destination-intro{min-height:360px!important;}html body .fc-destination-intro-copy{padding-block:36px 50px;}}

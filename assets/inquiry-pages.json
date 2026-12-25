@@ -62,15 +62,6 @@
     "description": "Share your goals, preferred community and timing. Sabatino can help you connect the numbers with the property decisions ahead.",
     "prompt": "Choose buying, investing or selling to begin."
   },
-  "buyer-preparation.html": {
-    "anchor": "coast-inquiry",
-    "image": "images/fc-editorial-064.webp",
-    "alt": "Hole 10 Eastwood Golf Course - panoramio — illustrative photography",
-    "eyebrow": "YOUR FLORIDA GULF COAST",
-    "title": "Your next chapter starts with a conversation.",
-    "description": "Share your preferred location, property plans and timeframe so Sabatino can help you explore the possibilities.",
-    "prompt": "Choose buying, investing or selling to begin."
-  },
   "buyer-property-search.html": {
     "anchor": "coast-inquiry",
     "image": "images/fc-editorial-179.webp",

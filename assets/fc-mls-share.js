@@ -5,12 +5,14 @@
   const areas=new Set(["rotonda-west-fl","boca-grande-fl","placida-fl","englewood-fl","venice-fl","34293","nokomis-fl","punta-gorda-isles-punta-gorda-fl","sarasota-fl","siesta-key-fl","longboat-key-fl","florida","33982","punta-gorda-fl","port-charlotte-fl","north-fort-myers-fl","fort-myers-fl","cape-coral-fl","lehigh-acres-fl","alva-fl","labelle-fl","33903","33905","33909","33913","33917","33920","33935","33936","33950","33954","33955","33966","33971","33980","33993","33921","33946","33947","33948","33952","33953","33981","34223","34224","34228","34236","34242","34275","34285","34292"]);
   const route="/search-properties";
   const strings={
-    en:["Copy MLS link","Copy the personalized link before opening Stellar MLS.","Link copied. Ready to share.","Copy this personalized link.","Close","Choose a city or ZIP code first."],
-    es:["Copiar enlace MLS","Copia el enlace personalizado antes de abrir Stellar MLS.","Enlace copiado. Listo para compartir.","Copia este enlace personalizado.","Cerrar","Selecciona una localidad o código postal."],
-    it:["Copia link MLS","Copia il link personalizzato prima di aprire Stellar MLS.","Link copiato. Pronto da condividere.","Copia questo link personalizzato.","Chiudi","Seleziona una località o un codice postale."],
-    fr:["Copier le lien MLS","Copiez le lien personnalisé avant d’ouvrir Stellar MLS.","Lien copié. Prêt à partager.","Copiez ce lien personnalisé.","Fermer","Sélectionnez une ville ou un code postal."],
-    pt:["Copiar link MLS","Copie o link personalizado antes de abrir o Stellar MLS.","Link copiado. Pronto para compartilhar.","Copie este link personalizado.","Fechar","Selecione uma cidade ou CEP."]
+    en:["Copy Link","Copy this search link to share properties with someone.","Link copied. Ready to share.","Copy this personalized link.","Close","Choose a city or ZIP code first."],
+    es:["Copiar enlace","Copia este enlace para compartir propiedades.","Enlace copiado. Listo para compartir.","Copia este enlace personalizado.","Cerrar","Selecciona una localidad o código postal."],
+    it:["Copia link","Copia il link personalizzato prima di aprire Stellar MLS.","Link copiato. Pronto da condividere.","Copia questo link personalizzato.","Chiudi","Seleziona una località o un codice postale."],
+    fr:["Copier le lien","Copiez le lien personnalisé avant d’ouvrir Stellar MLS.","Lien copié. Prêt à partager.","Copiez ce lien personnalisé.","Fermer","Sélectionnez une ville ou un code postal."],
+    pt:["Copiar link","Copie o link personalizado antes de abrir o Stellar MLS.","Link copiado. Pronto para compartilhar.","Copie este link personalizado.","Fechar","Selecione uma cidade ou CEP."]
   };
+  const propertyLabels={en:"Share Property Search",es:"Compartir búsqueda de propiedades",it:"Condividi ricerca immobili",fr:"Partager la recherche immobilière",pt:"Compartilhar busca de imóveis"};
+  const propertyLabel=()=>propertyLabels[(document.documentElement.lang||"en").toLowerCase().split("-")[0]]||propertyLabels.en;
   const lang=()=>strings[(document.documentElement.lang||"en").toLowerCase().split("-")[0]]||strings.en;
   function branded(value){
     try{
@@ -21,11 +23,11 @@
     }catch(_){return null;}
   }
   const shareText={
-    en:["Properties in ","Open Stellar MLS listings","Opens in a new tab. Keep this page open to share your personalized search.","Copy search page","Share this address","Search another area"],
-    es:["Propiedades en ","Abrir propiedades en Stellar MLS","Se abre en otra pestaña. Conserva esta página para compartir tu búsqueda personalizada.","Copiar página de búsqueda","Comparte esta dirección","Buscar otra localidad"],
-    it:["Immobili a ","Apri gli annunci Stellar MLS","Si apre in una nuova scheda. Mantieni aperta questa pagina per condividere la ricerca personalizzata.","Copia pagina di ricerca","Condividi questo indirizzo","Cerca un’altra località"],
-    fr:["Biens immobiliers à ","Ouvrir les annonces Stellar MLS","S’ouvre dans un nouvel onglet. Gardez cette page ouverte pour partager votre recherche personnalisée.","Copier la page de recherche","Partager cette adresse","Rechercher une autre localité"],
-    pt:["Imóveis em ","Abrir imóveis no Stellar MLS","Abre em uma nova aba. Mantenha esta página aberta para compartilhar sua busca personalizada.","Copiar página de busca","Compartilhe este endereço","Buscar outra localidade"]
+    en:["Properties in ","Open Stellar MLS listings","Opens in this tab. Copy the link below first if you want to share your personalized search.","Copy search page","Share this address","Search another area"],
+    es:["Propiedades en ","Abrir propiedades en Stellar MLS","Se abre en esta misma pestaña. Copia primero el enlace de abajo si deseas compartir tu búsqueda personalizada.","Copiar página de búsqueda","Comparte esta dirección","Buscar otra localidad"],
+    it:["Immobili a ","Apri gli annunci Stellar MLS","Si apre in questa scheda. Copia prima il link qui sotto se vuoi condividere la ricerca personalizzata.","Copia pagina di ricerca","Condividi questo indirizzo","Cerca un’altra località"],
+    fr:["Biens immobiliers à ","Ouvrir les annonces Stellar MLS","S’ouvre dans cet onglet. Copiez d’abord le lien ci-dessous pour partager votre recherche personnalisée.","Copier la page de recherche","Partager cette adresse","Rechercher une autre localité"],
+    pt:["Imóveis em ","Abrir imóveis no Stellar MLS","Abre nesta mesma aba. Copie primeiro o link abaixo se quiser compartilhar sua busca personalizada.","Copiar página de busca","Compartilhe este endereço","Buscar outra localidade"]
   };
   const shareLang=()=>shareText[(document.documentElement.lang||"en").toLowerCase().split("-")[0]]||shareText.en;
   function areaOf(value){const url=branded(value);if(!url)return null;const area=new URL(url).pathname.split("/").filter(Boolean).pop();return areas.has(area)?area:null;}
@@ -60,12 +62,13 @@
       let ok=false;try{ok=document.execCommand("copy");}catch(_){}input.remove();button.focus();if(!ok){manualCopy(url);return;}
     }
     announce(lang()[2]);
+    const label=button.querySelector("span");if(label){label.textContent="✓ "+lang()[2];setTimeout(relabel,2500);}
   }
   function makeButton(getValue,kind="mls"){
     const b=document.createElement("button");b.type="button";b.className="fc-mls-copy notranslate";b.dataset.fcCopyKind=kind;b.innerHTML=glyph+"<span></span>";b.addEventListener("click",()=>copy(getValue(),b,kind));return b;
   }
   function relabel(){
-    document.querySelectorAll(".fc-mls-copy").forEach(b=>{b.querySelector("span").textContent=b.dataset.fcCopyKind==="page"?shareLang()[3]:lang()[0];b.title=b.dataset.fcCopyKind==="page"?shareLang()[4]:lang()[1];});
+    document.querySelectorAll(".fc-mls-copy").forEach(b=>{b.querySelector("span").textContent=b.dataset.fcCopyKind==="page"?shareLang()[3]:b.closest(".fc-mls-form-share")?lang()[0]:propertyLabel();b.title=b.dataset.fcCopyKind==="page"?shareLang()[4]:lang()[1];});
     document.querySelectorAll(".fc-mls-copy-hint").forEach(e=>{e.textContent=lang()[1];});
     document.querySelectorAll("[data-fc-share-text]").forEach(e=>{const i=Number(e.dataset.fcShareText);e.textContent=shareLang()[i]+(i===0?e.dataset.fcAreaName:"");});
   }
@@ -79,7 +82,7 @@
     const inner=document.createElement("div");inner.className="fc-mls-landing-inner";
     const title=document.createElement("h1");title.dataset.fcShareText="0";title.dataset.fcAreaName=areaName(area);title.textContent=shareLang()[0]+areaName(area);
     const agent=document.createElement("p");agent.className="fc-mls-landing-agent";agent.textContent="Sabatino Campilii, REALTOR® · LoKation® Real Estate";
-    const open=document.createElement("a");open.className="fc-mls-open";open.href=url;open.target="_blank";open.rel="noopener";open.dataset.fcShareText="1";open.textContent=shareLang()[1];
+    const open=document.createElement("a");open.className="fc-mls-open";open.href=url;open.target="_self";open.dataset.fcSameTab="true";open.rel="noopener";open.dataset.fcShareText="1";open.textContent=shareLang()[1];
     const note=document.createElement("p");note.dataset.fcShareText="2";note.className="fc-mls-landing-note";
     const addressLabel=document.createElement("label");addressLabel.dataset.fcShareText="4";addressLabel.htmlFor="fc-mls-share-url";
     const field=document.createElement("input");field.id="fc-mls-share-url";field.type="url";field.readOnly=true;field.value=permanent;field.addEventListener("focus",()=>field.select());
@@ -98,8 +101,8 @@
       body .pc-zip-grid>.fc-mls-link-group>a{width:100%}
       body .fc-location-group li>.fc-mls-link-group{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;width:100%;gap:6px}
       body .fc-location-group li>.fc-mls-link-group>a{flex:1;min-width:0}
-      body .fc-mls-form-share{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:9px}
-      body .fc-mls-form-share .fc-mls-copy{width:100%!important;min-height:38px;font-size:12px!important}
+      body .fc-mls-form-share{display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:0;grid-column:1/-1}
+      body .fc-mls-form-share .fc-mls-copy{width:100%!important;min-height:38px;font-size:12px!important;justify-content:center!important}
       body .fc-mls-copy-hint{font:500 11px/1.5 Manrope,Arial,sans-serif;text-align:center;color:inherit;opacity:.9;margin:0}
       body .fc-mls-landing{padding:52px 20px;background:#edf2f4;border-bottom:1px solid #c9a66b}
       body .fc-mls-landing-inner{max-width:890px;margin:auto;text-align:center;padding:35px 24px;background:#fff;border:1px solid #dce4e8;border-top:4px solid #b7965b;border-radius:12px;color:#183245}
@@ -119,26 +122,32 @@
       body .fc-mls-copy-dialog input{display:block;width:100%;margin:12px 0;padding:10px;border:1px solid #b9c4cb;border-radius:5px;font-size:14px}
       body .fc-mls-copy-dialog button{padding:9px 15px;background:#183245;color:#fff;border:0;border-radius:5px;cursor:pointer}
       @media(max-width:520px){body .fc-mls-copy{font-size:10px!important;padding:6px 7px!important}}
+      html body .fc-mls-link-group>.fc-mls-copy{min-height:44px;padding:9px 12px!important;font-size:13px!important;white-space:normal;text-align:center}
+      html body .fc-mls-hero-actions{gap:10px}
+      html body .fc-mls-hero-actions>a,html body .fc-mls-hero-actions>.fc-mls-copy,html body .area-actions>a.secondary{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;min-height:49px;padding:12px 18px!important;font-size:13px!important;line-height:1.3!important;font-weight:700!important;border-radius:6px!important;text-align:center}
+      html body .fc-dark-photo-hero .fc-mls-hero-actions>.fc-mls-copy,html body .area-actions .fc-mls-copy{background:rgba(16,43,67,.45)!important;color:#fff!important;border:1px solid #e5c895!important}
+      html body .fc-dark-photo-hero .fc-mls-hero-actions>.fc-mls-copy:hover,html body .area-actions .fc-mls-copy:hover{background:#102b43!important;color:#fff!important}
+      @media(max-width:520px){html body .fc-mls-hero-actions{max-width:100%}html body .fc-mls-hero-actions>a,html body .fc-mls-hero-actions>.fc-mls-copy{max-width:100%;white-space:normal}}
     `;document.head.append(style);
     document.querySelectorAll("a[href]").forEach(a=>{
       const url=branded(a.getAttribute("href"));if(!url||a.closest(".fc-mls-link-group"))return;
-      const permanent=sharePage(url);if(!permanent)return;
-      a.href=permanent;a.target="_self";
+      a.href=url;a.target="_self";a.dataset.fcSameTab="true";
+      if(a.closest(".fc-location-links"))return;
       const group=document.createElement("span");group.className="fc-mls-link-group";
-      a.before(group);group.append(a,makeButton(()=>url));
+      a.before(group);const button=makeButton(()=>url);if(group.closest(".area-actions,.actions,.pc-search-actions,.fc-dark-photo-hero")){group.classList.add("fc-mls-hero-actions");group.append(button,a);}else{group.append(a,button);}
     });
     document.querySelectorAll("form[data-fc-location-search]:not([data-fc-new-construction])").forEach(form=>{
       const opts=Array.from(form.querySelectorAll("option[value]"));if(!opts.some(o=>branded(o.value)))return;
       opts.forEach(o=>{const u=branded(o.value);if(u)o.value=u;});
       const getValue=()=>Array.from(form.querySelectorAll("select")).find(s=>!s.disabled&&!s.closest("[hidden]"))?.value;
       const share=document.createElement("div");share.className="fc-mls-form-share";const button=makeButton(getValue);
-      const hint=document.createElement("p");hint.className="fc-mls-copy-hint notranslate";share.append(button,hint);form.append(share);
+      share.append(button);form.insertBefore(share,form.querySelector(".fc-search-submit"));form.classList.add("fc-compact-share");
       function sync(){button.disabled=!branded(getValue());}
       form.addEventListener("change",()=>queueMicrotask(sync));
-      form.addEventListener("submit",event=>{const permanent=sharePage(getValue());if(!permanent)return;event.preventDefault();event.stopImmediatePropagation();location.assign(permanent);},true);
+      window.addEventListener("pageshow",sync);
       sync();
     });
-    renderLanding();relabel();window.addEventListener("siteLanguageChanged",relabel);new MutationObserver(relabel).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    relabel();window.addEventListener("siteLanguageChanged",relabel);new MutationObserver(relabel).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();

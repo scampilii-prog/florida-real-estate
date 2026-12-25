@@ -127,3 +127,25 @@ html body .fc-location-search-card .fc-location-links{justify-content:flex-start
   html body .fc-location-search-form .fc-search-submit{grid-column:2;grid-row:2;margin-top:23px}
 }
 @media(max-width:600px){html body .fc-location-search-form .fc-search-field select{font-size:16px}html body .fc-location-search-form .fc-search-mode span{min-height:40px}}
+
+/* FC-25: compact translucent search, accessible labels retained. */
+html body .home-hero .fc-location-search-card,html body .fc-idx-hero.fc-page-hero .fc-location-search-card{background:rgba(12,36,53,.46)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html body .fc-location-search-form .fc-search-field-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+html body .fc-location-search-form .fc-search-submit{margin-top:0!important}
+html body a.fc-search-feature-city{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .fc-location-search-card .fc-mls-copy-hint{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #102c40;opacity:1}
+html body .fc-location-search-card .fc-location-note{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #102c40}
+/* FC-25 compact search: selection, optional copy, search. */
+html body .home-hero .fc-location-search-card,html body .fc-idx-hero.fc-page-hero .fc-location-search-card{max-width:455px!important;padding:18px 20px!important}
+html body .fc-location-search-card h2{margin-bottom:8px!important}
+html body .fc-location-search-card .fc-location-note{margin:8px 0 0!important}
+html body .fc-location-search-card .fc-location-links{margin-top:8px;padding-top:7px}
+html body .fc-location-search-form.fc-compact-share{grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:start}
+html body .fc-compact-share .fc-search-modes{grid-column:1/-1;grid-row:1;gap:12px;margin:0}
+html body .fc-compact-share .fc-search-field{grid-column:1;grid-row:2;min-width:0}
+html body .fc-compact-share .fc-search-field select{min-height:44px;height:44px;padding:7px 22px 7px 8px;font-size:13px}
+html body .fc-compact-share .fc-mls-form-share{grid-column:2;grid-row:2;margin:0;min-width:0}
+html body .fc-compact-share .fc-mls-form-share .fc-mls-copy{width:auto!important;height:44px;min-height:44px;padding:6px 8px!important;white-space:nowrap;background:rgba(12,36,53,.38)!important;color:white!important;border-color:#d7b77f!important}
+html body .fc-compact-share .fc-search-submit{grid-column:3;grid-row:2;height:44px;min-height:44px;padding:6px 10px;font-size:13px;gap:5px;white-space:nowrap}
+html body .fc-compact-share .fc-search-zip-help{font-size:11px;line-height:1.35}
+@container(max-width:340px){html body .fc-location-search-form.fc-compact-share{grid-template-columns:minmax(0,1fr) auto}html body .fc-compact-share .fc-search-field{grid-column:1/-1}html body .fc-compact-share .fc-mls-form-share{grid-column:1;grid-row:3;align-items:start}html body .fc-compact-share .fc-search-submit{grid-column:2;grid-row:3}}

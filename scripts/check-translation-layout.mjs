@@ -2,10 +2,127 @@ import {readFileSync,readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
-for(const p of readdirSync(root).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview|seller-home-preparation/.test(p))){const html=read(p);assert.equal((html.match(/src="assets\/fc-translation-layout\.js\?v=20261101-translate1"/g)||[]).length,1,p+' translation offset controller');assert(!/fc-sitemap-translate-position-guard|fc-sitemap-translate-banner-fix/.test(html),p+' contains retired page-specific positioning');assert(!/body>\.skiptranslate\{display:none/.test(html),p+' hides the toolbar instead of reserving its space');}
-const source=read('assets/fc-translation-layout.js');let frames=[],queued=[],value=null,observer;
-const context={document:{readyState:'complete',documentElement:{clientWidth:1200,style:{setProperty(k,v){assert.equal(k,'--fc-translate-offset');value=v}}},querySelectorAll(){return frames}},window:{addEventListener(){}},WeakSet,ResizeObserver:class{constructor(fn){observer=fn}observe(){}},MutationObserver:class{observe(){}},requestAnimationFrame(fn){queued.push(fn)},getComputedStyle(f){return f.style}};
-vm.runInNewContext(source,context);const flush=()=>{while(queued.length)queued.shift()()};flush();assert.equal(value,'0px');
-const bar={parentElement:{},addEventListener(){},style:{display:'block',visibility:'visible'},getBoundingClientRect(){return {top:0,bottom:this.height,height:this.height,width:1200}},height:39};frames=[bar];observer();flush();assert.equal(value,'39px');bar.height=56;observer();flush();assert.equal(value,'56px');bar.style.display='none';observer();flush();assert.equal(value,'0px');bar.style.display='block';bar.height=0;observer();flush();assert.equal(value,'0px');bar.height=39;bar.getBoundingClientRect=()=>({top:0,bottom:39,height:39,width:150});observer();flush();assert.equal(value,'0px','A language menu must not move the page');
-const css=read('assets/fc-canonical-header.css');assert(css.includes('inset:var(--fc-translate-offset) 0 auto'));assert(css.includes('height:calc(var(--fc-header-height) + var(--fc-translate-offset))'));
-console.log('Translation layout: all public controllers; visible, resized and closed toolbar offsets; small menus ignored.');
+for(const p of readdirSync(root).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview|seller-home-preparation/.test(p))){
+ const html=read(p);
+ assert.equal((html.match(/src="assets\/fc-translation-layout\.js\?v=[^"]+"/g)||[]).length,1,p+' translation controller count');
+ assert(!/fc-sitemap-translate-position-guard|fc-sitemap-translate-banner-fix/.test(html),p+' contains retired page-specific positioning');
+}
+const source=read('assets/fc-translation-layout.js');
+function makeStyle(){
+ const props=new Map(),priorities=new Map();
+ return {
+  top:'',
+  marginTop:'',
+  display:'',
+  visibility:'',
+  getPropertyValue(k){return props.has(k)?props.get(k):'';},
+  getPropertyPriority(k){return priorities.has(k)?priorities.get(k):'';},
+  setProperty(k,v,prio=''){props.set(k,String(v));priorities.set(k,prio);if(k==='top')this.top=String(v);if(k==='margin-top')this.marginTop=String(v);if(k==='display')this.display=String(v);if(k==='visibility')this.visibility=String(v);}
+ };
+}
+let frames=[],queued=[],observer,injectedStyles=[],resizeObserved=[];
+const rootStyle=makeStyle(),bodyStyle=makeStyle(),bodyChildren=[];
+const widgetFrame={
+ tagName:'IFRAME',
+ parentElement:{},
+ style:makeStyle(),
+ addEventListener(){},
+ closest(sel){return sel==='#google_translate_element'?{}:null;},
+ getBoundingClientRect(){return {top:0,bottom:39,height:39,width:150};}
+};
+const context={
+ document:{
+  readyState:'complete',
+  head:{appendChild(el){injectedStyles.push(el);}},
+  body:{
+   style:bodyStyle,
+   children:bodyChildren,
+   appendChild(el){bodyChildren.push(el);}
+  },
+  documentElement:{lang:'en',clientWidth:1200,style:rootStyle},
+  createElement(tag){return {tagName:tag.toUpperCase(),id:'',textContent:'',style:makeStyle()};},
+  getElementById(id){return injectedStyles.find(s=>s.id===id)||null;},
+  querySelectorAll(sel){
+   if(sel.includes('goog-te-banner-frame'))return frames;
+   return [];
+  },
+  addEventListener(){}
+ },
+ window:{addEventListener(){}},
+ WeakSet,
+ ResizeObserver:class{constructor(fn){observer=fn;}observe(el){resizeObserved.push(el);}},
+ MutationObserver:class{observe(){}},
+ requestAnimationFrame(fn){queued.push(fn);},
+ getComputedStyle(f){return f.style;}
+};
+vm.runInNewContext(source,context);
+const flush=()=>{while(queued.length)queued.shift()();};
+flush();
+assert.equal(injectedStyles.length,1,'Must inject global Google Translate hide stylesheet');
+assert.equal(injectedStyles[0].id,'fc-gt-hide-bar');
+assert(injectedStyles[0].textContent.includes('VIpgJd-ZVi9od-ORHb-OEVmcd'),'Hide CSS must cover new Google Translate banner class');
+assert(injectedStyles[0].textContent.includes('--fc-translate-offset:0px!important'),'Hide CSS must pin translate offset to 0px');
+assert(injectedStyles[0].textContent.includes('#google_translate_element,#google_translate_element .skiptranslate{display:block!important;visibility:visible!important}'),'Must keep language widget visible');
+assert.equal(rootStyle.getPropertyValue('--fc-translate-offset'),'0px');
+
+const bar={
+ tagName:'IFRAME',
+ parentElement:{},
+ style:makeStyle(),
+ addEventListener(){},
+ closest(){return null;},
+ getBoundingClientRect(){return {top:0,bottom:this.height,height:this.height,width:1200};},
+ height:39
+};
+bar.style.display='block';
+bar.style.visibility='visible';
+const bodySkipWrapper={
+ id:'',
+ tagName:'DIV',
+ classList:{contains(c){return c==='skiptranslate';}},
+ querySelector(sel){return sel==='iframe'?bar:null;},
+ style:makeStyle()
+};
+const widgetContainer={
+ id:'google_translate_element',
+ tagName:'DIV',
+ classList:{contains(){return false;}},
+ querySelector(){return widgetFrame;},
+ style:makeStyle()
+};
+bodyChildren.push(bodySkipWrapper,widgetContainer);
+bodyStyle.top='40px';
+bodyStyle.marginTop='40px';
+frames=[bar,widgetFrame];
+observer();
+flush();
+
+assert.equal(rootStyle.getPropertyValue('--fc-translate-offset'),'0px','Toolbar must never displace header');
+assert.equal(bar.style.getPropertyValue('display'),'none');
+assert.equal(bar.style.getPropertyPriority('display'),'important');
+assert.equal(bar.style.getPropertyValue('visibility'),'hidden');
+assert.equal(bar.style.getPropertyValue('height'),'0px');
+assert.equal(bar.style.getPropertyValue('max-height'),'0px');
+assert.equal(bar.style.getPropertyValue('border'),'0');
+assert.equal(bodySkipWrapper.style.getPropertyValue('display'),'none','Direct body>.skiptranslate iframe wrapper must be hidden');
+assert.equal(widgetContainer.style.getPropertyValue('display'),'','Language widget container must remain untouched');
+assert.equal(widgetFrame.style.getPropertyValue('display'),'','Iframe inside #google_translate_element must remain untouched');
+assert.equal(bodyStyle.getPropertyValue('top'),'0px');
+assert.equal(bodyStyle.getPropertyPriority('top'),'important');
+assert.equal(bodyStyle.getPropertyValue('margin-top'),'0px');
+assert.equal(bodyStyle.getPropertyPriority('margin-top'),'important');
+
+// Simulated toolbar resize / close / small menu must keep offset pinned at 0px.
+bar.height=56;observer();flush();assert.equal(rootStyle.getPropertyValue('--fc-translate-offset'),'0px');
+bar.height=0;observer();flush();assert.equal(rootStyle.getPropertyValue('--fc-translate-offset'),'0px');
+bar.height=39;bar.getBoundingClientRect=()=>({top:0,bottom:39,height:39,width:150});observer();flush();assert.equal(rootStyle.getPropertyValue('--fc-translate-offset'),'0px');
+
+const css=read('assets/fc-canonical-header.css');
+assert(css.includes('inset:var(--fc-translate-offset) 0 auto'));
+assert(css.includes('height:calc(var(--fc-header-height) + var(--fc-translate-offset))'));
+assert(css.includes('--fc-translate-offset:0px!important'));
+assert(css.includes('VIpgJd-ZVi9od-ORHb-OEVmcd'));
+for(const term of ['Rotonda West','Venice','Cape Haze','Punta Gorda Isles','North Port','Port Charlotte','Englewood','Punta Gorda','Stellar MLS','LoKation']){
+ assert(source.includes(term),'Missing notranslate protection for '+term);
+}
+console.log('Translation layout: all public controllers; global toolbar suppression, body reset, widget preservation, zero offset and notranslate terms verified.');

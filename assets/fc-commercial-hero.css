@@ -1,0 +1,3 @@
+/* Shared minimum geometry for commercial photo heroes. Content may grow. */
+html body .fc-page-hero{box-sizing:border-box;min-height:560px!important;}
+@media(max-width:720px){html body .fc-page-hero{min-height:360px!important;}}

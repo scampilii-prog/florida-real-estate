@@ -31,19 +31,20 @@ check(()=>assert(!policyReply('Cerco casa a Venice con piscina, budget $600.000.
 check(()=>assert.match(core.knownReply('¿Cómo contacto a Sabatino?',{},'es'),/sabatino@floridacostiera.com/));
 check(()=>assert.equal(upstreamPrompt('x'.repeat(2000),{},'es'),null));
 let calls=0,payload='';const realFetch=globalThis.fetch;
-globalThis.fetch=async(url,opts)=>{calls++;payload=JSON.parse(opts.body).message;return new Response(JSON.stringify({reply:'General answer'}));};
+globalThis.fetch=async(url,opts)=>{calls++;const parsed=JSON.parse(opts.body);payload=parsed.message;return new Response(JSON.stringify({reply:'General answer',version:'V6',language:parsed.language||'en'}));};
 async function ask(message,criteria={},extras={}){const r=await onRequest({request:new Request('https://floridacostiera.com/api/ask-tino',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,criteria,...extras})})});return{status:r.status,data:await r.json()};}
 let result=await ask('Can you summarize my search criteria in English?',criteria);check(()=>assert.equal(calls,0));check(()=>assert.match(result.data.reply,/550.000/));
 result=await ask('Tell me about coastal living');check(()=>assert.equal(calls,1));check(()=>assert(payload.length<1000));
 globalThis.fetch=async()=>{throw Error('Disconnected');};result=await ask('What is a lanai?');check(()=>assert.match(result.data.reply,/temporarily unavailable/));
 const invalid=await onRequest({request:new Request('https://floridacostiera.com/api/ask-tino',{method:'POST',headers:{'Content-Type':'application/json','Origin':'https://attacker.example'},body:'{}'})});check(()=>assert.equal(invalid.status,403));
 // Browser sender simulation: same state object survives many submits and language switches.
-class Element{constructor(tag){this.tag=tag;this.style={};this.children=[];this.value='';this.textContent='';}append(...nodes){this.children.push(...nodes)}replaceChildren(){this.children=[]}scrollIntoView(){}matches(selector){return selector==='form.tino-input'} }
-const input=new Element('input'),messages=new Element('div'),document={getElementById:id=>id==='tinoText'?input:messages,createElement:t=>new Element(t),createTextNode:t=>({textContent:t}),addEventListener(){}};
-let clientRequests=0;const window={};
+class Element{constructor(tag){this.tag=tag;this.style={};this.children=[];this.value='';this.textContent='';this.attrs={};this.classes=new Set();this.classList={add:c=>this.classes.add(c),remove:c=>this.classes.delete(c),contains:c=>this.classes.has(c)};}setAttribute(k,v){this.attrs[k]=String(v);}getAttribute(k){return this.attrs[k]??null;}append(...nodes){this.children.push(...nodes)}replaceChildren(){this.children=[]}scrollIntoView(){}matches(selector){return selector==='form.tino-input'} }
+const input=new Element('input'),messages=new Element('div'),docEl=new Element('html');docEl.lang='en';
+const document={readyState:'complete',documentElement:docEl,getElementById:id=>id==='tinoText'?input:id==='tinoMessages'?messages:null,querySelector:()=>null,createElement:t=>new Element(t),createTextNode:t=>({textContent:t}),addEventListener(){}};
+let clientRequests=0;const window={addEventListener(){}};
 const client=fs.readFileSync(new URL('../assets/ask-tino-client.js',import.meta.url),'utf8').replace(/^import[^\n]+\n/,'');
 globalThis.fetch=realFetch;
-vm.runInNewContext(client,{...core,window,document,URL,AbortController,setTimeout,clearTimeout,fetch:async(url,options)=>{clientRequests++;const body=JSON.parse(options.body);return{ok:true,json:async()=>({criteria:body.criteria,reply:core.criteriaText(body.criteria,body.language)})}}});
+vm.runInNewContext(client,{...core,window,document,location:{protocol:'https:'},URL,AbortController,setTimeout,clearTimeout,fetch:async(url,options)=>{clientRequests++;const body=JSON.parse(options.body);return{ok:true,json:async()=>({criteria:body.criteria,reply:core.criteriaText(body.criteria,body.language)})}}});
 for(const message of ['Busco casa en Englewood con tres habitaciones, sin piscina, máximo $500,000.','Cambio il budget a $550.000.','Cambio solo la città: Venice.',...Array(15).fill('Ricordi tutti i miei criteri?'),'Can you summarize my search criteria in English?']){input.value=message;await window.fcAskTino.submit({preventDefault(){}});}
 check(()=>assert.equal(clientRequests,19));const final=messages.children.at(-1);check(()=>assert(JSON.stringify(final).includes('$550.000')));check(()=>assert(JSON.stringify(final).includes('Bedrooms: 3')));check(()=>assert(JSON.stringify(final).includes('Pool: no')));
 check(()=>assert(Math.abs(core.monthlyPrincipalInterest(300000,6,30)-1798.65)<.01));
