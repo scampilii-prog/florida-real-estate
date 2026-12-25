@@ -79,7 +79,7 @@
  var TERMS=[
   'Little Gasparilla Island','Warm Mineral Springs','FloridaCostiera.com','Tropical Gulf Acres',
   'Hillsborough County','Don Pedro Island','Punta Gorda Isles','Gasparilla Island',
-  'Sabatino Campilii','Charlotte County','Charlotte Harbor','Florida Costiera',
+  'LoKation® Real Estate','LoKation Real Estate','Sabatino Campilii','Charlotte County','Charlotte Harbor','Florida Costiera',
   'Kneeland Terrace','North Fort Myers','Rotonda Pinehurst','South Gulf Cove',
   'Harbour Heights','Rotonda Meadows','Sarasota County','Venice Gardens',
   'Lakewood Ranch','Port Charlotte','Rotonda Villas','Babcock Ranch',
