@@ -234,7 +234,9 @@ function siteDirectoryReply(q,lang){
  }
  const areas=SITE_DIRECTORY.guide.filter(([names])=>names.toLowerCase().split('|').some(n=>new RegExp('(?:^|[^a-z])'+n+'(?:$|[^a-z])').test(s)));
  const isCompare=/\b(?:compare|comparar|confronta|comparer|vs\.?|versus|diferenc|difference|differenz)\b/.test(s);
- if(areas.length&&!isCompare&&!detailed.test(s)&&! /\b(?:sell|vender|vendere|venda|louer|alquilar|rent|lease|tenant|landlord|inquilino|arrendador|prix|price|precio|cost|costo|budget|presupuesto|offer|oferta|school|escuela|hospital|healthcare)\b/.test(s)&&/\b(?:community|communities|comunidad|comunidades|localidad|area|living|live|vivir|conocer|informacion|about|tell me|visit|como es|que tal|que hay|guide|guia|quartier|communaute|comunita|conhecer|morar)\b/.test(s)){
+ const isAdvisoryOrDiscovery=/\b(?:best|mejor\w*|miglior\w*|melhor\w*|meilleur\w*|top\b|recommend\w*|recomiend\w*|consigli\w*|recommand\w*|near\b|nearby|cerca\b|alrededor|vicino|perto|proche|around|which\b|cu[aá]l\w*|quale|quali|qual\b|quais|quel\w*|what\s+are|qu[eé]\s+son|quali\s+sono|quais\s+s[aã]o|quelles?\s+sont|waterfront|frente\s+al\s+agua|sull.acqua|beira\s+da\s+agua|bord\s+de\s+l.eau|boating|nautic\w*|nautiq\w*|canal\w*|canais|canaux|gulf|golfo|golfe|beach\w*|playa\w*|spiaggi\w*|praia\w*|plage\w*|bridge\w*|puente\w*|pont\w*|ponte\w*|direct\s+access|acceso\s+directo|accesso\s+diretto|acesso\s+direto|acc[eè]s\s+direct|similar|better|pros\b|cons\b|why\b|por\s+que|perche|pourquoi|family|familia|retire\w*|jubil\w*|pension|quiet|tranquil\w*|calme|walkab\w*|lifestyle|estilo\s+de\s+vida|stile\s+di\s+vita|cadre\s+de\s+vie|flood|inund\w*|inond\w*|alluv\w*)\b/.test(s);
+ const explicitGuideRequest=/\b(?:guide|guia|guida|link\w*|enlace\w*|lien\w*|pagina|page|site|sitio|sito|website|donde\s+(?:ver|encuentro|esta)|where\s+(?:can\s+i\s+find|to\s+find|is\s+the\s+guide)|dove\s+(?:trovo|vedere)|onde\s+(?:encontro|ver)|ou\s+(?:trouver|voir)|show\s+me\s+(?:the\s+)?guide|muestrame\s+la\s+guia|homes?\s+for\s+sale|casas?\s+en\s+venta|listings?|listados?|annonces?|annunci|search\s+homes|buscar\s+casas)\b/.test(s);
+ if(areas.length&&!isCompare&&!isAdvisoryOrDiscovery&&explicitGuideRequest&&!detailed.test(s)&&!/\b(?:sell|vender|vendere|venda|louer|alquilar|rent|lease|tenant|landlord|inquilino|arrendador|prix|price|precio|cost|costo|budget|presupuesto|offer|oferta|school|escuela|hospital|healthcare)\b/.test(s)){
   const descIdx={en:2,es:3,it:4,pt:5,fr:6}[l]??2;
   const rows=areas.map(row=>row[0].split('|').join(' / ')+': '+row[descIdx]+'\n'+link(t.guide,row[1]));
   const wantSearch=/\b(?:search|buscar|cerca|procuro|chercher|listings?|listados?|annonces?|annunci|homes? for sale|casas? en venta)\b/.test(s);
@@ -250,4 +252,21 @@ function siteDirectoryReply(q,lang){
  if(/\b(?:sellers?|vendedores?|vendeurs?|venditori|vender|sell)\b/.test(s))return [({en:'Start by comparing similar properties, preparing the home, identifying worthwhile repairs and planning a realistic sale timeline. Compare expected net proceeds, not just the asking price.',es:'Compara propiedades similares, prepara tu vivienda, identifica reparaciones que valgan la pena y establece un plazo realista. Compara el ingreso neto esperado, no solo el precio de venta.',it:'Confronta immobili simili, prepara la casa e pianifica tempi realistici. Valuta il ricavo netto, non soltanto il prezzo.',pt:'Compare imóveis semelhantes, prepare a casa e planeje prazos realistas. Avalie o valor líquido, não apenas o preço.',fr:'Comparez les biens similaires, préparez le logement et prévoyez un délai réaliste. Comparez le produit net, pas seulement le prix.'})[l]||NAV_TEXT.en.seller,link(t.seller,'sellers-guide'),link(t.qa,'questions')].join('\n\n');
  }
  return null;
+}
+export function complementaryCommunityLinks(question,priorText,reply,lang='en'){
+ if(!reply||/floridacostiera\.com\//i.test(reply))return '';
+ const context=norm((question||'')+' '+(priorText||''));
+ const isCommunityQuery=/\b(?:communit\w*|comunidad\w*|comunit[aà]|communaut\w*|neighborhood\w*|vecindario\w*|barrio\w*|quartier\w*|bairr\w*|waterfront|frente\s+al\s+agua|sull.acqua|beira\s+da\s+agua|bord\s+de\s+l.eau|gulf|golfo|golfe|canal\w*|canais|canaux|boating|nautic\w*|nautiq\w*|beach\w*|playa\w*|spiaggi\w*|praia\w*|plage\w*|where\s+to\s+live|donde\s+vivir|dove\s+vivere|onde\s+morar|ou\s+vivre)\b/.test(context);
+ if(!isCommunityQuery)return '';
+ const rNorm=norm(reply);
+ const matched=SITE_DIRECTORY.guide.filter(([names])=>names.toLowerCase().split('|').some(n=>new RegExp('(?:^|[^a-z])'+n+'(?:$|[^a-z])').test(rNorm))).slice(0,3);
+ if(!matched.length)return '';
+ const header={
+  en:'Related community guides:',
+  es:'Guías relacionadas:',
+  it:'Guide correlate:',
+  pt:'Guias relacionados:',
+  fr:'Guides des communautés :'
+ }[lang]||'Related community guides:';
+ return '\n\n'+header+'\n'+matched.map(row=>row[0].split('|').join(' / ')+': '+SITE_BASE+row[1]).join('\n');
 }

@@ -1,5 +1,5 @@
 import {groundedReply,usefulFallback} from './ask-tino-grounded.js';
-import {policyReply,validateModelReply} from './ask-tino-policy.js';
+import {policyReply,validateModelReply,complementaryCommunityLinks} from './ask-tino-policy.js';
 import {guidanceReply} from './ask-tino-guidance.js';
 import {researchReply} from './ask-tino-research.js';
 import {upstreamPrompt} from './ask-tino-instructions.js';
@@ -26,7 +26,7 @@ function shouldUsePriorContext(message,history){
  if(!/[?¿]/.test(s)&&/\b(?:busco|cerco|procuro|looking for|quiero vender|want to sell|voglio vendere|quero vender|prefiero|preferisco|prefer|prefiro|descarta\w*|exclude|escludi|exclua|ya no hay|ahora esta|now vacant|vendo\b|alquiler|lease|affitto|inquilino|tenant|piscina|pool|piscine|habitacion\w*|bedrooms?|camere|quartos|chambres|banos?|bathrooms?|bagni|banheiros?|estacionamiento\w*|parking|garaje|garage|ascensor\w*|elevator|mascota\w*|pets?|perro|dog)\b/.test(s)&&s.length<180)return true;
  // Short continuation conjunctions or pronoun references to the immediately preceding turn.
  if(s.length<=95&&/^(?:(?:y|e|et|and|also|pero|but|ma|mas|mais|si|no|yes|ok|entonces|then|allora|alors|entao|con|with|sin|without|sem|senza|sans)\b|¿\s*(?:y|si)\b)/.test(s))return true;
- if(s.length<140&&/\b(?:eso|esa|ese|esto|esta|este|that|this|those|these|it|lo anterior|what about|how about|what if)\b/.test(s)&&!/\b(?:what is|what are|explain|define|compare|comparar|confronta|diferenc\w*|difference\w*|relocat\w*)\b/.test(s))return true;
+ if(s.length<180&&/\b(?:eso|esa|ese|esos|esas|esto|esta|este|estos|estas|ellas|ellos|that|this|those|these|them|it|lo anterior|what about|how about|what if|quelli|quelle|questi|queste|quale di quest[eioa]|quali di quest[eioa]|esses|essas|estes|estas|aqueles|aquelas|dessas|desses|destas|destes|daquelas|daqueles|deles|delas|ceux|celles|ces|laquelle|lesquelles|lequel|lesquels|parmi)\b/.test(s)&&!/\b(?:what is|what are|explain|define|compare|comparar|confronta|diferenc\w*|difference\w*|relocat\w*)\b/.test(s))return true;
  // Short bare criterion-only replies (e.g. "$500k", "Venice", "Charlotte County").
  if(s.length<=60&&!/[?¿]/.test(s)&&/(?:\$[\d.,]+|county|condado|charlotte|sarasota|venice|englewood|rotonda|port charlotte|punta gorda|wellen park|nokomis|boca grande|cape haze|placida|siesta key|longboat|north port|hoa|sin |con |sem |senza )/.test(s))return true;
  // Continuity when both previous and current turns belong to the same transaction thread (tenant/mortgage/permit).
@@ -83,8 +83,10 @@ export async function onRequest({request}){
   if(typeof reply!=='string'||!reply.trim())throw Error('Empty reply');
   const checked=validateModelReply(reply.trim().replace(/\\n/g,'\n').replace(/\*\*/g,''),lang);
   if(/no sé|no se (?:la respuesta|como responder)|no tengo (?:esa|informacion|información)|cannot answer|do not know|don't know/i.test(checked))return respond(usefulFallback(lang));
+  const priorText=effectiveHistory.filter(x=>x?.role==='user').map(x=>String(x.content||'')).join(' ');
+  const enriched=checked.includes('No puedo verificar')||checked.includes('cannot verify')||checked.includes('Non posso verificar')||checked.includes('Não posso verificar')||checked.includes('ne peux pas vérifier')?checked:checked+complementaryCommunityLinks(message,priorText,checked,lang);
   return json({
-   reply:checked,
+   reply:enriched,
    criteria,
    language:lang,
    version:data.version,
