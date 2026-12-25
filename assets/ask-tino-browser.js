@@ -435,3 +435,14 @@ if(window.location?.search && new URLSearchParams(window.location.search).get('a
 }
 
 })();
+
+// Preserve the original language of conversation messages.
+function protectTinoHistory(){
+ const el=document.getElementById('tinoMessages');
+ if(el){
+  el.classList.add('notranslate');
+  el.setAttribute('translate','no');
+ }
+}
+protectTinoHistory();
+document.addEventListener('DOMContentLoaded',protectTinoHistory);
