@@ -333,15 +333,15 @@ async function submit(event){
   const warning=document.createElement('div');warning.className='tino-bubble';warning.textContent=sensitiveReply(state.lang);messages.append(warning);warning.scrollIntoView({behavior:'smooth',block:'end'});return;
  }
  state.busy=true;state.lang=selectedLanguage();privacyNotice(state.lang);state.criteria=updateCriteria(state.criteria,message);
- const history=state.history.slice(-4);state.history.push({role:'user',content:message.slice(0,600)});state.history=state.history.slice(-4);
- const user=document.createElement('div');user.className='tino-bubble';user.textContent=message;user.style.background='#e8f3f0';messages.append(user);input.value='';
+ const history=state.history.slice(-8);state.history.push({role:'user',content:message.slice(0,600)});state.history=state.history.slice(-8);
+ const user=document.createElement('div');user.className='tino-bubble notranslate';user.setAttribute('translate','no');user.textContent=message;user.style.background='#e8f3f0';messages.append(user);input.value='';
  const reply=document.createElement('div');reply.className='tino-bubble';reply.textContent=({es:'Estoy preparando tu respuesta y, si hace falta, consultando fuentes oficiales…',en:'Preparing your answer and consulting official sources if needed…',it:'Sto preparando la risposta e, se necessario, consultando fonti ufficiali…',pt:'Estou preparando a resposta e, se necessário, consultando fontes oficiais…',fr:'Je prépare votre réponse et, si nécessaire, je consulte des sources officielles…'}[state.lang]||'…');messages.append(reply);reply.scrollIntoView({behavior:'smooth',block:'end'});
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),28000);
  try{
   if(location.protocol==='file:'){const local=localPreviewReply(message,state.lang);const notice=({en:'Local preview — AI connection is not available here.',es:'Vista previa local: la conexión con la IA no está disponible aquí.',it:'Anteprima locale: connessione AI non disponibile.',pt:'Prévia local: conexão com IA indisponível.',fr:'Aperçu local : connexion IA indisponible.'})[state.lang];renderReply(reply,local?local+'\n\n'+notice:notice,state.lang);return;}
   const response=await fetch('/api/ask-tino',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({message,criteria:state.criteria,history,language:state.lang})});
   const result=await response.json();if(!response.ok||typeof result.reply!=='string')throw Error('Request failed');
-  state.criteria=cleanCriteria(result.criteria||state.criteria);renderReply(reply,result.reply,state.lang);
+  state.criteria=cleanCriteria(result.criteria||state.criteria);state.history.push({role:'assistant',content:result.reply.slice(0,1800)});state.history=state.history.slice(-8);renderReply(reply,result.reply,state.lang);
  }catch{renderReply(reply,copy(state.lang).error+CONTACT.form,state.lang);}
  finally{clearTimeout(timer);state.busy=false;reply.scrollIntoView({behavior:'smooth',block:'end'});}
 }

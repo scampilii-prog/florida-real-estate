@@ -23,7 +23,7 @@ export async function onRequest({request}){
  const supplied=body.criteria&&typeof body.criteria==='object'&&!Array.isArray(body.criteria);
  const criteria=updateCriteria(supplied?cleanCriteria(body.criteria):previous,message);
  const respond=reply=>json({reply,criteria,language:lang});
- const policy=policyReply(message,criteria,lang);if(policy)return respond(policy);
+ const policy=policyReply(message,criteria,lang,history);if(policy)return respond(policy);
  const researchMessage=/^(?:charlotte|sarasota)(?:\s+county)?[.!]?$/i.test(message.trim()) && history.some(x=>x?.role==='user'&&/englewood/i.test(x.content||'')&&/permit|permis|piscina|pool|zon/i.test(x.content||'')) ? 'Englewood permisos '+message : message;
  const guidance=guidanceReply(message,lang,criteria);if(guidance)return respond(guidance);
  const known=knownReply(message,criteria,lang);if(known)return respond(known);

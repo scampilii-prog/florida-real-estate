@@ -13,7 +13,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 export function protectedSteering(q){
  let s=norm(q);if(objectiveHousingQuestion(s))s=s.replace(/sin usar datos sobre (?:raza|religion)(?: o (?:raza|religion))? de (?:los )?vecinos/,'');const colorGroup=/\b(white|black|blanc[oa]s?|negr[oa]s?)\b/.test(s)&&/people|famil|neighbors?|neighbours?|vecinos?|personas?|neighbou?rhood|barrio|quartier|bairro/.test(s);return colorGroup||/\b(race|racial|raza|razza|religio\w*|ethnic\w*|etni\w*|muslim\w*|musulman\w*|jew\w*|judi\w*|ebre\w*|christian\w*|cristian\w*|gay|gays|disab\w*|discap\w*|handicap\w*|families with children|familias con ninos|famiglie con bambini|familles avec enfants|national origin|nacionalidad|nazionalita|nationalite)\b/.test(s)&&/\b(area\w*|neighbou?rhood\w*|barrio\w*|vecindario\w*|quartier\w*|bairro\w*|vivienda\w*|homes?|casa\w*|maison\w*|live|vivir|vivere|morar|vivre|avoid|evita\w*|eviter|exclude|exclu\w*)\b/.test(s);
 }
-export function policyReply(q,state,lang='en'){
+export function policyReply(q,state,lang='en',history=[]){
  const t=L[lang]||L.en,s=norm(q);const contact='\n'+CONTACT.form;
  if(protectedSteering(q))return t.fair;
  const safeguard=safeguardReply(q,lang);if(safeguard)return safeguard;
@@ -51,7 +51,7 @@ export function policyReply(q,state,lang='en'){
  pt:'Rotonda West é uma comunidade residencial planejada com campos de golfe. Port Charlotte é uma comunidade não incorporada maior, com áreas residenciais variadas, comércio e imóveis à beira da água. Compare zonas de inundação, seguros, restrições e acessos de cada imóvel.',
  fr:'Rotonda West est une communauté résidentielle planifiée avec des terrains de golf. Port Charlotte est une communauté non incorporée plus étendue, avec des quartiers variés, des commerces et des biens au bord de l’eau. Comparez les zones inondables, assurances, restrictions et accès de chaque bien.'
  })[lang]+'\n\nhttps://floridacostiera.com/rotonda-west\nhttps://floridacostiera.com/port-charlotte';
- const directory=waterfrontComparison(q)?null:siteDirectoryReply(q,lang);if(directory)return directory;
+ const directory=waterfrontComparison(q)?null:siteDirectoryReply(q,lang,history);if(directory)return directory;
  // General CMA/appraisal education may proceed; actual valuations remain a professional handoff.
  if(lang==='es'&&/opinion.*precio.*tasacion/.test(s))return null;
  // General discussion of neighbors comparing open-house features is not an actual valuation.
@@ -98,7 +98,7 @@ const NAV_TEXT={
  pt:{mls:'Consulte os anúncios diretamente no Stellar MLS; não posso verificar disponibilidade ou preços individuais.',new:'Busque novas construções no portal ShowingNew de Sabatino.',guide:'Guia da comunidade',local:'Consulte os guias e compare custos, acesso, seguros e restrições de cada imóvel.',builder:'Visite a construtora com seu agente antes de se registrar. Se a construtora cobrir integralmente os honorários acordados, seu custo direto será $0.',advice:'Guia de compra de novas construções',search:'Buscar por cidade ou CEP',buyer:'Guia do comprador',seller:'Guia do vendedor',rent:'Antes de alugar, revise contrato, depósitos, taxas, estado do imóvel, manutenção e requisitos da associação.',landlord:'Antes de alugar seu imóvel, prepare contrato, critérios de seleção, documentação e procedimentos para depósitos e manutenção; confirme os requisitos aplicáveis.',qa:'Perguntas e respostas imobiliárias'},
  fr:{mls:'Consultez les annonces directement sur Stellar MLS ; je ne peux pas vérifier individuellement leur disponibilité ni les prix.',new:'Explorez les constructions neuves sur le portail ShowingNew de Sabatino.',guide:'Guide de la communauté',local:'Consultez les guides et comparez les coûts, accès, assurances et restrictions de chaque propriété.',builder:'Visitez le constructeur avec votre propre agent avant de vous inscrire. Si le constructeur couvre intégralement les honoraires convenus, vos frais directs sont de 0 $.',advice:'Guide de l’achat neuf',search:'Rechercher par ville ou code postal',buyer:'Guide de l’acheteur',seller:'Guide du vendeur',rent:'Avant de louer, vérifiez le bail, le dépôt, les frais, l’état des lieux, l’entretien et les exigences de la copropriété.',landlord:'Avant de mettre un logement en location, préparez le bail, les critères de sélection, les documents et les procédures de dépôt et d’entretien ; confirmez les exigences applicables.',qa:'Questions et réponses immobilières'}
 };
-function siteDirectoryReply(q,lang){
+function siteDirectoryReply(q,lang,history=[]){
  const s=norm(q), l=lang==='en'&&/\b(?:consejos|orientacion|donde|quiero|buscar|compradores|vendedores|inquilinos|arrendadores)\b/.test(s)?'es':/\b(?:bonjour|ou puis|maisons? neuves?|logements?|annonces?|acheteur|vendeur|locataire|proprietaire|je cherche|comment|construction neuve)\b/.test(s)&&lang==='en'?'fr':lang, t=NAV_TEXT[l]||NAV_TEXT.en;
  const link=(label,path)=>label+': '+(path.startsWith('https://')?path:SITE_BASE+path);
  if(/\b(?:12198 kneeland|kneeland terrace|c7534571)\b/.test(s)&&/\b(?:listing|listado|propiedad|property|casa|home|house|annonce|immobile|imovel|donde|where|ver|view|link|enlace|informacion)\b/.test(s))return [({en:'Featured property presentation — confirm current availability and terms in Stellar MLS.',es:'Presentación de la propiedad destacada. Confirma disponibilidad y condiciones actuales en Stellar MLS.',it:'Presentazione dell’immobile. Conferma disponibilità e condizioni su Stellar MLS.',pt:'Apresentação do imóvel. Confirme disponibilidade e condições no Stellar MLS.',fr:'Présentation du bien. Confirmez la disponibilité et les conditions dans Stellar MLS.'})[l]||'Featured property',link('12198 Kneeland Terrace, Port Charlotte','private-preview/12198-kneeland-terrace'),link(t.search,'search-properties#port-charlotte')].join('\n\n');
@@ -110,7 +110,7 @@ function siteDirectoryReply(q,lang){
  if(/\b(?:landlord|arrendador|propietario)\b/.test(s)&&/cerradur|locks?/.test(s)&&/que debo|que hago|what should|what can|help|ayuda/.test(s))return [({en:'If access to your rented home has been blocked, document what happened and contact the landlord in writing. Seek prompt assistance from a qualified local attorney or legal aid; if there is immediate danger, contact emergency services. The applicable facts and notice requirements need review.',es:'Si te han impedido acceder a la vivienda alquilada, documenta lo ocurrido y contacta al arrendador por escrito. Busca orientación inmediata de un abogado local o asistencia legal; ante peligro inmediato, contacta a emergencias. Deben revisarse los hechos y las normas aplicables.'})[l]||NAV_TEXT.en.rent,link(t.qa,'questions'),'Florida Statutes: https://www.flsenate.gov/Laws/Statutes/2026/0083.67'].join('\n\n');
  const newRx=/\b(?:showingnew|new construction|new homes?|new build\w*|nueva(?:s)? construccion(?:es)?|casas? nuevas?|viviendas? nuevas?|nuove costruzioni|case nuove|novas construcoes|imoveis novos|construction neuve|constructions neuves|maisons? neuves?)\b/;
  const mlsRx=/\b(?:stellar(?: mls)?|mls|listings?|listados?|annunci|anuncios?|annonces?|homes? for sale|houses? for sale|properties for sale|casas? en venta|propiedades en venta|viviendas? en venta|case in vendita|imoveis a venda|maisons? a vendre)\b/;
- const navigation=/\b(?:donde|where|find|show|busc\w*|encontr\w*|ver|browse|search|link\w*|enlace\w*|muestr\w*|voir|chercher|trouver|dove|cerca\w*|trova\w*|procur\w*|consult\w*|view|explor\w*|listings?|listados?|annonces?|annunci|quiero|looking|je cherche|vorrei|quero)\b/;
+ const navigation=/\b(?:donde|where|find|show|busc\w*|encontr\w*|ver|browse|search|link\w*|enlace\w*|liens?|collegament\w*|muestr\w*|voir|chercher|trouver|dove|cerca\w*|trova\w*|procur\w*|consult\w*|view|explor\w*|listings?|listados?|annonces?|annunci|quiero|looking|je cherche|vorrei|quero)\b/;
  const explicitNew=newRx.test(s), explicitMLS=mlsRx.test(s)&&(!explicitNew||/\b(?:stellar|mls)\b/.test(s));
  const rentalSearch=/\b(?:for rent|rentals?|en alquiler|en renta|para alugar|in affitto|a louer)\b/.test(s);
  const detailed=/\b(?:legal|law|ley|statute|statut|evict\w*|desaloj\w*|deposit\w*|escrow|contract\w*|contrato\w*|bail|tax\w*|impuesto\w*|permit\w*|permis\w*|insurance|seguro|flood|inundacion|zone|zoning|appraisal|tasacion|inspection|inspeccion|financ\w*|mortgage|hipoteca|commission|comision|compensation|honorarios|agent|agente|broker|court|droit|juridique)\b/;
@@ -118,7 +118,14 @@ function siteDirectoryReply(q,lang){
  if(rentalSearch&&navigation.test(s)&&!detailed.test(s)&&!explicitNew)return [t.rent,link(t.search,'search-properties#community-search')].join('\n\n');
  if((explicitNew||explicitMLS)&&navigation.test(s)&&(!detailed.test(s)||/link|enlace|donde.*ver|where.*(?:find|view)|ou.*voir/.test(s))){
   const parts=s.split(/\s+(?:and|y|e|et|und|also|ademas)\s+/);
-  const out=[];if(explicitMLS){const hits=cityLinks(SITE_DIRECTORY.stellar,explicitNew?parts.filter(p=>mlsRx.test(p)).join(' ')||s:s);out.push(t.mls,...(hits.length?hits.map(([name,url])=>link(name,url)):[link(t.search,'search-properties#community-search')]));}
+  const out=[];if(explicitMLS){let hits=cityLinks(SITE_DIRECTORY.stellar,explicitNew?parts.filter(p=>mlsRx.test(p)).join(' ')||s:s);
+  if(!hits.length&&!explicitNew&&/\b(?:these|those|estas|esas|queste|quei|quelle|essas|estes|esses|dessas|destas|desses|destes|ces|celles)\b/.test(s)&&/\b(?:link\w*|enlace\w*|liens?|collegament\w*)\b/.test(s)){
+   for(const item of history.slice(-8).reverse()){
+    if(item?.role!=='assistant'||typeof item.content!=='string')continue;
+    hits=cityLinks(SITE_DIRECTORY.stellar,norm(item.content.slice(0,1800)));if(hits.length)break;
+   }
+  }
+  out.push(t.mls,...(hits.length?hits.map(([name,url])=>link(name,url)):[link(t.search,'search-properties#community-search')]));}
   if(explicitNew){const hits=cityLinks(SITE_DIRECTORY.show,explicitMLS?parts.filter(p=>newRx.test(p)).join(' ')||s:s);out.push(t.new,...(hits.length?hits.map(([name,url])=>link(name,url)):[link(t.search,'new-construction#nc-area-search')]),t.builder,link(t.advice,'new-construction#fc-newbuild-diligence-20261012'));}
   return out.join('\n\n');
  }
