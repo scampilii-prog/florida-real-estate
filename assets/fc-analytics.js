@@ -16,7 +16,7 @@
   en:{
    aria:'Privacy and cookie preferences',
    title:'Your privacy & cookie preferences',
-   body:'We use essential browser storage for language and preference settings. Optional Google Analytics stays off unless you consent. You can accept all, reject optional cookies, or choose preferences at any time via Cookie Settings in the footer.',
+   body:'We use essential storage and optional analytics. You choose what to allow.',
    privacyLink:'Privacy Policy',
    acceptAll:'Accept All',
    rejectOptional:'Reject Optional',
@@ -29,7 +29,7 @@
    optional:'Optional',
    essentialTitle:'Essential storage',
    essentialDesc:'Remembers your chosen language (sc_site_language) and cookie preferences (fc_cookie_consent_v2) so the site works properly. Calculator inputs stay in your browser.',
-   analyticsTitle:'Analytics — Google Analytics 4 (G-8W6C9LCS43)',
+   analyticsTitle:'Analytics',
    analyticsDesc:'Helps measure aggregated visits and page usage. Disabled by default and never loaded until you opt in. Advertising signals and personalization are turned off.',
    translationTitle:'Translation — Google Translate',
    translationDesc:'Translates page text when you select Español, Italiano, Português or Français. Turning this off disables automatic translation on reload; choosing a language manually in the header still works as requested.',
@@ -48,7 +48,7 @@
   es:{
    aria:'Preferencias de privacidad y cookies',
    title:'Tu privacidad y preferencias de cookies',
-   body:'Usamos almacenamiento esencial del navegador para recordar el idioma y tus preferencias. Google Analytics es opcional y permanece desactivado hasta que lo autorices. Puedes aceptar todo, rechazar opcionales o ajustar tus preferencias en cualquier momento desde Configuración de cookies en el pie de página.',
+   body:'Usamos almacenamiento esencial y analítica opcional. Tú decides qué permitir.',
    privacyLink:'Política de privacidad',
    acceptAll:'Aceptar todo',
    rejectOptional:'Rechazar opcionales',
@@ -80,7 +80,7 @@
   it:{
    aria:'Preferenze privacy e cookie',
    title:'La tua privacy e le preferenze sui cookie',
-   body:'Utilizziamo l’archiviazione essenziale del browser per lingua e preferenze. Google Analytics è facoltativo e resta disattivato fino al tuo consenso esplicito. Puoi accettare tutto, rifiutare gli opzionali o personalizzare le scelte in qualsiasi momento da Impostazioni cookie nel footer.',
+   body:'Usiamo l’archiviazione essenziale e statistiche facoltative. Decidi tu cosa consentire.',
    privacyLink:'Informativa sulla privacy',
    acceptAll:'Accetta tutto',
    rejectOptional:'Rifiuta opzionali',
@@ -112,7 +112,7 @@
   pt:{
    aria:'Preferências de privacidade e cookies',
    title:'Sua privacidade e preferências de cookies',
-   body:'Usamos armazenamento essencial do navegador para idioma e preferências. O Google Analytics é opcional e permanece desativado até o seu consentimento expresso. Você pode aceitar tudo, rejeitar opcionais ou ajustar suas preferências a qualquer momento em Configurações de cookies no rodapé.',
+   body:'Usamos armazenamento essencial e análise opcional. Você decide o que permitir.',
    privacyLink:'Política de Privacidade',
    acceptAll:'Aceitar tudo',
    rejectOptional:'Rejeitar opcionais',
@@ -144,7 +144,7 @@
   fr:{
    aria:'Préférences de confidentialité et cookies',
    title:'Votre confidentialité et vos cookies',
-   body:'Nous utilisons le stockage essentiel du navigateur pour la langue et vos préférences. Google Analytics est optionnel et reste désactivé sans votre accord exprès. Vous pouvez tout accepter, refuser les optionnels ou ajuster vos préférences à tout moment via Paramètres des cookies en pied de page.',
+   body:'Nous utilisons un stockage essentiel et des statistiques facultatives. Vous choisissez.',
    privacyLink:'Politique de confidentialité',
    acceptAll:'Tout accepter',
    rejectOptional:'Refuser les optionnels',
@@ -299,17 +299,17 @@
   const s=document.createElement('style');
   s.id='fc-consent-styles';
   s.textContent=[
-   '#fc-privacy-notice{position:fixed;inset:auto 14px 18px;z-index:2147483002;max-width:760px;margin:0 auto;box-sizing:border-box;padding:18px 20px;background:#fffdf9;color:#17374d;border:1px solid #d5bd90;border-top:3px solid #c6a16b;border-radius:12px;box-shadow:0 12px 36px rgba(16,43,67,.28);font:400 13.5px/1.55 Manrope,Arial,sans-serif;max-height:85vh;overflow:auto}',
-   '#fc-privacy-notice[hidden]{display:none!important}',
+   '#fc-privacy-notice{position:fixed;inset:auto 14px 18px;z-index:2147483002;max-width:540px;margin:0 auto;box-sizing:border-box;padding:12px 16px;background:#fffdf9;color:#17374d;border:1px solid #d5bd90;border-top:3px solid #c6a16b;border-radius:12px;box-shadow:0 12px 36px rgba(16,43,67,.28);font:400 13.5px/1.55 Manrope,Arial,sans-serif;max-height:85vh;overflow:auto}',
+   '#fc-privacy-notice[hidden],#fc-privacy-notice [hidden]{display:none!important}',
    '#fc-privacy-notice *{box-sizing:border-box}',
    '#fc-privacy-notice .fc-cp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}',
    '#fc-privacy-notice .fc-cp-title{margin:0;font-size:16px;font-weight:700;color:#102b43}',
    '#fc-privacy-notice .fc-cp-body{margin:6px 0 8px;color:#344f63;font-size:13px}',
    '#fc-privacy-notice .fc-cp-link{color:#102b43;font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:12.5px}',
-   '#fc-privacy-notice .fc-cp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:flex-end}',
+   '#fc-privacy-notice .fc-cp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:flex-end}',
    '#fc-privacy-notice button{font:700 13px/1.2 Manrope,Arial,sans-serif;min-height:40px;padding:9px 15px;border-radius:7px;cursor:pointer;border:1px solid #17374d;transition:background .15s,color .15s}',
-   '#fc-privacy-notice .fc-cp-primary{background:#102b43;color:#fff;border-color:#102b43}',
-   '#fc-privacy-notice .fc-cp-primary:hover{background:#1b4363}',
+   '#fc-privacy-notice .fc-cp-primary{background:#fff;color:#102b43;border-color:#17374d}',
+   '#fc-privacy-notice .fc-cp-primary:hover{background:#f0f4f7}',
    '#fc-privacy-notice .fc-cp-secondary{background:#fff;color:#102b43;border-color:#17374d}',
    '#fc-privacy-notice .fc-cp-secondary:hover{background:#f0f4f7}',
    '#fc-privacy-notice .fc-cp-prefs-btn{background:#f8f3ea;color:#102b43;border-color:#c6a16b}',
@@ -399,7 +399,7 @@
  function syncToggles(){
   if(!ui.anaInput||!ui.trInput)return;
   ui.anaInput.checked=!!(state&&state.analytics);
-  ui.trInput.checked=state?state.translation!==false:true;
+  ui.trInput.checked=!!(state&&state.translation);
  }
 
  function setPrefsVisibility(show){
@@ -490,12 +490,12 @@
   const invList=document.createElement('ul');invList.className='fc-cp-inv';
   invWrap.append(invTitle,invList);
 
-  panel.append(rEss,rAna,rTr,invWrap);
+  panel.append(rEss,rAna,rTr);
   let previewNote=null;
   if(!IS_PROD){
    previewNote=document.createElement('p');
    previewNote.className='fc-cp-preview';
-   panel.appendChild(previewNote);
+   // Preview diagnostic retained in code, not shown to visitors.
   }
 
   // Primary Actions
