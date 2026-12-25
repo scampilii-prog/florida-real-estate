@@ -14,7 +14,22 @@ return null;}
 
 // Exactly one sender; page-local structured state, not a shrinking list of facts.
 const state={criteria:{},history:[],lang:'en',busy:false};
-let transcript=[];
+let activeController=null,resetEpoch=0;
+const initialWelcome=(()=>{const el=document.getElementById?.('tinoMessages');const first=el?.querySelector?.('.tino-bubble');return first?.textContent?.trim()||'';})();
+const newChatCopy={
+ en:'New conversation',
+ es:'Nueva conversación',
+ it:'Nuova conversazione',
+ pt:'Nova conversa',
+ fr:'Nouvelle conversation'
+};
+const welcomeCopy={
+ en:"Welcome! I'm Tino's virtual assistant. Are you looking to buy, sell, invest, or simply explore Florida's Gulf Coast?",
+ es:'¡Bienvenido! Soy el asistente virtual de Tino. ¿Buscas comprar, vender, invertir o simplemente explorar la Costa del Golfo de Florida?',
+ it:"Benvenuto! Sono l'assistente virtuale di Tino. Stai cercando di comprare, vendere, investire o semplicemente esplorare la Costa del Golfo della Florida?",
+ pt:'Bem-vindo! Sou o assistente virtual de Tino. Você procura comprar, vender, investir ou apenas explorar a Costa do Golfo da Flórida?',
+ fr:"Bienvenue ! Je suis l'assistant virtuel de Tino. Vous souhaitez acheter, vendre, investir ou simplement explorer la côte du Golfe de Floride ?"
+};
 const privacyCopy={
  en:['Messages are processed by this website and may be sent to an external AI service. Do not share identity documents, passwords or bank details. ','Privacy Policy'],
  es:['El sitio procesa tus mensajes y puede enviarlos a un servicio externo de IA. No compartas documentos de identidad, contraseñas ni datos bancarios. ','Política de privacidad'],
@@ -22,15 +37,55 @@ const privacyCopy={
  pt:['O site processa suas mensagens e pode enviá-las a um serviço externo de IA. Não compartilhe documentos de identidade, senhas ou dados bancários. ','Política de privacidade'],
  fr:['Ce site traite vos messages et peut les transmettre à un service d’IA externe. Ne partagez pas de pièces d’identité, mots de passe ni coordonnées bancaires. ','Politique de confidentialité']
 };
+function resetConversation(){
+ resetEpoch++;
+ activeController?.abort?.();activeController=null;
+ state.criteria={};state.history=[];state.busy=false;
+ state.lang=selectedLanguage();
+ const messages=document.getElementById('tinoMessages');
+ if(messages){
+  const bubble=document.createElement('div');
+  bubble.className='tino-bubble';
+  bubble.textContent=(state.lang==='en'&&initialWelcome)?initialWelcome:(welcomeCopy[state.lang]||initialWelcome||welcomeCopy.en);
+  messages.replaceChildren(bubble);
+ }
+ const input=document.getElementById('tinoText');
+ if(input){input.value='';input.focus?.();}
+ privacyNotice(state.lang);
+}
 function privacyNotice(lang='en'){
- const form=document.querySelector?.('form.tino-input');if(!form)return;
- let notice=form.parentNode.querySelector('.tino-data-notice');
- if(!notice){notice=document.createElement('p');notice.className='tino-data-notice notranslate';notice.setAttribute('translate','no');notice.style.cssText='margin:8px 12px;font-size:12px;line-height:1.5;color:#435b6c';form.before(notice);}
- const text=privacyCopy[lang]||privacyCopy.en,link=document.createElement('a');link.href='/privacy#ask-tino-privacy';link.textContent=text[1];link.style.cssText='color:#153e59;text-decoration:underline';
- const compact=typeof transcript!=='undefined' && transcript.some(m=>m.role==='user');
- notice.style.cssText=compact?'margin:2px 12px;font-size:11px;line-height:1.3;text-align:center;color:#435b6c':'margin:8px 12px;font-size:12px;line-height:1.5;color:#435b6c';
- notice.replaceChildren(document.createTextNode(compact?'':text[0]),link);
- const chooser=document.querySelector?.('#tinoPanel .tino-help-chooser');if(chooser){chooser.style.setProperty('display',compact?'none':'','important');if(compact)chooser.removeAttribute('open');}
+ const stale=document.querySelector?.('.tino-data-notice');stale?.remove?.();
+ const footer=document.querySelector?.('#tinoPanel .tino-footer, .tino-footer');if(!footer)return;
+ let actions=footer.querySelector?.('.tino-footer-actions');
+ if(!actions){
+  actions=document.createElement('div');
+  actions.className='tino-footer-actions notranslate';
+  actions.setAttribute('translate','no');
+  actions.style.cssText='display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;margin-top:2px;font-size:10px;line-height:1.25;color:#4a5d6c';
+  footer.append(actions);
+ }
+ const text=privacyCopy[lang]||privacyCopy.en;
+ const resetLabel=newChatCopy[lang]||newChatCopy.en;
+ const resetBtn=document.createElement('button');
+ resetBtn.type='button';
+ resetBtn.className='tino-new-chat';
+ resetBtn.textContent=resetLabel;
+ resetBtn.setAttribute('aria-label',resetLabel);
+ resetBtn.title=resetLabel;
+ resetBtn.style.cssText='appearance:none;background:none;border:0;padding:1px 2px;margin:0;font:inherit;line-height:inherit;color:#4a5d6c;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap';
+ resetBtn.addEventListener?.('click',resetConversation);
+ const sep=document.createElement('span');
+ sep.className='tino-footer-sep';
+ sep.setAttribute('aria-hidden','true');
+ sep.textContent='·';
+ const link=document.createElement('a');
+ link.href='/privacy#ask-tino-privacy';
+ link.className='tino-privacy-link';
+ link.textContent=text[1];
+ link.title=text[0].trim();
+ link.setAttribute('aria-label',text[1]+' — '+text[0].trim());
+ link.style.cssText='color:#4a5d6c;text-decoration:underline;text-underline-offset:2px;white-space:nowrap';
+ actions.replaceChildren(resetBtn,sep,link);
 }
 function selectedLanguage(){
  const supported=['en','es','it','pt','fr'];
@@ -71,22 +126,6 @@ function renderReply(bubble,text,lang){
   [CONTACT.tel,'mailto:'+CONTACT.email,CONTACT.form].forEach((href,i)=>{const a=document.createElement('a');a.href=href;a.textContent=names[i+4];a.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #c6a164;border-radius:10px;color:#102f43;background:white;text-decoration:none;font-weight:700;font-size:14px';actions.append(a);});bubble.append(actions);
  }
 }
-const transcriptKey='fc-ask-tino-session-v1';
-
-function persistTranscript(){try{sessionStorage.setItem(transcriptKey,JSON.stringify({messages:transcript,criteria:state.criteria,history:state.history}));}catch{}}
-function rememberMessage(role,content,lang){if(sensitiveInput(content))return;transcript.push({role,content,lang});persistTranscript();privacyNotice(lang);}
-function restoreTranscript(){
- const messages=document.getElementById('tinoMessages');if(!messages||messages.fcRestored)return;
- messages.fcRestored='1';
- try{const saved=JSON.parse(sessionStorage.getItem(transcriptKey)||'null');if(saved&&Array.isArray(saved.messages)){transcript=saved.messages.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&!sensitiveInput(m.content));state.criteria=cleanCriteria(saved.criteria||{});state.history=Array.isArray(saved.history)?saved.history.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&!sensitiveInput(m.content)).slice(-8):[];}}catch{}
- for(const m of transcript){const b=document.createElement('div');b.className='tino-bubble notranslate';b.setAttribute('translate','no');if(m.role==='user'){b.textContent=m.content;b.style.background='#e8f3f0';}else renderReply(b,m.content,m.lang);messages.append(b);}
- if(transcript.length)messages.scrollTop=messages.scrollHeight;privacyNotice(selectedLanguage());
- const panel=document.getElementById('tinoPanel');if(!panel)return;
- const reset=document.createElement('button');reset.type='button';reset.className='notranslate';reset.setAttribute('translate','no');reset.style.cssText='align-self:center;background:none;border:0;text-decoration:underline;font-size:12px;cursor:pointer;color:inherit';
- const update=()=>{reset.textContent=({en:'New conversation',es:'Nueva conversación',it:'Nuova conversazione',pt:'Nova conversa',fr:'Nouvelle conversation'})[selectedLanguage()];};update();document.addEventListener('change',update);window.addEventListener('siteLanguageChanged',update);
- reset.addEventListener('click',()=>{if(state.busy)return;transcript=[];state.history=[];state.criteria={};try{sessionStorage.removeItem(transcriptKey);}catch{}while(messages.children.length>1)messages.lastElementChild.remove();privacyNotice(selectedLanguage());});messages.after(reset);
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreTranscript,{once:true});else restoreTranscript();
 async function submit(event){
  event.preventDefault();
  const input=document.getElementById('tinoText'),messages=document.getElementById('tinoMessages');
@@ -97,29 +136,31 @@ async function submit(event){
   const warning=document.createElement('div');warning.className='tino-bubble';warning.textContent=sensitiveReply(state.lang);messages.append(warning);warning.scrollIntoView({behavior:'smooth',block:'end'});return;
  }
  state.busy=true;state.lang=selectedLanguage();privacyNotice(state.lang);state.criteria=updateCriteria(state.criteria,message);
- const history=state.history.slice(-8);state.history.push({role:'user',content:message.slice(0,600)});state.history=state.history.slice(-8);
- const user=document.createElement('div');user.className='tino-bubble notranslate';user.setAttribute('translate','no');user.textContent=message;user.style.background='#e8f3f0';messages.append(user);input.value='';rememberMessage('user',message,state.lang);
+ const history=state.history.slice(-4);state.history.push({role:'user',content:message.slice(0,600)});state.history=state.history.slice(-4);
+ const user=document.createElement('div');user.className='tino-bubble';user.textContent=message;user.style.background='#e8f3f0';messages.append(user);input.value='';
  const reply=document.createElement('div');reply.className='tino-bubble';reply.textContent=({es:'Estoy preparando tu respuesta y, si hace falta, consultando fuentes oficiales…',en:'Preparing your answer and consulting official sources if needed…',it:'Sto preparando la risposta e, se necessario, consultando fonti ufficiali…',pt:'Estou preparando a resposta e, se necessário, consultando fontes oficiais…',fr:'Je prépare votre réponse et, si nécessaire, je consulte des sources officielles…'}[state.lang]||'…');messages.append(reply);reply.scrollIntoView({behavior:'smooth',block:'end'});
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),28000);
+ const myEpoch=resetEpoch,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),28000);
+ activeController=controller;
  try{
   if(location.protocol==='file:'){const local=localPreviewReply(message,state.lang);const notice=({en:'Local preview — AI connection is not available here.',es:'Vista previa local: la conexión con la IA no está disponible aquí.',it:'Anteprima locale: connessione AI non disponibile.',pt:'Prévia local: conexão com IA indisponível.',fr:'Aperçu local : connexion IA indisponible.'})[state.lang];renderReply(reply,local?local+'\n\n'+notice:notice,state.lang);return;}
   const response=await fetch('/api/ask-tino',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({message,criteria:state.criteria,history,language:state.lang})});
   const result=await response.json();if(!response.ok||typeof result.reply!=='string')throw Error('Request failed');
-  state.criteria=cleanCriteria(result.criteria||state.criteria);state.history.push({role:'assistant',content:result.reply.slice(0,1800)});state.history=state.history.slice(-8);renderReply(reply,result.reply,state.lang);rememberMessage('assistant',result.reply,state.lang);
- }catch{renderReply(reply,copy(state.lang).error+CONTACT.form,state.lang);}
- finally{clearTimeout(timer);state.busy=false;reply.scrollIntoView({behavior:'smooth',block:'end'});}
+  if(myEpoch!==resetEpoch)return;
+  state.criteria=cleanCriteria(result.criteria||state.criteria);renderReply(reply,result.reply,state.lang);
+ }catch{if(myEpoch!==resetEpoch)return;renderReply(reply,copy(state.lang).error+CONTACT.form,state.lang);}
+ finally{clearTimeout(timer);if(activeController===controller)activeController=null;if(myEpoch===resetEpoch){state.busy=false;reply.scrollIntoView({behavior:'smooth',block:'end'});}}
 }
 // Capture prevents legacy inline handlers from issuing a second request.
 document.addEventListener('submit',event=>{if(event.target.matches('form.tino-input')){event.stopImmediatePropagation();submit(event);}},true);
 window.sendTino=submit;
-window.fcAskTino={submit};
+window.fcAskTino={submit,reset:resetConversation};
 // Existing page buttons share this controller, including pages without inline UI code.
 window.toggleTino=function(){
  const panel=document.getElementById('tinoPanel');if(!panel)return;
  const open=panel.classList.toggle('open'),launcher=document.querySelector('.tino-launcher');
  for(const [key,value] of Object.entries({display:open?'flex':'none',visibility:open?'visible':'hidden',opacity:open?'1':'0','pointer-events':open?'auto':'none'}))panel.style.setProperty(key,value,'important');panel.setAttribute('aria-hidden',String(!open));
  launcher?.setAttribute('aria-expanded',String(open));
- if(open){restoreTranscript();document.getElementById('tinoText')?.focus();}else launcher?.focus();
+ if(open)document.getElementById('tinoText')?.focus();else launcher?.focus();
 };
 
 
