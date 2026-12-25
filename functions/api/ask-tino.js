@@ -1,5 +1,5 @@
 import {groundedReply,usefulFallback} from './ask-tino-grounded.js';
-import {policyReply,validateModelReply} from './ask-tino-policy.js';
+import {policyReply,validateModelReply,waterfrontComparison} from './ask-tino-policy.js';
 import {guidanceReply} from './ask-tino-guidance.js';
 import {researchReply} from './ask-tino-research.js';
 import {upstreamPrompt} from './ask-tino-instructions.js';
@@ -28,11 +28,11 @@ export async function onRequest({request}){
  const guidance=guidanceReply(message,lang,criteria);if(guidance)return respond(guidance);
  const known=knownReply(message,criteria,lang);if(known)return respond(known);
  const grounded=await groundedReply(message,lang);if(grounded)return respond(grounded);
- const researched=await researchReply(researchMessage,lang,siteIndex);if(researched)return respond(researched);
+ const researched=waterfrontComparison(message)?null:await researchReply(researchMessage,lang,siteIndex);if(researched)return respond(researched);
  const prompt=upstreamPrompt(message,criteria,lang,history);if(!prompt)return respond(copy(lang).long);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),24000);
  try{
-  const response=await fetch(UPSTREAM,{method:'POST',headers:{'Content-Type':'application/json','Origin':'https://floridacostiera.com'},body:JSON.stringify({message:prompt,language:lang}),signal:controller.signal});
+  const response=await fetch(new URL(request.url).hostname.endsWith(".florida-real-estate.pages.dev")||new URL(request.url).hostname==="florida-real-estate.pages.dev"?"https://f90c7451-ask-tino-ai.scampilii.workers.dev/":UPSTREAM,{method:'POST',headers:{'Content-Type':'application/json','Origin':'https://floridacostiera.com'},body:JSON.stringify({message:prompt,language:lang}),signal:controller.signal});
   if(!response.ok)throw Error('Upstream unavailable');
   let data=await response.json(),reply=data?.reply??data;
   if(data?.version!=='V6'||data?.language!==lang)throw Error('Unexpected upstream version or language');
@@ -43,7 +43,7 @@ export async function onRequest({request}){
   if(typeof reply!=='string'||!reply.trim())throw Error('Empty reply');
   const checked=validateModelReply(reply.trim().replace(/\\n/g,'\n').replace(/\*\*/g,''),lang);
   if(/no sé|no se (?:la respuesta|como responder)|no tengo (?:esa|informacion|información)|cannot answer|do not know|don't know/i.test(checked))return respond(usefulFallback(lang));
-  return json({reply:checked,criteria,language:lang,version:data.version,source:'worker'});
+  return json({reply:checked,criteria,language:lang,version:data.version,source:'worker',revision:data.revision,result:data.result});
  }catch{return respond(copy(lang).error+usefulFallback(lang));}
  finally{clearTimeout(timer);}
 }

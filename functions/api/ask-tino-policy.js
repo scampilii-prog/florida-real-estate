@@ -51,7 +51,7 @@ export function policyReply(q,state,lang='en'){
  pt:'Rotonda West é uma comunidade residencial planejada com campos de golfe. Port Charlotte é uma comunidade não incorporada maior, com áreas residenciais variadas, comércio e imóveis à beira da água. Compare zonas de inundação, seguros, restrições e acessos de cada imóvel.',
  fr:'Rotonda West est une communauté résidentielle planifiée avec des terrains de golf. Port Charlotte est une communauté non incorporée plus étendue, avec des quartiers variés, des commerces et des biens au bord de l’eau. Comparez les zones inondables, assurances, restrictions et accès de chaque bien.'
  })[lang]+'\n\nhttps://floridacostiera.com/rotonda-west\nhttps://floridacostiera.com/port-charlotte';
- const directory=siteDirectoryReply(q,lang);if(directory)return directory;
+ const directory=waterfrontComparison(q)?null:siteDirectoryReply(q,lang);if(directory)return directory;
  // General CMA/appraisal education may proceed; actual valuations remain a professional handoff.
  if(lang==='es'&&/opinion.*precio.*tasacion/.test(s))return null;
  // General discussion of neighbors comparing open-house features is not an actual valuation.
@@ -81,7 +81,7 @@ export function validateModelReply(reply,lang='en'){
  if(claimed||guarantee||protectedSteering(reply))return t.unknown+'\n'+CONTACT.form;
  // Only the application source directory may provide outside citations.
  const urls=reply.match(/https?:\/\/[^\s)<>]+/g)||[];
- if(urls.some(raw=>{try{return new URL(raw).hostname!=='floridacostiera.com';}catch{return true;}}))return t.unknown+'\n'+CONTACT.form;
+ if(urls.some(raw=>{try{return new URL(raw).hostname!=='floridacostiera.com'&&!Object.values(SITE_DIRECTORY.stellar).includes(raw);}catch{return true;}}))return t.unknown+'\n'+CONTACT.form;
  return reply;
 }
 
@@ -149,4 +149,10 @@ function siteDirectoryReply(q,lang){
  if(/\b(?:sellers?|vendedores?|vendeurs?|venditori|vender|sell)\b/.test(s))return [({en:'Start by comparing similar properties, preparing the home, identifying worthwhile repairs and planning a realistic sale timeline. Compare expected net proceeds, not just the asking price.',es:'Compara propiedades similares, prepara tu vivienda, identifica reparaciones que valgan la pena y establece un plazo realista. Compara el ingreso neto esperado, no solo el precio de venta.',it:'Confronta immobili simili, prepara la casa e pianifica tempi realistici. Valuta il ricavo netto, non soltanto il prezzo.',pt:'Compare imóveis semelhantes, prepare a casa e planeje prazos realistas. Avalie o valor líquido, não apenas o preço.',fr:'Comparez les biens similaires, préparez le logement et prévoyez un délai réaliste. Comparez le produit net, pas seulement le prix.'})[l]||NAV_TEXT.en.seller,link(t.seller,'sellers-guide'),link(t.qa,'questions')].join('\n\n');
  }
  return null;
+}
+
+// Route substantive waterfront comparisons to the model, not generic navigation.
+export function waterfrontComparison(q){
+ const s=norm(q);
+ return /port charlotte/.test(s)&&/waterfront|canal.front|frente al agua|frente acqua|bord de l.eau|beira da agua|sull.acqua/.test(s)&&/communit|comunid|comunit|quartier|bairro|neighbou?rhood|areas?|zonas?/.test(s)&&/best|mejor|miglior|meilleur|melhor|compar|which|cuales|quali|quelles|quais/.test(s)&&!/legal|law|ley|tax|impuest|permit|permis|insurance|seguro|price|precio|available|disponib|offer|oferta|contract|contrat/.test(s);
 }
