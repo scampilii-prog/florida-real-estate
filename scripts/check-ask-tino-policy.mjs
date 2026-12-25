@@ -17,7 +17,7 @@ assert(validateModelReply('I checked the live MLS listings','en').includes('cann
 assert(validateModelReply('Consulta https://fake-mls.example/home','es').includes('No puedo verificar'));
 assert.equal(validateModelReply('A mortgage is a loan secured by real estate.','en'),'A mortgage is a loan secured by real estate.');
 const req=message=>new Request('https://floridacostiera.com/api/ask-tino',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,criteria:state,language:'es'})});
-const saved=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;return new Response(JSON.stringify({reply:'He reservado tu visita'}));};
+const saved=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;return new Response(JSON.stringify({reply:'He reservado tu visita',version:'V6',language:'es'}));};
 let r=await onRequest({request:req('Quiero un barrio solo para cristianos')});assert((await r.json()).reply.includes('características'));assert.equal(calls,0);
 r=await onRequest({request:req('Hola, explícamelo')});assert((await r.json()).reply.includes('No puedo verificar'));assert.equal(calls,1);
 globalThis.fetch=saved;

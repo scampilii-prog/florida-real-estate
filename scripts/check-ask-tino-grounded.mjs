@@ -4,7 +4,7 @@ import {topics,groundedReply,evidencePrompt,lookupTopic} from '../functions/api/
 import {onRequest} from '../functions/api/ask-tino.js';
 const fail=async()=>{throw Error('offline');};
 assert.equal(await groundedReply('Hola','es',fail),null);
-assert.equal(await groundedReply('What is APR?','en',fail),null);
+for(const [lang,q,url] of [['en','What is APR?','consumerfinance.gov'],['it','Cos’è il PMI?','consumerfinance.gov'],['pt','O que é uma conta escrow?','consumerfinance.gov'],['fr','Qu’est-ce qu’un échange 1031 ?','irs.gov']]){const res=await groundedReply(q,lang,fail);assert(res&&res.includes(url),lang+' missing official source '+url);}
 assert.equal(lookupTopic('Lee http://127.0.0.1/secret'),undefined);
 const urlSet=new Set(topics.map(t=>t.url));
 let calls=[];

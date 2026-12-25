@@ -216,7 +216,11 @@ function knownReply(message,state,lang='en') {
  fr:(state.bathroomsRequired?'Exigence confirmée : '+state.bathrooms+' salles de bain. ':'Aucune exigence indispensable confirmée. ')+(state.office==='extra-room'?'Flexibilité : une chambre supplémentaire peut servir de bureau ; vous n’avez pas indiqué qu’il était facultatif. ':'')+'Les autres critères n’ont pas été déclarés négociables. '+(state.office?'Le bureau doit-il s’ajouter aux chambres indiquées ou peut-il en occuper une ?':'Quels autres critères sont indispensables ou flexibles ?')
  }[lang]);
  if(/prepar|draft|redact/.test(message.toLowerCase())&&/resum|summary|riepilog/.test(message.toLowerCase())&&/sabatino/i.test(message))return ({en:'Draft for you to copy and send; I have not sent it.\n\nHello Sabatino,\nHere are the preferences I have shared:\n',es:'Borrador para que lo copies y envíes; no lo he enviado.\n\nHola, Sabatino:\nEstos son los requisitos que he indicado:\n',it:'Bozza da copiare e inviare; non l’ho inviata.\n\nCiao Sabatino,\nEcco le preferenze indicate:\n',pt:'Rascunho para copiar e enviar; não o enviei.\n\nOlá Sabatino,\nEstas são minhas preferências:\n',fr:'Brouillon à copier et envoyer ; je ne l’ai pas envoyé.\n\nBonjour Sabatino,\nVoici les préférences que j’ai indiquées :\n'}[lang]||'Draft:\n')+criteriaText(state,lang);
- const recall=/\b(ricordi|ricorda|recuerdas|recuerda|remember|lembra|summari[sz]e|summary|resumen|resume|resuma|riassumi|riassumere|riepilogo|r[eé]sum[eé]|r[eé]sumer|rappelles?)\b|(?:qual|what|cu[aá]l|quel).{0,40}(?:mio|my|mi |meu|mon ).{0,15}(?:budget|presupuesto|orçamento)/i.test(message);
+ const recallExplicit=/\b(ricordi|ricorda|recuerdas|recuerda|remember|lembra|rappelles?)\b|(?:qual|what|cu[aá]l|quel).{0,40}(?:mio|my|mi |meu|mon ).{0,15}(?:budget|presupuesto|orçamento)/i.test(message);
+ const recallWord=/\b(summari[sz]e|summary|resumen|resume|resuma|riassumi|riassumere|riepilogo|r[eé]sum[eé]|r[eé]sumer)\b/i.test(message);
+ const topicSummary=/\b(condo|condomini\w*|hoa|escrow|apr|pmi|closing|cierre|impuest\w*|tax\w*|impost\w*|ley\w*|law\w*|statut\w*|contrat\w*|contract\w*|segur\w*|insur\w*|assicur\w*|flood|inund\w*|alluv\w*|diferenc\w*|difference\w*|differenz\w*|compar\w*|cost\w*|gast\w*|spes\w*|hipotec\w*|mortgage|mutu\w*|rotonda|venice|englewood|port charlotte|punta gorda|sarasota|wellen|nokomis|boca grande|cape haze|placida|siesta key|longboat|north port|1031|firpta|radon|lead|plomo|homestead|wind mitigation|four.point|title|titulo|titolo|appraisal|tasacion|perizia|inspection|inspeccion|ispezione)\b/i.test(message);
+ const personalSummary=/\b(my|mis|miei|meus|mes|criteri\w*|preferenc\w*|preferenz\w*|search|b[uú]squeda|ricerca|pesquisa|recherche|budget|presupuesto|or[cç]amento|tudo|todo|tutto|tout|everything|all)\b/i.test(message);
+ const recall=recallExplicit||(recallWord&&(personalSummary||!topicSummary));
  if(recall){if(/aclarar|clarif|chiarir|esclarec/i.test(message)&&!state.bedrooms)return criteriaText(state,lang)+'\n\n'+({en:'How many bedrooms do you need?',es:'¿Cuántas habitaciones necesitas?',it:'Quante camere da letto ti servono?',pt:'De quantos quartos precisa?',fr:'Combien de chambres vous faut-il ?'}[lang]||'How many bedrooms?');const only=/budget|presupuesto|orçamento/i.test(message)&&!/criteria|criteri|preferenc|search|ricerca|b[uú]squeda|pesquisa|recherche|città|city|ciudad|ville|piscina|pool|piscine/i.test(message)?'budget':undefined;return criteriaText(state,lang,only);}
  const calculation=calculationReply(message,lang);if(calculation)return calculation;
  if(/garant|guarantee/i.test(message)&&/vend|sell|sale|prezzo|precio|price|giorni|d[ií]as|days/i.test(message))return t.guarantee;
@@ -270,7 +274,6 @@ return null;}
 
 // Exactly one sender; page-local structured state, not a shrinking list of facts.
 const state={criteria:{},history:[],lang:'en',busy:false};
-let transcript=[];
 const privacyCopy={
  en:['Messages are processed by this website and may be sent to an external AI service. Do not share identity documents, passwords or bank details. ','Privacy Policy'],
  es:['El sitio procesa tus mensajes y puede enviarlos a un servicio externo de IA. No compartas documentos de identidad, contraseñas ni datos bancarios. ','Política de privacidad'],
@@ -283,10 +286,7 @@ function privacyNotice(lang='en'){
  let notice=form.parentNode.querySelector('.tino-data-notice');
  if(!notice){notice=document.createElement('p');notice.className='tino-data-notice notranslate';notice.setAttribute('translate','no');notice.style.cssText='margin:8px 12px;font-size:12px;line-height:1.5;color:#435b6c';form.before(notice);}
  const text=privacyCopy[lang]||privacyCopy.en,link=document.createElement('a');link.href='/privacy#ask-tino-privacy';link.textContent=text[1];link.style.cssText='color:#153e59;text-decoration:underline';
- const compact=typeof transcript!=='undefined' && transcript.some(m=>m.role==='user');
- notice.style.cssText=compact?'margin:2px 12px;font-size:11px;line-height:1.3;text-align:center;color:#435b6c':'margin:8px 12px;font-size:12px;line-height:1.5;color:#435b6c';
- notice.replaceChildren(document.createTextNode(compact?'':text[0]),link);
- const chooser=document.querySelector?.('#tinoPanel .tino-help-chooser');if(chooser){chooser.style.setProperty('display',compact?'none':'','important');if(compact)chooser.removeAttribute('open');}
+ notice.replaceChildren(document.createTextNode(text[0]),link);
 }
 function selectedLanguage(){
  const supported=['en','es','it','pt','fr'];
@@ -327,22 +327,6 @@ function renderReply(bubble,text,lang){
   [CONTACT.tel,'mailto:'+CONTACT.email,CONTACT.form].forEach((href,i)=>{const a=document.createElement('a');a.href=href;a.textContent=names[i+4];a.style.cssText='display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid #c6a164;border-radius:10px;color:#102f43;background:white;text-decoration:none;font-weight:700;font-size:14px';actions.append(a);});bubble.append(actions);
  }
 }
-const transcriptKey='fc-ask-tino-session-v1';
-
-function persistTranscript(){try{sessionStorage.setItem(transcriptKey,JSON.stringify({messages:transcript,criteria:state.criteria,history:state.history}));}catch{}}
-function rememberMessage(role,content,lang){if(sensitiveInput(content))return;transcript.push({role,content,lang});persistTranscript();privacyNotice(lang);}
-function restoreTranscript(){
- const messages=document.getElementById('tinoMessages');if(!messages||messages.fcRestored)return;
- messages.fcRestored='1';
- try{const saved=JSON.parse(sessionStorage.getItem(transcriptKey)||'null');if(saved&&Array.isArray(saved.messages)){transcript=saved.messages.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&!sensitiveInput(m.content));state.criteria=cleanCriteria(saved.criteria||{});state.history=Array.isArray(saved.history)?saved.history.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.content==='string'&&!sensitiveInput(m.content)).slice(-8):[];}}catch{}
- for(const m of transcript){const b=document.createElement('div');b.className='tino-bubble notranslate';b.setAttribute('translate','no');if(m.role==='user'){b.textContent=m.content;b.style.background='#e8f3f0';}else renderReply(b,m.content,m.lang);messages.append(b);}
- if(transcript.length)messages.scrollTop=messages.scrollHeight;privacyNotice(selectedLanguage());
- const panel=document.getElementById('tinoPanel');if(!panel)return;
- const reset=document.createElement('button');reset.type='button';reset.className='notranslate';reset.setAttribute('translate','no');reset.style.cssText='align-self:center;background:none;border:0;text-decoration:underline;font-size:12px;cursor:pointer;color:inherit';
- const update=()=>{reset.textContent=({en:'New conversation',es:'Nueva conversación',it:'Nuova conversazione',pt:'Nova conversa',fr:'Nouvelle conversation'})[selectedLanguage()];};update();document.addEventListener('change',update);window.addEventListener('siteLanguageChanged',update);
- reset.addEventListener('click',()=>{if(state.busy)return;transcript=[];state.history=[];state.criteria={};try{sessionStorage.removeItem(transcriptKey);}catch{}while(messages.children.length>1)messages.lastElementChild.remove();privacyNotice(selectedLanguage());});messages.after(reset);
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreTranscript,{once:true});else restoreTranscript();
 async function submit(event){
  event.preventDefault();
  const input=document.getElementById('tinoText'),messages=document.getElementById('tinoMessages');
@@ -353,15 +337,15 @@ async function submit(event){
   const warning=document.createElement('div');warning.className='tino-bubble';warning.textContent=sensitiveReply(state.lang);messages.append(warning);warning.scrollIntoView({behavior:'smooth',block:'end'});return;
  }
  state.busy=true;state.lang=selectedLanguage();privacyNotice(state.lang);state.criteria=updateCriteria(state.criteria,message);
- const history=state.history.slice(-8);state.history.push({role:'user',content:message.slice(0,600)});state.history=state.history.slice(-8);
- const user=document.createElement('div');user.className='tino-bubble notranslate';user.setAttribute('translate','no');user.textContent=message;user.style.background='#e8f3f0';messages.append(user);input.value='';rememberMessage('user',message,state.lang);
+ const history=state.history.slice(-4);state.history.push({role:'user',content:message.slice(0,600)});state.history=state.history.slice(-4);
+ const user=document.createElement('div');user.className='tino-bubble';user.textContent=message;user.style.background='#e8f3f0';messages.append(user);input.value='';
  const reply=document.createElement('div');reply.className='tino-bubble';reply.textContent=({es:'Estoy preparando tu respuesta y, si hace falta, consultando fuentes oficiales…',en:'Preparing your answer and consulting official sources if needed…',it:'Sto preparando la risposta e, se necessario, consultando fonti ufficiali…',pt:'Estou preparando a resposta e, se necessário, consultando fontes oficiais…',fr:'Je prépare votre réponse et, si nécessaire, je consulte des sources officielles…'}[state.lang]||'…');messages.append(reply);reply.scrollIntoView({behavior:'smooth',block:'end'});
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),28000);
  try{
   if(location.protocol==='file:'){const local=localPreviewReply(message,state.lang);const notice=({en:'Local preview — AI connection is not available here.',es:'Vista previa local: la conexión con la IA no está disponible aquí.',it:'Anteprima locale: connessione AI non disponibile.',pt:'Prévia local: conexão com IA indisponível.',fr:'Aperçu local : connexion IA indisponible.'})[state.lang];renderReply(reply,local?local+'\n\n'+notice:notice,state.lang);return;}
   const response=await fetch('/api/ask-tino',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({message,criteria:state.criteria,history,language:state.lang})});
   const result=await response.json();if(!response.ok||typeof result.reply!=='string')throw Error('Request failed');
-  state.criteria=cleanCriteria(result.criteria||state.criteria);state.history.push({role:'assistant',content:result.reply.slice(0,1800)});state.history=state.history.slice(-8);renderReply(reply,result.reply,state.lang);rememberMessage('assistant',result.reply,state.lang);
+  state.criteria=cleanCriteria(result.criteria||state.criteria);renderReply(reply,result.reply,state.lang);
  }catch{renderReply(reply,copy(state.lang).error+CONTACT.form,state.lang);}
  finally{clearTimeout(timer);state.busy=false;reply.scrollIntoView({behavior:'smooth',block:'end'});}
 }
@@ -375,7 +359,7 @@ window.toggleTino=function(){
  const open=panel.classList.toggle('open'),launcher=document.querySelector('.tino-launcher');
  for(const [key,value] of Object.entries({display:open?'flex':'none',visibility:open?'visible':'hidden',opacity:open?'1':'0','pointer-events':open?'auto':'none'}))panel.style.setProperty(key,value,'important');panel.setAttribute('aria-hidden',String(!open));
  launcher?.setAttribute('aria-expanded',String(open));
- if(open){restoreTranscript();document.getElementById('tinoText')?.focus();}else launcher?.focus();
+ if(open)document.getElementById('tinoText')?.focus();else launcher?.focus();
 };
 
 

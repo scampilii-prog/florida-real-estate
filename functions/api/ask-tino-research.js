@@ -20,11 +20,11 @@ const texts={
 export function selectSources(q){
  const keys=[];const add=(...a)=>keys.push(...a);
  if(/firpta/i.test(q))add('firpta');
- if(/flood|inund|alluv|fema/i.test(q))add('flood');
- if(/fair housing|discrimin/i.test(q))add('fair');
- if(/ethic|ética|etica|etico|etico/i.test(q))add('ethics');
- if(/property tax|impuest|impost|tribut/i.test(q))add('tax');
- if(/city hall|ayuntamiento|municip|comune|prefeitura|\b(?:permits?|permitting|permisos?|permess[oi])\b|zon|county|condado|contea|govern/i.test(q)){
+ if(/flood|inund|inond|alluv|fema/i.test(q))add('flood');
+ if(/fair housing|discrimin|logement equitable/i.test(q))add('fair');
+ if(/ethic|ética|etica|etico|ethique|éthique/i.test(q))add('ethics');
+ if(/property tax|impuest|impost|tribut|taxe fonci/i.test(q))add('tax');
+ if(/city hall|ayuntamiento|municip|comune|prefeitura|\b(?:permits?|permitting|permisos?|permess[oi])\b|\b(?:zoning|zonificaci[oó]n|zonizzazione|zoneamento|zonage)\b|county|condado|contea|govern/i.test(q)){
  if(/rotonda|cape haze|port charlotte|placida/i.test(q))add('charlotte');
  if(/englewood/i.test(q)){if(/charlotte/i.test(q))add('charlotte');else if(/sarasota/i.test(q))add('sarasota');else add('charlotte','sarasota');}
  if(/boca grande|gasparilla/i.test(q))add('lee','charlotte');
