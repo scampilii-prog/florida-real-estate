@@ -44,7 +44,7 @@ export function policyReply(q,state,lang='en'){
  pt:'Uma inspeção avalia as condições físicas do imóvel e identifica possíveis defeitos. Uma avaliação estima o valor de mercado, geralmente para o credor hipotecário. A avaliação não substitui a inspeção.',
  fr:'Une inspection évalue l’état physique du logement et relève les défauts éventuels. Une estimation immobilière évalue sa valeur marchande, souvent pour le prêteur. Elle ne remplace pas une inspection.'
  })[lang];
- const compared=compareCommunitiesReply(s,lang);if(compared)return compared;
+ const compared=compareCommunitiesReply(s,lang,state);if(compared)return compared;
  const directory=siteDirectoryReply(q,lang);if(directory)return directory;
  // General CMA/appraisal education may proceed; actual valuations remain a professional handoff.
  if(/(?:opinion.*precio.*tasacion|price opinion.*appraisal|opinione.*prezzo.*perizia|opiniao.*preco.*avaliacao|avis.*prix.*evaluation)/.test(s))return null;
@@ -82,6 +82,7 @@ export function validateModelReply(reply,lang='en'){
 
 
 const COMMUNITY_FACTS=[
+ {id:'south-gulf-cove',match:/\bsouth gulf cove\b/,name:'South Gulf Cove',path:'',county:'Charlotte County',tags:['boating','utilities','deed'],en:'a residential community with a canal network; verify navigability and access for each property',es:'una comunidad residencial con canales; verifica la navegabilidad y el acceso de cada propiedad',it:'una comunità residenziale con canali; verifica navigabilità e accesso per ogni immobile',pt:'uma comunidade residencial com canais; verifique a navegabilidade e o acesso de cada imóvel',fr:'une communauté résidentielle avec des canaux ; vérifiez la navigabilité et les accès de chaque bien'},
  {id:'rotonda',match:/\brotonda west\b/,name:'Rotonda West',path:'rotonda-west',county:'Charlotte County',tags:['golf','deed'],
   en:'a planned, deed-restricted residential community centered around golf courses (not fully gated with guards at every entrance)',
   es:'una comunidad residencial planificada con restricciones de escritura (deed-restricted) y campos de golf (no es completamente gated ni tiene guardia en todas las entradas)',
@@ -155,11 +156,11 @@ const COMMUNITY_FACTS=[
   pt:'uma grande cidade residencial no interior com expansão recente e diferentes esquemas de serviços',
   fr:'une grande ville résidentielle intérieure en croissance récente avec des réseaux variés'}
 ];
-function compareCommunitiesReply(s,lang){
+function compareCommunitiesReply(s,lang,state){
  if(!/(?:diferenc|difference|differenz|compar|confronta|\bvs\.?\b|versus|entre |between |tra |fra )/.test(s))return null;
  // Avoid overriding specific MLS/new-construction/listing navigation queries.
  if(/\b(?:stellar|mls|showingnew|new construction|nueva construccion|listings?|listados?|annonces?|annunci)\b/.test(s))return null;
- const hits=COMMUNITY_FACTS.filter(c=>c.match.test(s)).slice(0,3);
+ const hits=COMMUNITY_FACTS.filter(c=>c.match.test(s));
  if(hits.length<2)return null;
  const l=['en','es','it','pt','fr'].includes(lang)?lang:'en';
  const [a,b]=hits;
@@ -172,7 +173,7 @@ function compareCommunitiesReply(s,lang){
   pt:sameCounty?`Tanto ${a.name} quanto ${b.name} ficam em ${a.county}, então a principal diferença está no estilo de comunidade e não no condado. ${a.name} é ${a.pt}, enquanto ${b.name} é ${b.pt}.`:`${a.name} (${a.county}) e ${b.name} (${b.county}) diferem tanto em jurisdição quanto em perfil. ${a.name} é ${a.pt}, enquanto ${b.name} é ${b.pt}.`,
   fr:sameCounty?`${a.name} et ${b.name} se trouvent toutes deux dans ${a.county} : la principale différence tient donc au cadre de vie plutôt qu’au comté. ${a.name} est ${a.fr}, tandis que ${b.name} est ${b.fr}.`:`${a.name} (${a.county}) et ${b.name} (${b.county}) diffèrent à la fois par leur juridiction et leur caractère. ${a.name} est ${a.fr}, tandis que ${b.name} est ${b.fr}.`
  }[l];
- const third=hits[2]?`\n${hits[2].name} (${hits[2].county}): ${hits[2][l]}.`:'';
+ const third=hits.slice(2).map(c=>`\n${c.name} (${c.county}): ${c[l]}.`).join('');
  const checks=[];
  if(tags.has('dual-county'))checks.push({en:'confirm the exact parcel county before checking permits or tax authorities',es:'confirma el condado exacto de la parcela antes de revisar permisos o impuestos',it:'conferma la contea esatta della particella prima di verificare permessi o imposte',pt:'confirme o condado exato do imóvel antes de checar licenças ou impostos',fr:'vérifiez le comté exact de la parcelle pour les permis et impôts'}[l]);
  if(tags.has('boating'))checks.push({en:'bridge clearance and seawall responsibility on canal lots',es:'altura de puentes y responsabilidad del seawall en lotes con canal',it:'altezza dei ponti e responsabilità del seawall sui lotti con canale',pt:'altura de pontes e responsabilidade pelo seawall em lotes com canal',fr:'le tirant d’air des ponts et l’entretien du seawall sur canal'}[l]);
@@ -182,7 +183,8 @@ function compareCommunitiesReply(s,lang){
  const checkIntro={en:'Key comparisons to verify by address: ',es:'Qué contrastar por dirección: ',it:'Aspetti da confrontare per indirizzo: ',pt:'Pontos para comparar por endereço: ',fr:'Points à comparer par adresse : '}[l];
  const note={en:'Prices and live availability must be checked on current listings or with Sabatino.',es:'Precios y disponibilidad deben confirmarse en listados vigentes o con Sabatino.',it:'Prezzi e disponibilità vanno confermati sugli annunci attuali o con Sabatino.',pt:'Preços e disponibilidade devem ser confirmados em anúncios atuais ou com Sabatino.',fr:'Prix et disponibilités doivent être vérifiés sur les annonces actuelles ou avec Sabatino.'}[l];
  const links=hits.filter(c=>c.path).map(c=>SITE_BASE+c.path);
- return opening+third+'\n\n'+checkIntro+checks.join('; ')+'. '+note+(links.length?'\n\n'+links.join('\n'):'');
+ const requested=criteriaText(state,l);
+ return (requested?requested+'\n\n':'')+opening+third+'\n\n'+checkIntro+checks.join('; ')+'. '+note+(links.length?'\n\n'+links.join('\n'):'');
 }
 // Directory links are taken from the public Florida Costiera search pages.
 // This provides navigation, not a claim of live MLS access or available inventory.
