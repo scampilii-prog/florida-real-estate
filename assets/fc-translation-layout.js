@@ -360,7 +360,7 @@
   var spans=container.querySelectorAll('span.fc-nt-place[data-fc-sp-b="1"],span.fc-nt-place[data-fc-sp-a="1"],span.fc-nt-place[data-fc-punct-a]');
   for(var i=0;i<spans.length;i++){
    var sp=spans[i];
-   if(!sp.parentNode)continue;
+   if(!sp.parentNode||sp.closest('#tinoMessages'))continue;
    if(sp.getAttribute('data-fc-sp-b')==='1'){
     var prev=findNeighbor(sp,'previousSibling');
     if(prev){
@@ -387,6 +387,8 @@
 
  function protectSubtree(container){
   if(!container||protectBusy)return;
+   var el=container.nodeType===3?container.parentElement:container;
+   if(el&&el.closest&&el.closest('#tinoMessages'))return;
   protectBusy=true;
   if(protectObserver)protectObserver.disconnect();
   try{
