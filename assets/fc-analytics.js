@@ -18,8 +18,8 @@
    title:'Your privacy & cookie preferences',
    body:'We use essential storage and optional analytics. You choose what to allow.',
    privacyLink:'Privacy Policy',
-   acceptAll:'Accept All',
-   rejectOptional:'Reject Optional',
+   acceptAll:'Allow analytics',
+   rejectOptional:'No thanks',
    preferences:'Preferences',
    save:'Save Preferences',
    cancel:'Cancel',
@@ -50,8 +50,8 @@
    title:'Tu privacidad y preferencias de cookies',
    body:'Usamos almacenamiento esencial y analítica opcional. Tú decides qué permitir.',
    privacyLink:'Política de privacidad',
-   acceptAll:'Aceptar todo',
-   rejectOptional:'Rechazar opcionales',
+   acceptAll:'Permitir estadísticas',
+   rejectOptional:'No, gracias',
    preferences:'Preferencias',
    save:'Guardar preferencias',
    cancel:'Cancelar',
@@ -82,8 +82,8 @@
    title:'La tua privacy e le preferenze sui cookie',
    body:'Usiamo l’archiviazione essenziale e statistiche facoltative. Decidi tu cosa consentire.',
    privacyLink:'Informativa sulla privacy',
-   acceptAll:'Accetta tutto',
-   rejectOptional:'Rifiuta opzionali',
+   acceptAll:'Consenti statistiche',
+   rejectOptional:'No, grazie',
    preferences:'Preferenze',
    save:'Salva preferenze',
    cancel:'Annulla',
@@ -114,8 +114,8 @@
    title:'Sua privacidade e preferências de cookies',
    body:'Usamos armazenamento essencial e análise opcional. Você decide o que permitir.',
    privacyLink:'Política de Privacidade',
-   acceptAll:'Aceitar tudo',
-   rejectOptional:'Rejeitar opcionais',
+   acceptAll:'Permitir estatísticas',
+   rejectOptional:'Não, obrigado',
    preferences:'Preferências',
    save:'Salvar preferências',
    cancel:'Cancelar',
@@ -146,8 +146,8 @@
    title:'Votre confidentialité et vos cookies',
    body:'Nous utilisons un stockage essentiel et des statistiques facultatives. Vous choisissez.',
    privacyLink:'Politique de confidentialité',
-   acceptAll:'Tout accepter',
-   rejectOptional:'Refuser les optionnels',
+   acceptAll:'Autoriser les statistiques',
+   rejectOptional:'Non merci',
    preferences:'Préférences',
    save:'Enregistrer les préférences',
    cancel:'Annuler',
@@ -417,9 +417,9 @@
   if(!ui.box)buildUI();
   syncToggles();
   updateTexts();
-  setPrefsVisibility(!!expandPrefs);
+  setPrefsVisibility(false);
   ui.box.hidden=false;
-  ui.closeBtn.hidden=!state;
+  ui.closeBtn.hidden=false;
   const focusTarget=expandPrefs?ui.anaInput:ui.acceptBtn;
   setTimeout(()=>{try{focusTarget&&focusTarget.focus();}catch{}},20);
  }
@@ -442,7 +442,7 @@
   const head=document.createElement('div');head.className='fc-cp-head';
   const title=document.createElement('strong');title.className='fc-cp-title';
   const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.className='fc-cp-close';closeBtn.textContent='×';
-  closeBtn.hidden=!state;
+  closeBtn.hidden=false;
   head.append(title,closeBtn);
 
   const body=document.createElement('p');body.className='fc-cp-body';
@@ -503,7 +503,7 @@
   const prefsBtn=document.createElement('button');prefsBtn.type='button';prefsBtn.className='fc-cp-prefs-btn';prefsBtn.setAttribute('aria-expanded','false');
   const rejectBtn=document.createElement('button');rejectBtn.type='button';rejectBtn.className='fc-cp-secondary';
   const acceptBtn=document.createElement('button');acceptBtn.type='button';acceptBtn.className='fc-cp-primary';
-  actions.append(prefsBtn,rejectBtn,acceptBtn);
+  actions.append(rejectBtn,acceptBtn);
 
   // Preferences Actions
   const prefActions=document.createElement('div');prefActions.className='fc-cp-actions';prefActions.hidden=true;
@@ -525,16 +525,16 @@
   });
 
   acceptBtn.addEventListener('click',()=>{applyConsent({analytics:true,translation:true,source:'accept-all'});closePanel();});
-  rejectBtn.addEventListener('click',()=>{applyConsent({analytics:false,translation:false,source:'reject-optional'});closePanel();});
+  rejectBtn.addEventListener('click',()=>{applyConsent({analytics:false,translation:true,source:'reject-optional'});closePanel();});
   prefsBtn.addEventListener('click',()=>setPrefsVisibility(true));
   cancelBtn.addEventListener('click',()=>{if(state)closePanel();else setPrefsVisibility(false);});
   saveBtn.addEventListener('click',()=>{applyConsent({analytics:anaInput.checked,translation:trInput.checked,source:'preferences'});closePanel();});
   closeBtn.addEventListener('click',closePanel);
-  box.addEventListener('keydown',e=>{if(e.key==='Escape'&&state)closePanel();});
+  box.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
 
   syncToggles();
   updateTexts();
-  box.hidden=!!state;
+  box.hidden=true;
  }
 
  function init(){
