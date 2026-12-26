@@ -9,6 +9,7 @@ on:
       - 'assets/**'
       - 'functions/**'
       - '.github/workflows/florida-costiera-qa.yml'
+      - '.github/workflows/browser-layout.yml'
   workflow_dispatch:
 permissions:
   contents: read
