@@ -213,3 +213,13 @@ assert.equal(modelHeading.textContent,'Why buyers love Rotonda West');
 onCommunityChange({target:{id:'oc-lang-static',value:'es'}});
 assert.equal(modelHeading.textContent,'Por qué les gusta Rotonda West a los compradores');
 console.log('Community headings: capture-phase switching confirmed, including English to Spanish.');
+
+// Three distinct, approved chapter palettes; retain the original frame geometry.
+const chaptersCSS=read('assets/community-block-headings.css');
+for(const [selector,color] of [['#fc-community-lifestyle.fc-distinct-sections .fc-block-heading:has(> .fc-block-number)','#E7DED0'],['#fc-community-qa.fc-distinct-sections .fc-block-heading','#D6E5E2'],['#fc-community-qa-more .fc-block-heading','#E4DFED']]){
+ const start=chaptersCSS.indexOf(selector);
+ assert(start>=0,'Missing chapter selector '+selector);
+ const rule=chaptersCSS.slice(start,chaptersCSS.indexOf('}',start));
+ assert(rule.includes('background:'+color),'Unexpected chapter color '+selector);
+}
+console.log('Chapter palette: 01 champagne, 02 sage, 03 muted lavender.');
