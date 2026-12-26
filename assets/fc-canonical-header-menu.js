@@ -26,6 +26,8 @@
   // Google Translate integration there without installing a second widget.
   if(!menu||!select||!label)return;
   menu.classList.add('notranslate');menu.setAttribute('translate','no');
+  // Restore the selected language before rendering labels, even on native-dictionary pages.
+  try{var preferred=localStorage.getItem('sc_site_language')||localStorage.getItem('siteLanguage');if(names[preferred])select.value=preferred;}catch(e){}
   // Keep the public menu and native translation source in sync even when a cached
   // or server-rendered header has only the previous four languages.
   var languageList=menu.querySelector('.fc-header-language-menu');
@@ -84,6 +86,7 @@
   }
   function refresh(){
    var language=names[select.value]?select.value:'en';label.textContent=names[language];
+   try{localStorage.setItem('sc_site_language',language);localStorage.setItem('siteLanguage',language);}catch(e){}
    var contactLabels={en:['Let’s Talk','Tell Tino about your plans'],es:['Hablemos','Cuéntale a Tino tus planes'],it:['Parliamone','Racconta a Tino i tuoi progetti'],pt:['Vamos falar','Conte a Tino os seus planos'],fr:['Parlons-en','Parlez à Tino de vos projets']};
    header.querySelectorAll('.fc-header-contact').forEach(function(a){
     var words=contactLabels[language],span=a.querySelector('span');
@@ -98,6 +101,7 @@
   document.addEventListener('click',function(event){if(!menu.contains(event.target))menu.open=false});
   menu.addEventListener('keydown',function(event){if(event.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}});
   refresh();
+  header.classList.add('fc-language-ready');
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
