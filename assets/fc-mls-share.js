@@ -124,6 +124,9 @@
       @media(max-width:520px){body .fc-mls-copy{font-size:10px!important;padding:6px 7px!important}}
       html body .fc-mls-link-group>.fc-mls-copy{min-height:44px;padding:9px 12px!important;font-size:13px!important;white-space:normal;text-align:center}
       html body .fc-mls-hero-actions{gap:10px}
+      /* Direct photo-hero action rows need breathing room; nested rows already carry their own margins. */
+      html body :is(.hero,.community-hero,.area-hero)>.fc-mls-hero-actions{margin-block-start:clamp(20px,2.1vw,28px)!important;justify-content:flex-start}
+      @media(max-width:520px){html body :is(.hero,.community-hero,.area-hero)>.fc-mls-hero-actions{margin-block-start:20px!important}}
       html body .fc-mls-hero-actions>a,html body .fc-mls-hero-actions>.fc-mls-copy,html body .area-actions>a.secondary{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;min-height:49px;padding:12px 18px!important;font-size:13px!important;line-height:1.3!important;font-weight:700!important;border-radius:6px!important;text-align:center}
       html body .fc-dark-photo-hero .fc-mls-hero-actions>.fc-mls-copy,html body .area-actions .fc-mls-copy{background:rgba(16,43,67,.45)!important;color:#fff!important;border:1px solid #e5c895!important}
       html body .fc-dark-photo-hero .fc-mls-hero-actions>.fc-mls-copy:hover,html body .area-actions .fc-mls-copy:hover{background:#102b43!important;color:#fff!important}
