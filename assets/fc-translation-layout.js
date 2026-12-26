@@ -438,8 +438,91 @@
   protectBatch(list.length>60?[document.body]:list);
  }
 
+ /* Stable local translations for the community hero and chapter headings.
+    Translate the original title once per language, not with a second engine.
+    Keys are deliberately restricted to the approved community templates. */
+ var COMMUNITY_NAMES=[
+  'Boca Grande','Boca Grande & Gasparilla Island','Cape Haze & Placida',
+  'Englewood & Manasota Key','Nokomis & Casey Key','Port Charlotte',
+  'Punta Gorda Isles','Rotonda West','Sarasota','Siesta Key & Longboat Key',
+  'Venice','Venice & Venice Island','Wellen Park'
+ ];
+ var COMMUNITY_TEMPLATES=[
+  ['Why buyers love {name}','Por qué les gusta {name} a los compradores','Perché gli acquirenti amano {name}','Por que os compradores adoram {name}','Pourquoi les acheteurs aiment {name}'],
+  ['Questions buyers ask about {name}','Preguntas de los compradores sobre {name}','Domande degli acquirenti su {name}','Perguntas dos compradores sobre {name}','Questions des acheteurs sur {name}'],
+  ['What to know about {name}','Lo que debes saber sobre {name}','Cosa sapere su {name}','O que saber sobre {name}','Ce qu’il faut savoir sur {name}'],
+  ['{name}, Florida','{name}, Florida','{name}, Florida','{name}, Flórida','{name}, Floride'],
+  ['{name}, Florida Homes for Sale','Casas en venta en {name}, Florida','Case in vendita a {name}, Florida','Casas à venda em {name}, Flórida','Maisons à vendre à {name}, Floride'],
+  ['{name}, Florida Real Estate & Homes for Sale','Bienes raíces y casas en venta en {name}, Florida','Immobili e case in vendita a {name}, Florida','Imóveis e casas à venda em {name}, Flórida','Immobilier et maisons à vendre à {name}, Floride'],
+  ['{name}, Florida Real Estate','Bienes raíces en {name}, Florida','Immobili a {name}, Florida','Imóveis em {name}, Flórida','Immobilier à {name}, Floride'],
+  ['{name} Homes for Sale','Casas en venta en {name}','Case in vendita a {name}','Casas à venda em {name}','Maisons à vendre à {name}'],
+  ['{name} Waterfront Homes for Sale','Casas frente al agua en venta en {name}','Case sul lungomare in vendita a {name}','Casas à beira d’água à venda em {name}','Maisons au bord de l’eau à vendre à {name}'],
+  ['Discover {name}','Descubre {name}','Scopri {name}','Descubra {name}','Découvrir {name}'],
+  ['Find Your Property in {name}','Encuentra tu propiedad en {name}','Trova il tuo immobile a {name}','Encontre seu imóvel em {name}','Trouvez votre bien à {name}'],
+  ['Life in {name}','La vida en {name}','Vivere a {name}','A vida em {name}','La vie à {name}'],
+  ['Living in {name}: questions buyers ask','Vivir en {name}: preguntas de los compradores','Vivere a {name}: domande degli acquirenti','Viver em {name}: perguntas dos compradores','Vivre à {name} : questions des acheteurs']
+ ];
+ var COMMUNITY_FIXED=[
+  ['More questions worth asking','Más preguntas que conviene hacer','Altre domande da porre','Mais perguntas que vale a pena fazer','Autres questions à poser'],
+  ['EXPLORE MORE · LOCAL INSIGHTS','EXPLORA MÁS · INFORMACIÓN LOCAL','SCOPRI DI PIÙ · INFORMAZIONI LOCALI','EXPLORE MAIS · INFORMAÇÕES LOCAIS','DÉCOUVREZ DAVANTAGE · INFORMATIONS LOCALES'],
+  ['More questions buyers ask','Más preguntas de los compradores','Altre domande degli acquirenti','Mais perguntas dos compradores','Autres questions des acheteurs'],
+  ['Local directory: schools, healthcare, shopping & recreation','Directorio local: escuelas, salud, compras y recreación','Guida locale: scuole, sanità, acquisti e tempo libero','Guia local: escolas, saúde, compras e lazer','Annuaire local : écoles, santé, commerces et loisirs'],
+  ['What to know before buying','Lo que debes saber antes de comprar','Cosa sapere prima di acquistare','O que saber antes de comprar','Ce qu’il faut savoir avant d’acheter'],
+  ['Official property research','Consulta de registros oficiales de propiedades','Consultazione dei registri immobiliari ufficiali','Consulta a registros oficiais de imóveis','Consultation des registres immobiliers officiels'],
+  ['Frequently asked questions','Preguntas frecuentes','Domande frequenti','Perguntas frequentes','Questions fréquentes'],
+  ['Neighborhoods, activities and moving essentials','Vecindarios, actividades y aspectos esenciales de la mudanza','Quartieri, attività e informazioni per trasferirsi','Bairros, atividades e informações para a mudança','Quartiers, activités et informations pour s’installer'],
+  ['DISCOVER THE LIFESTYLE','DESCUBRE EL ESTILO DE VIDA','SCOPRI LO STILE DI VITA','DESCUBRA O ESTILO DE VIDA','DÉCOUVREZ LE STYLE DE VIE'],
+  ['LOCAL BUYER Q&A','PREGUNTAS DE LOS COMPRADORES','DOMANDE DEGLI ACQUIRENTI','PERGUNTAS DOS COMPRADORES','QUESTIONS DES ACHETEURS'],
+  ['MORE LOCAL INSIGHTS','MÁS INFORMACIÓN LOCAL','ALTRE INFORMAZIONI LOCALI','MAIS INFORMAÇÕES LOCAIS','AUTRES INFORMATIONS LOCALES'],
+  ['LOCAL DIRECTORY · PLACES & RESOURCES','DIRECTORIO LOCAL · LUGARES Y RECURSOS','GUIDA LOCALE · LUOGHI E RISORSE','GUIA LOCAL · LUGARES E RECURSOS','ANNUAIRE LOCAL · LIEUX ET RESSOURCES'],
+  ['LOCAL DIRECTORY · NAMES & RESOURCES','DIRECTORIO LOCAL · NOMBRES Y RECURSOS','GUIDA LOCALE · NOMI E RISORSE','GUIA LOCAL · NOMES E RECURSOS','ANNUAIRE LOCAL · NOMS ET RESSOURCES'],
+  ['FLORIDA COSTIERA · COMMUNITY ESSENTIALS','FLORIDA COSTIERA · LO ESENCIAL DE LA COMUNIDAD','FLORIDA COSTIERA · INFORMAZIONI ESSENZIALI','FLORIDA COSTIERA · INFORMAÇÕES ESSENCIAIS','FLORIDA COSTIERA · L’ESSENTIEL DE LA COMMUNAUTÉ'],
+  ['SARASOTA · LOCAL BUYER Q&A','SARASOTA · PREGUNTAS DE LOS COMPRADORES','SARASOTA · DOMANDE DEGLI ACQUIRENTI','SARASOTA · PERGUNTAS DOS COMPRADORES','SARASOTA · QUESTIONS DES ACHETEURS'],
+  ['EXPLORE MORE · SARASOTA','EXPLORA MÁS · SARASOTA','SCOPRI DI PIÙ · SARASOTA','EXPLORE MAIS · SARASOTA','DÉCOUVREZ DAVANTAGE · SARASOTA']
+ ];
+ var communityHeadings=new Map(),communityElements=[];
+ var communityLanguages=['en','es','it','pt','fr'];
+ COMMUNITY_FIXED.forEach(function(row){communityHeadings.set(row[0],row);});
+ COMMUNITY_NAMES.forEach(function(name){
+  COMMUNITY_TEMPLATES.forEach(function(template){
+   var row=template.map(function(word,index){
+    return word.replace('{name}',name.replace(/ & /g,[' & ',' y ',' e ',' e ',' et '][index]));
+   });
+   communityHeadings.set(row[0],row);
+  });
+ });
+ function preferredCommunityLanguage(){
+  try{var lang=localStorage.getItem('sc_site_language')||localStorage.getItem('siteLanguage');if(communityLanguages.indexOf(lang)>=0)return lang;}catch(e){}
+  return 'en';
+ }
+ function applyCommunityHeadings(lang){
+  var index=communityLanguages.indexOf(lang);
+  if(index<0)return;
+  communityElements.forEach(function(item){
+   var value=item.row[index];
+   if(item.el.textContent!==value)item.el.textContent=value;
+  });
+ }
+ function initCommunityHeadings(){
+  if(!document.querySelector||!document.querySelector('.fc-block-heading'))return;
+  document.querySelectorAll('h1:not([data-i18n]),.fc-block-heading h2,.fc-block-heading .fc-block-eyebrow').forEach(function(el){
+   var original=(el.textContent||'').trim().replace(/\s+/g,' ');
+   var row=communityHeadings.get(original);
+   if(!row)return;
+   el.classList.add('notranslate');
+   el.setAttribute('translate','no');
+   communityElements.push({el:el,row:row});
+  });
+  applyCommunityHeadings(preferredCommunityLanguage());
+  document.addEventListener('change',function(event){
+   var el=event.target;
+   if(el&&el.id==='oc-lang-static')applyCommunityHeadings(el.value);
+  },true);
+ }
+
  function startProtection(){
   if(!document.body||typeof document.createTreeWalker!=='function')return;
+  initCommunityHeadings();
   protectSubtree(document.body);
   if(typeof MutationObserver==='function'){
    protectObserver=new MutationObserver(function(mutations){

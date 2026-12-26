@@ -163,3 +163,53 @@ for(const [lang,expected] of Object.entries({en:'Discover Rotonda West',es:'Desc
  assert.equal(heading.writes,writes,'Native heading must not be rewritten for an unchanged language');
 }
 console.log('Native heading: five exact titles with no duplicate text write or automatic retranslation.');
+
+// All current community H1/chapter titles and chapter eyebrow labels have local translations.
+const communityStart=source.indexOf(' var COMMUNITY_NAMES=');
+const communityEnd=source.indexOf(' function startProtection(){',communityStart);
+const communityContext=vm.createContext({});
+vm.runInContext(source.slice(communityStart,communityEnd),communityContext);
+const labels=vm.runInContext('communityHeadings',communityContext);
+const communityFiles=readdirSync(root).filter(p=>p.endsWith('.html')&&read(p).includes('class="fc-block-heading"'));
+const decode=s=>s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+let titles=0;
+for(const file of communityFiles){
+ const html=read(file);
+ const values=[];
+ for(const m of html.matchAll(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi)){
+  if(!/data-i18n=/.test(m[1]))values.push(decode(m[2]));
+ }
+ for(const m of html.matchAll(/<div class="fc-block-heading"[^>]*>([\s\S]*?)<\/h2>/g)){
+  const title=m[1].match(/<h2\b[^>]*>([\s\S]*)/);
+  const eyebrow=m[1].match(/<span class="fc-block-eyebrow"[^>]*>([\s\S]*?)<\/span>/);
+  if(title)values.push(decode(title[1]));
+  if(eyebrow)values.push(decode(eyebrow[1]));
+ }
+ for(const title of values){
+  const row=labels.get(title);
+  assert(row,file+' missing native heading: '+title);
+  assert.equal(row.length,5,title);
+  assert(row.every(v=>typeof v==='string'&&v.length>0),title);
+  titles++;
+ }
+}
+for(const name of ['Rotonda West','Port Charlotte','Punta Gorda Isles','Venice','Wellen Park','Boca Grande']){
+ for(const row of [labels.get('Why buyers love '+name),labels.get('Questions buyers ask about '+name)]){
+  assert(row.every(t=>t.includes(name)),'Official name changed: '+name);
+ }
+}
+console.log('Community headings:',titles,'title/eyebrow occurrences across',communityFiles.length,'pages; five native language values each.');
+let onCommunityChange;
+const modelHeading={textContent:'Why buyers love Rotonda West',attrs:{},classList:{add(name){modelHeading.attrs.class=name;}},setAttribute(k,v){this.attrs[k]=v;}};
+communityContext.document={querySelector(){return {};},querySelectorAll(){return [modelHeading];},addEventListener(type,fn,capture){assert.equal(type,'change');assert.equal(capture,true);onCommunityChange=fn;}};
+communityContext.localStorage={getItem(){return 'es';}};
+vm.runInContext('initCommunityHeadings()',communityContext);
+assert.equal(modelHeading.textContent,'Por qué les gusta Rotonda West a los compradores');
+assert.equal(modelHeading.attrs.translate,'no');
+onCommunityChange({target:{id:'oc-lang-static',value:'fr'}});
+assert.equal(modelHeading.textContent,'Pourquoi les acheteurs aiment Rotonda West');
+onCommunityChange({target:{id:'oc-lang-static',value:'en'}});
+assert.equal(modelHeading.textContent,'Why buyers love Rotonda West');
+onCommunityChange({target:{id:'oc-lang-static',value:'es'}});
+assert.equal(modelHeading.textContent,'Por qué les gusta Rotonda West a los compradores');
+console.log('Community headings: capture-phase switching confirmed, including English to Spanish.');
