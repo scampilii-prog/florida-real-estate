@@ -223,3 +223,7 @@ for(const [selector,color] of [['#fc-community-lifestyle.fc-distinct-sections .f
  assert(rule.includes('background:'+color),'Unexpected chapter color '+selector);
 }
 console.log('Chapter palette: 01 champagne, 02 sage, 03 muted lavender.');
+
+// Only the redundant divider immediately before the numbered buyer Q&A is hidden.
+assert(chaptersCSS.includes('.fc-new-visual-break:has(+ #fc-community-qa.fc-distinct-sections){display:none!important}'));
+console.log('Decorative separator: hidden only before community buyer Q&A.');

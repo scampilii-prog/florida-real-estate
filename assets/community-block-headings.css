@@ -1,4 +1,7 @@
 /* Clear chapter headings for the shared community guide layout. */
+/* The numbered, colored chapter headings already separate these sections. */
+html body .fc-new-visual-break:has(+ #fc-community-qa.fc-distinct-sections){display:none!important}
+
 html body section.fc-distinct-sections{
  --fc-heading-ink:#143249;--fc-heading-gold:#b58a49;
  border:1px solid #dbe2e5;border-top:1px solid #dbe2e5;
