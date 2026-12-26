@@ -1,12 +1,12 @@
 // Florida Gulf Coast multilingual site translations — English, Español, Italiano, Português, Français.
 const SITE_LANGUAGES = ["en", "es", "it", "pt", "fr"];
 function getSiteLanguage() {
-  try { const lang=localStorage.getItem("siteLanguage"); return SITE_LANGUAGES.includes(lang) ? lang : "en"; }
+  try { const lang=localStorage.getItem("sc_site_language")||localStorage.getItem("siteLanguage"); return SITE_LANGUAGES.includes(lang) ? lang : "en"; }
   catch (_) { return "en"; }
 }
 function setSiteLanguage(language) {
   if (!SITE_LANGUAGES.includes(language)) return;
-  try { localStorage.setItem("siteLanguage", language); } catch (_) {}
+  try { localStorage.setItem("siteLanguage", language); localStorage.setItem("sc_site_language", language); } catch (_) {}
   applySiteLanguage();
   window.dispatchEvent(new CustomEvent("siteLanguageChanged", { detail: { language } }));
 }
