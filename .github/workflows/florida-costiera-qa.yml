@@ -1,9 +1,10 @@
 name: Florida Costiera structural QA
 on:
   push:
-    branches: [main, fc-v2-clean-build]
+    branches: [main, fc-v2-clean-build, fc-translation-stability-review-20261226]
     paths:
       - '*.html'
+      - 'private-preview/**'
       - 'scripts/**'
       - 'assets/**'
       - 'functions/**'
