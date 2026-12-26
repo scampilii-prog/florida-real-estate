@@ -11,13 +11,14 @@ const source=read('assets/fc-translation-layout.js');
 function makeStyle(){
  const props=new Map(),priorities=new Map();
  return {
+  writes:0,
   top:'',
   marginTop:'',
   display:'',
   visibility:'',
   getPropertyValue(k){return props.has(k)?props.get(k):'';},
   getPropertyPriority(k){return priorities.has(k)?priorities.get(k):'';},
-  setProperty(k,v,prio=''){props.set(k,String(v));priorities.set(k,prio);if(k==='top')this.top=String(v);if(k==='margin-top')this.marginTop=String(v);if(k==='display')this.display=String(v);if(k==='visibility')this.visibility=String(v);}
+  setProperty(k,v,prio=''){this.writes++;props.set(k,String(v));priorities.set(k,prio);if(k==='top')this.top=String(v);if(k==='margin-top')this.marginTop=String(v);if(k==='display')this.display=String(v);if(k==='visibility')this.visibility=String(v);}
  };
 }
 let frames=[],queued=[],observer,injectedStyles=[],resizeObserved=[];
@@ -117,6 +118,14 @@ bar.height=56;observer();flush();assert.equal(rootStyle.getPropertyValue('--fc-t
 bar.height=0;observer();flush();assert.equal(rootStyle.getPropertyValue('--fc-translate-offset'),'0px');
 bar.height=39;bar.getBoundingClientRect=()=>({top:0,bottom:39,height:39,width:150});observer();flush();assert.equal(rootStyle.getPropertyValue('--fc-translate-offset'),'0px');
 
+// Updating an already hidden toolbar must be idempotent.
+const stableWrites=bar.style.writes+bodySkipWrapper.style.writes;
+for(let i=0;i<10;i++){observer();flush();}
+assert.equal(bar.style.writes+bodySkipWrapper.style.writes,stableWrites,'Repeated layout observations must not rewrite hidden frame styles');
+bar.style.setProperty('display','block');
+observer();flush();
+assert.equal(bar.style.getPropertyValue('display'),'none','Recover if translator makes the bar visible again');
+
 const css=read('assets/fc-canonical-header.css');
 assert(css.includes('inset:var(--fc-translate-offset) 0 auto'));
 assert(css.includes('height:calc(var(--fc-header-height) + var(--fc-translate-offset))'));
@@ -125,4 +134,12 @@ assert(css.includes('VIpgJd-ZVi9od-ORHb-OEVmcd'));
 for(const term of ['Rotonda West','Venice','Cape Haze','Punta Gorda Isles','North Port','Port Charlotte','Englewood','Punta Gorda','Stellar MLS','LoKation']){
  assert(source.includes(term),'Missing notranslate protection for '+term);
 }
+const termScript=source.slice(source.indexOf(' var TERMS='),source.indexOf(' var SKIP_TAGS='));
+const termRE=vm.runInNewContext(termScript+'\nPLACE_RE;');
+for(const name of ['Rotonda West','ROTONDA WEST','Port Charlotte','PUNTA GORDA ISLES','North Port','Venice']){
+ termRE.lastIndex=0;
+ assert.equal(termRE.exec('Visit '+name+' today')?.[2],name,'Preserve original capitalisation: '+name);
+}
+termRE.lastIndex=0;
+assert.equal(termRE.test('Veniceville'),false,'Do not protect partial words');
 console.log('Translation layout: all public controllers; global toolbar suppression, body reset, widget preservation, zero offset and notranslate terms verified.');

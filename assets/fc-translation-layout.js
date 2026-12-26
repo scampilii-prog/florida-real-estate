@@ -26,14 +26,23 @@
  }
  ensureHideStyle();
 
+ /* Avoid redundant inline writes: the root MutationObserver observes style changes.
+    Rewriting an already-hidden iframe can otherwise schedule another animation frame. */
+ function setImportant(style,key,value){
+  if(style.getPropertyValue(key)!==value||style.getPropertyPriority(key)!=='important'){
+   style.setProperty(key,value,'important');
+  }
+ }
  function hideFrame(el){
   if(!el||!el.style)return;
   if(el.closest&&el.closest('#google_translate_element'))return;
-  el.style.setProperty('display','none','important');
-  el.style.setProperty('visibility','hidden','important');
-  el.style.setProperty('height','0px','important');
-  el.style.setProperty('max-height','0px','important');
-  el.style.setProperty('border','0','important');
+  setImportant(el.style,'display','none');
+  setImportant(el.style,'visibility','hidden');
+  setImportant(el.style,'height','0px');
+  setImportant(el.style,'max-height','0px');
+  if(!/^0(?:px)?(?:\s|$)/.test(el.style.getPropertyValue('border'))||el.style.getPropertyPriority('border')!=='important'){
+   el.style.setProperty('border','0','important');
+  }
  }
 
  function schedule(){if(queued)return;queued=true;requestAnimationFrame(measure)}
@@ -100,7 +109,7 @@
  TERMS=TERMS.filter(function(t){var k=t.toLowerCase();if(seen[k])return false;seen[k]=1;return true;})
   .sort(function(a,b){return b.length-a.length;});
  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
- var PLACE_RE=new RegExp('(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])('+TERMS.map(esc).join('|')+')(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])','g');
+ var PLACE_RE=new RegExp('(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])('+TERMS.map(esc).join('|')+')(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])','gi');
  var SKIP_TAGS={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,NOSCRIPT:1,CODE:1,PRE:1,SVG:1,TITLE:1,HEAD:1,FONT:1};
  var WS_RE=/\s/;
  var TRAILING_PUNCT_RE=/^[.,;:!?]/;
@@ -390,53 +399,43 @@
   }
  }
 
- function protectSubtree(container){
-  if(!container||protectBusy)return;
-   var el=container.nodeType===3?container.parentElement:container;
-   if(el&&el.closest&&el.closest('#tinoMessages'))return;
+ function protectBatch(containers){
+  if(protectBusy||!document.body)return;
   protectBusy=true;
   if(protectObserver)protectObserver.disconnect();
   try{
-   var nodes=[];
-   if(container.nodeType===3){
-    if(!shouldSkipNode(container))nodes.push(container);
-   }else if(container.nodeType===1||container.nodeType===9){
-    var target=container.nodeType===9?container.body:container;
-    if(target){
+   var nodes=new Set();
+   containers.forEach(function(container){
+    if(!container)return;
+    var el=container.nodeType===3?container.parentElement:container;
+    if(el&&el.closest&&el.closest('#tinoMessages'))return;
+    if(container.nodeType===3){
+     if(!shouldSkipNode(container))nodes.add(container);
+    }else if(container.nodeType===1||container.nodeType===9){
+     var target=container.nodeType===9?container.body:container;
+     if(!target)return;
      var walker=document.createTreeWalker(target,4,{
       acceptNode:function(n){return shouldSkipNode(n)?2:1;}
      });
      var cur;
-     while((cur=walker.nextNode()))nodes.push(cur);
+     while((cur=walker.nextNode()))nodes.add(cur);
     }
-   }
-   for(var i=0;i<nodes.length;i++)wrapTextNode(nodes[i]);
+   });
+   nodes.forEach(function(node){if(!shouldSkipNode(node))wrapTextNode(node);});
    repairSpaces(document.body);
   }finally{
    protectBusy=false;
-   if(protectObserver&&document.body){
-    protectObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-   }
+   if(protectObserver)protectObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
   }
  }
+ function protectSubtree(container){protectBatch([container]);}
 
  var pendingNodes=[];
  function flushProtect(){
   protectQueued=false;
   var list=pendingNodes.splice(0,pendingNodes.length);
-  if(!list.length){
-   if(!protectBusy&&document.body){
-    protectBusy=true;
-    if(protectObserver)protectObserver.disconnect();
-    try{repairSpaces(document.body);}finally{
-     protectBusy=false;
-     if(protectObserver)protectObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-    }
-   }
-   return;
-  }
-  if(list.length>60){protectSubtree(document.body);return;}
-  for(var i=0;i<list.length;i++)protectSubtree(list[i]);
+  // A single spacing pass per frame, even when translation rewrites many nodes.
+  protectBatch(list.length>60?[document.body]:list);
  }
 
  function startProtection(){
@@ -477,5 +476,6 @@
 
  // Native translations can replace text after the initial scan. Protect them before the next paint.
  window.fcProtectPlaceNames=function(el){protectSubtree(el||document.body);};
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startProtection,{once:true});else startProtection();
+ if(document.body&&document.readyState!=='loading')startProtection();
+ else document.addEventListener('DOMContentLoaded',startProtection,{once:true});
 })();
