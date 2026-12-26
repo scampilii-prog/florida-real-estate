@@ -461,6 +461,8 @@ function applySiteLanguage() {
   }
   const footerYear = document.getElementById("footerYear");
   if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+  // The native dictionary replaces text after the initial place-name scan.
+  if (typeof window.fcProtectPlaceNames === "function") window.fcProtectPlaceNames(document.body);
 }
 window.addEventListener("siteLanguageChanged", applySiteLanguage);
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", applySiteLanguage);
