@@ -9,8 +9,11 @@ const document={readyState:'loading',addEventListener(){},head:node(),body:node(
 const window={addEventListener(name,fn,capture){handlers[name]=fn;assert(capture)}};
 vm.runInNewContext(read('assets/site-search.js'),{window,document,fetch:async()=>({ok:true,json:async()=>pages})});
 const rank=window.FCWebsiteSearch.rank;
-assert.equal(pages.length,37);
-assert.equal(new Set(pages.map(p=>p.url)).size,37);
+const publicRoutes=[...read('sitemap.xml').matchAll(/<loc>(https:\/\/floridacostiera\.com[^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+const expectedRoutes=[...publicRoutes,'/calculators#investment-calculator'];
+assert(read('calculators.html').includes('id="investment-calculator"'),'Investment search anchor missing');
+assert.equal(new Set(pages.map(p=>p.url)).size,pages.length,'Duplicate search destinations');
+assert.deepEqual(pages.map(p=>p.url).sort(),expectedRoutes.sort(),'Search index must cover every canonical sitemap route and the investment calculator');
 assert(pages.every(p=>p.url.startsWith('/')&&!p.url.startsWith('//')));
 for(const [query,url] of [['new construction','/new-construction'],['closing costs','/calculators'],['Venice','/venice-florida-real-estate'],['contacto','/contact'],['hipoteca','/calculators'],['seller','/sellers-guide'],['buyer','/buyers-guide']])assert(rank(pages,query).some(p=>p.url===url),query);
 assert.equal(rank(pages,'zzzzzzzz').length,0);assert.equal(rank(pages,'').length,0);
@@ -22,4 +25,4 @@ nodes.input.value='new construction';nodes.input.input();await new Promise(r=>se
 assert(nodes['#fc-site-search-results'].children.some(a=>a.href==='/new-construction'));
 let cancelled=false;nodes.dialog.cancel({preventDefault(){cancelled=true}});assert(cancelled);assert.equal(nodes.dialog.open,false);assert(button.focused);assert.equal(button.attrs['aria-expanded'],'false');
 handlers.click({target:{closest:()=>null},preventDefault(){assert.fail('Unrelated click intercepted')},stopImmediatePropagation(){}});
-console.log('PASS: 37 local search destinations, topic and Spanish queries, no-result handling, modal opening, nested-icon click capture, Escape closing and focus return.');
+console.log('PASS: '+pages.length+' local search destinations, topic and Spanish queries, no-result handling, modal opening, nested-icon click capture, Escape closing and focus return.');
