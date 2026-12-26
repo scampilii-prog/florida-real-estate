@@ -23,5 +23,16 @@ jobs:
       - name: Verify website structure, links, anchors, and Ask Tino wiring
         run: node scripts/check-website14.mjs
 
+      - name: Diagnose individual regression checks even if aggregate fails
+        if: failure()
+        run: |
+          status=0
+          for script in scripts/check-investment-hub.mjs scripts/check-new-construction.mjs scripts/check-page-layout.mjs scripts/check-photo-ownership.mjs scripts/check-site-map-menu.mjs scripts/check-site-search.mjs scripts/check-header-stable.mjs scripts/check-source-integrity.mjs scripts/check-translation-layout.mjs scripts/check-inquiry.mjs scripts/check-ask-tino-clean.mjs scripts/check-buyer-timeline.mjs scripts/check-ask-tino-research.mjs scripts/check-ask-tino-policy.mjs; do
+            echo "=== $script ==="
+            if node "$script"; then echo "PASS $script"; else echo "FAIL $script"; status=1; fi
+          done
+          exit "$status"
+
       - name: Verify privacy notices and sensitive-input handling
+        if: always()
         run: node scripts/check-privacy-notices.mjs
