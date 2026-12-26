@@ -85,6 +85,19 @@ jobs:
                   else if(width===1440) await page.screenshot({path:'/tmp/fc-screenshots/desktop-'+file.replaceAll('/','-')+'.png',fullPage:false,timeout:15000});
                 } catch(e) { failures.push([width,file,String(e)]); }
               }
+              // Restore each of the five saved languages before revealing the header labels.
+              await page.route('https://translate.google.com/**',route=>route.abort());
+              await page.goto('http://127.0.0.1:8765/rotonda-west.html',{waitUntil:'domcontentloaded'});
+              const rect=()=>page.locator('.fc-site-header').evaluate(e=>({top:e.getBoundingClientRect().top,height:e.getBoundingClientRect().height,actions:e.querySelector('.fc-header-actions').getBoundingClientRect().left}));
+              const baseline=await rect();
+              for(const [code,label] of [['en','English'],['es','Español'],['it','Italiano'],['pt','Português'],['fr','Français']]){
+                await page.evaluate(code=>{localStorage.setItem('sc_site_language',code);localStorage.setItem('siteLanguage','en');},code);
+                await page.reload({waitUntil:'domcontentloaded'});
+                await page.locator('.fc-site-header.fc-language-ready').waitFor({state:'visible'});
+                const actual=await page.locator('[data-fc-language-label]').innerText();
+                const b=await rect();
+                if(actual!==label||Math.abs(b.top-baseline.top)>1||Math.abs(b.height-baseline.height)>1||Math.abs(b.actions-baseline.actions)>1)throw Error('Header language stability: '+width+' '+code+' '+actual+' '+JSON.stringify(b));
+              }
               await page.close();
             }
           } finally { await browser.close(); }
