@@ -84,6 +84,65 @@
  window.addEventListener('pageshow',schedule);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',measure,{once:true});else measure();
 
+ /* Google can replace its language selector asynchronously when restoring English.
+    Keep the user's last explicit selection authoritative, retry only a mismatched
+    provider control, and never reload, hide content, or dispatch a blank value. */
+ function createLanguageRecovery(env){
+  var generation=0,timer=null,requested=null;
+  var supported=['en','es','it','pt','fr'];
+  var delays=[250,450,750,1200];
+  function cancel(){
+   generation++;
+   if(timer!==null){env.clearTimer(timer);timer=null;}
+  }
+  function start(lang){
+   if(supported.indexOf(lang)<0)return;
+   cancel();requested=lang;
+   var token=generation,attempt=0;
+   function check(){
+    timer=null;
+    if(token!==generation||env.selected()!==requested)return;
+    var combo=env.combo(),translated=env.translated();
+    var correct=combo&&combo.value===requested;
+    if(requested==='en'&&!translated){env.setLanguage('en');return;}
+    if(correct&&translated&&requested!=='en'){env.setLanguage(requested);return;}
+    if(combo&&!correct&&env.hasOption(combo,requested)){
+     env.setLanguage(requested);
+     combo.value=requested;
+     env.change(combo);
+    }
+    if(++attempt<delays.length)timer=env.setTimer(check,delays[attempt]);
+   }
+   timer=env.setTimer(check,delays[0]);
+  }
+  return {start:start,cancel:cancel};
+ }
+ function initLanguageRecovery(){
+  if(!document.querySelector||typeof setTimeout!=='function')return;
+  var siteSelect=function(){return document.querySelector('header select#oc-lang-static,header select#lang');};
+  var recovery=createLanguageRecovery({
+   selected:function(){var sel=siteSelect();return sel?sel.value:'';},
+   combo:function(){return document.querySelector('.goog-te-combo');},
+   translated:function(){return root.classList&&root.classList.contains('translated-ltr');},
+   hasOption:function(combo,lang){return Array.from(combo.options||[]).some(function(option){return option.value===lang;});},
+   setLanguage:function(lang){if(root.lang!==lang)root.lang=lang;},
+   change:function(combo){combo.dispatchEvent(new Event('change',{bubbles:true}));},
+   setTimer:function(fn,delay){return setTimeout(fn,delay);},
+   clearTimer:function(id){clearTimeout(id);}
+  });
+  document.addEventListener('change',function(event){
+   var select=siteSelect();
+   if(select&&event.target===select)recovery.start(select.value);
+  },true);
+  window.addEventListener('pagehide',recovery.cancel);
+  // Do not independently start translation on load if optional translation was rejected.
+  var select=siteSelect(),allow=true;
+  try{var consent=JSON.parse(localStorage.getItem('fc_cookie_consent_v2')||'null');if(consent&&consent.translation===false)allow=false;}catch(e){}
+  if(allow&&select&&select.value!=='en')recovery.start(select.value);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLanguageRecovery,{once:true});
+ else initLanguageRecovery();
+
  /* Protect official Southwest Florida geographic names and corporate marks without losing spaces or punctuation. */
  var TERMS=[
   'Little Gasparilla Island','Warm Mineral Springs','FloridaCostiera.com','Tropical Gulf Acres',
