@@ -351,6 +351,11 @@
    }
    var fixed='. '+tVal.slice(firstCharIdx);
    if(fixed!==tVal)tn.nodeValue=fixed;
+   return;
+  }
+  /* Translation may legitimately omit a comma, but must not join two words. */
+  if(needSpaceAfter&&!CLOSE_PUNCT_RE.test(ch)&&!wsNodes.length&&firstCharIdx===0){
+   sp.parentNode.insertBefore(document.createTextNode(' '),sp.nextSibling);
   }
  }
 
