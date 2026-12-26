@@ -137,7 +137,7 @@
       html body section.fc-page-hero.fc-unified-community-hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important;min-height:430px!important;height:auto!important;padding-block:72px!important}
       html body section.fc-page-hero.fc-unified-community-hero>h1{font-family:Manrope,Arial,sans-serif!important;font-size:clamp(34px,4.25vw,58px)!important;font-weight:650!important;line-height:1.15!important;margin:12px 0 20px!important;text-align:left!important;color:#fff!important;-webkit-text-fill-color:#fff!important;max-width:950px!important}
       html body section.fc-page-hero.fc-unified-community-hero>p{font-family:Manrope,Arial,sans-serif!important;font-size:clamp(17px,1.7vw,23px)!important;line-height:1.55!important;margin:0!important;max-width:830px!important;text-align:left!important;color:#fff!important}
-      html body section.fc-unified-community-hero>.fc-mls-hero-actions>a.fc-community-primary{background:#c9a66b!important;color:#102b43!important;border:1px solid #c9a66b!important;margin:0!important;box-shadow:none!important;white-space:normal}
+      html body section.fc-unified-community-hero>.fc-mls-hero-actions>a.fc-community-primary{background:#c9a66b!important;color:#102b43!important;border:1px solid #c9a66b!important;margin:0!important;box-shadow:none!important;white-space:normal;text-decoration:none!important}
       html body section.fc-unified-community-hero>.fc-mls-hero-actions>.fc-mls-copy{background:rgba(16,43,67,.45)!important;color:#fff!important;border:1px solid #e5c895!important}
       html body section.fc-unified-community-hero>.fc-mls-hero-actions>a.fc-community-primary:hover{background:#e5c895!important}
       html body .fc-community-secondary-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:12px auto 0;padding:0 20px;max-width:1160px}
@@ -152,14 +152,14 @@
       @media(max-width:520px){html body .fc-mls-hero-actions{max-width:100%}html body .fc-mls-hero-actions>a,html body .fc-mls-hero-actions>.fc-mls-copy{max-width:100%;white-space:normal}}
     `;document.head.append(style);
     // Keep the photo header to two actions; preserve supplementary links below it.
-    const community=document.querySelector("#fc-community-lifestyle");
+    const community=document.querySelector("#fc-community-lifestyle,#fc-community-qa");
     const hero=community&&document.querySelector("section.hero.fc-page-hero,section.area-hero.fc-page-hero");
     if(hero){
-      const primary=Array.from(hero.querySelectorAll("a[href]")).find(a=>branded(a.getAttribute("href")));
+      const primary=Array.from(hero.querySelectorAll("a[href]")).find(a=>branded(a.getAttribute("href")))||Array.from(document.querySelectorAll("main.community-detail .actions>a[href]")).find(a=>branded(a.getAttribute("href")));
       if(primary){
         hero.classList.add("fc-unified-community-hero");
         const row=primary.closest(".actions,.area-actions")||primary.parentElement;
-        const extras=Array.from(hero.querySelectorAll(".actions>a,.area-actions>a")).filter(a=>a!==primary);
+        const extras=Array.from(row===hero?hero.querySelectorAll(".actions>a,.area-actions>a"):row.querySelectorAll(":scope>a")).filter(a=>a!==primary);
         if(extras.length){
           const secondary=document.createElement("div");secondary.className="fc-community-secondary-links";
           const next=hero.nextElementSibling;
