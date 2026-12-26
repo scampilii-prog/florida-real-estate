@@ -1,4 +1,7 @@
 /* Clear chapter headings for the shared community guide layout. */
+/* The numbered, colored chapter headings already separate these sections. */
+html body .fc-new-visual-break:has(+ #fc-community-qa.fc-distinct-sections){display:none!important}
+
 html body section.fc-distinct-sections{
  --fc-heading-ink:#143249;--fc-heading-gold:#b58a49;
  border:1px solid #dbe2e5;border-top:1px solid #dbe2e5;
@@ -35,9 +38,11 @@ html body #fc-community-qa .fc-block-eyebrow,
 html body #fc-community-qa .fc-block-number{color:#345E59}
 html body #fc-community-qa-more.fc-distinct-sections{background:#fcfaf6}
 html body #fc-community-qa-more .fc-block-heading{
- background:#f1e7d6;border-color:#dfcfb4;
- box-shadow:inset 4px 0 #b58a49;
+ background:#E4DFED;color:#343047;border-color:#C3B8D2;
+ box-shadow:inset 4px 0 #7B6890;
 }
+html body #fc-community-qa-more .fc-block-eyebrow,
+html body #fc-community-qa-more .fc-block-number{color:#524362}
 html body #fc-local-names.fc-distinct-sections .fc-block-heading{
  background:#214b50;color:#fff;border-color:#214b50;
  box-shadow:inset 4px 0 #d6b478;

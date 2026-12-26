@@ -416,14 +416,34 @@ function siteText(key) {
   const lang = getSiteLanguage();
   return (SITE_TRANSLATIONS[lang] && SITE_TRANSLATIONS[lang][key]) || SITE_TRANSLATIONS.en[key] || key;
 }
+// Headings with a complete local dictionary must never be translated a second time.
+function applyNativeHeadings(lang) {
+  const dictionary = SITE_TRANSLATIONS[lang];
+  if (!dictionary) return;
+  document.querySelectorAll("h1[data-i18n],h2[data-i18n],h3[data-i18n],h4[data-i18n],h5[data-i18n],h6[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (!dictionary[key]) return;
+    el.classList.add("notranslate");
+    el.setAttribute("translate", "no");
+    if (el.textContent !== dictionary[key]) el.textContent = dictionary[key];
+  });
+}
+// Capture the visible language selector before its Google Translate listener runs.
+document.addEventListener("change", event => {
+  const el = event.target;
+  if (el && el.id === "oc-lang-static") applyNativeHeadings(el.value);
+}, true);
+applyNativeHeadings(getSiteLanguage());
+
 function applySiteLanguage() {
   const lang = getSiteLanguage();
   document.documentElement.lang = lang;
+  applyNativeHeadings(lang);
   const indicator = document.getElementById("currentLanguage");
   if (indicator) indicator.textContent = ({en:"English",es:"Español",it:"Italiano",pt:"Português",fr:"Français"})[lang];
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
-    if (SITE_TRANSLATIONS[lang][key]) el.textContent = SITE_TRANSLATIONS[lang][key];
+    if (SITE_TRANSLATIONS[lang][key] && el.textContent !== SITE_TRANSLATIONS[lang][key]) el.textContent = SITE_TRANSLATIONS[lang][key];
   });
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
     el.setAttribute("placeholder", siteText(el.getAttribute("data-i18n-placeholder")));

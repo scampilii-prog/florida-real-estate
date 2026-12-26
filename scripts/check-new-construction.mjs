@@ -21,14 +21,17 @@ assert.match(html,/<input\b[^>]*name="SearchText"[^>]*value="" required/);
 for(const field of ['QuickMoveIn','PriceLow','PriceHigh','BedRooms','Bathrooms','SqFtLow'])assert(html.includes('name="'+field+'"'),field);
 assert(!html.includes('id="nc-quick-form"'),'Duplicate search form remains');
 assert(!html.includes('value="Tampa-St. Petersburg, FL Area"'),'Unwanted Tampa default');
-assert.equal((html.match(/class="fc-nc-region"/g)||[]).length,6);
-const directory=html.match(/<section id="nc-area-search"[\s\S]*?<\/section>/)[0];assert(!directory.includes("<details"),"Location links must be visible without expanding");
+const directory=html.match(/<section\b[^>]*id="nc-area-search"[\s\S]*?<\/section>/)?.[0];assert(directory,'Location directory missing');
+const groups=[...directory.matchAll(/<details\b[^>]*name="fc-new-construction-directory"[^>]*>[\s\S]*?<\/details>/g)].map(m=>m[0]);
+assert.equal(groups.length,4,'Four approved expandable location groups');
+assert.deepEqual(groups.map(g=>(g.match(/<a\b/g)||[]).length),[18,4,29,9]);
+assert(groups.every(g=>/<summary>[^<]+<\/summary>/.test(g)),'Every directory group must have a visible native disclosure label');
 assert(html.indexOf('id="nc-area-search"')<html.indexOf('class="fc-nc-paths"'));
-assert(html.includes('Powered by&nbsp;&nbsp;'));
-assert(html.includes('images/fc-new-construction-sunset.webp'));
-assert(html.includes('/sabatino-campilii-i.jpg'));
+assert(/Powered by(?:&nbsp;|\s)+<a[^>]*href="https:\/\/www\.showingnew\.com\/sabatinocampilii"/.test(html),'Official provider attribution');
+assert(html.includes('images/fc-editorial-196.webp'),'Allocated distinct hero photograph');
+assert(html.includes('assets/fc-nc-original-portrait.webp'),'Approved original portrait');
 assert(!/<iframe\b/i.test(html),'Use official HTML widget, not a copy of whole ShowingNew site');
-const guide=html.match(/<section id="fc-newbuild-diligence-20261012"[\s\S]*?<\/section>/)[0];
+const guide=html.match(/<section\b[^>]*id="fc-newbuild-diligence-20261012"[\s\S]*?<\/section>/)[0];
 assert.equal((guide.match(/class="fc-nc-guide-stage(?: fc-nc-first-visit)?"/g)||[]).length,5);
 assert.equal((guide.match(/<details class="fc-nc-question">/g)||[]).length,16);
 assert.equal((guide.match(/href="https:/g)||[]).length,15);
@@ -41,7 +44,7 @@ assert(guide.includes('must be disclosed to all interested parties'));
 assert(guide.includes('no credit is guaranteed'));
 assert(guide.includes('Going alone does not guarantee a discount'));
 assert(!/sabatino/i.test(guide));
-assert(html.includes('href="#fc-newbuild-diligence-20261012" data-fc-nc-scroll>Read the buyer’s guide ↓'));
+assert(/<a\b(?=[^>]*href="#fc-newbuild-diligence-20261012")(?=[^>]*data-fc-nc-scroll)[^>]*>Read the buyer’s guide ↓/.test(html));
 assert(html.indexOf('class="fc-nc-buy-alert"')<html.indexOf('id="nc-area-search"'));
 assert(guide.includes('Your new construction buyer’s guide'));
 assert(guide.includes('Before visiting a builder'));
@@ -51,16 +54,19 @@ assert(guide.includes('Select any question to learn what to do and why it matter
 assert.equal((guide.match(/href="#fc-nc-alert-title"/g)||[]).length,1);
 assert(html.includes('id="fc-nc-alert-title"'));
 assert(html.includes('#fc-nc-alert-title{scroll-margin-top:125px}'));
-assert(html.includes('id="fc-nc-search-choice"'));
-assert(html.includes('href="#nc-area-search" data-fc-nc-scroll>Browse cities &amp; ZIP codes'));
-assert(html.includes('href="#nc-showing-search" data-fc-nc-scroll>Search anywhere in Florida'));
-assert(guide.includes('href="#fc-newbuild-diligence-20261012" data-fc-nc-scroll>Back to the buyer’s guide'));
+assert(html.includes('id="nc-showing-search"')&&html.includes('id="nc-area-search"'),'Official widget and location directory both remain');
+assert(/<a\b(?=[^>]*href="#fc-newbuild-diligence-20261012")(?=[^>]*data-fc-nc-scroll)[^>]*>Back to the buyer’s guide/.test(guide));
 assert(html.includes('id="fc-nc-exact-navigation"'));
 
 for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
  const page=read(p);
  if(p==='new-construction.html')continue;
- assert(!/https?:\/\/[^"'\s<>]*(?:onehome\.com|showingnew\.com|matrix\.miami|matrix\.miamire|miamirealtors\.com)/i.test(page),p+' contains a legacy property search link');
+ const providerUrls=[...page.matchAll(/https?:\/\/[^"'\s<>]+/gi)].map(m=>m[0]).filter(u=>/onehome\.com|showingnew\.com|matrix\.miami|matrix\.miamire|miamirealtors\.com/i.test(u));
+ for(const url of providerUrls){
+  assert(p==='port-charlotte.html'&&url==='https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/city-port-charlotte'&&approved(url),p+' contains unapproved provider URL '+url);
+  const anchors=[...page.matchAll(/<a\b[^>]*>/g)].map(m=>m[0]).filter(a=>a.includes('href="'+url+'"'));
+  assert(anchors.length&&anchors.every(a=>a.includes('target="_self"')&&a.includes('data-fc-same-tab')),'Port Charlotte official new construction links must open same tab');
+ }
 }
 const shared=read('assets/language-dropdown.js');
 const fn=shared.match(/function qualifies\(a\)\{[\s\S]*?return \/\^https\?:\$\/[\s\S]*?;\}/)?.[0];assert(fn);
@@ -70,7 +76,7 @@ const link=anchor(source.cities[0].url,{target:'_self','data-fc-same-tab':''});
 assert.equal(qualifies(link),false);assert.equal(link.target,'_self');assert(link.hasAttribute('data-fc-same-tab'));assert(!link.hasAttribute('data-fc-external'));assert(!link.hasAttribute('aria-description'));
 assert.equal(qualifies(anchor('https://stellarmls.com.example.com/')),true);
 assert.equal(qualifies(anchor('https://www.showingnew.com/sabatinocampilii3/')),true);
-console.log('ShowingNew: official personalized HTML widget, empty location, 18 cities and communities, 29 ZIPs, 4 counties and 8 scoped amenities visible, same-tab navigation and provider attribution.');
+console.log('ShowingNew: official personalized HTML widget, empty location, 18 cities and communities, 29 ZIPs, 4 counties and 8 scoped amenities in four expandable groups, same-tab navigation and provider attribution.');
 const home=read('index.html'), search=read('search-properties.html');
 for(const page of [home,search]){
  assert.match(page,/<form\b[^>]*data-fc-search-modes/);

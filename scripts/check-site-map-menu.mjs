@@ -6,7 +6,7 @@ for(const page of pages){
  const html=read(page),header=html.match(/<header\b[\s\S]*?<\/header>/i)?.[0];
  assert(header,page+' missing header');
  const menu=header.match(/<a\b[^>]*class="fc-header-menu menu-button"[^>]*>/)?.[0];
- assert(menu?.includes('href="site-map.html"'),page+' missing native Site Map link');
+ assert(/\bhref="\/?site-map\.html"/.test(menu||''),page+' missing native Site Map link');
  assert(!menu.includes('onclick'),page+' retains a conflicting menu handler');
  assert(header.includes('class="fc-header-search search-icon"'),page+' missing independent search');
  assert(header.includes('id="oc-lang-static"'),page+' missing language selector');

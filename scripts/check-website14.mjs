@@ -112,7 +112,8 @@ assert(questions.includes('href="#coast-inquiry"')&&questions.includes('id="coas
 assert(questions.includes('id="fc-qa-hover-contrast-fix-20261013"'),'Questions hover contrast fix absent');
 assert(questions.includes('id="fc-questions-inquiry-card-20261013"'),'Questions white/gold inquiry card absent');
 assert(questions.includes('id="fc-inquiry-anchor-alignment-20261013"'),'Questions exact form anchor alignment absent');
-assert(sharedNav.includes('function installFullScreenMenu()') && sharedNav.includes('menu.dataset.scFullMenu'), 'Shared Home editorial menu missing');
+assert(/<a\b[^>]*class="fc-header-menu menu-button"[^>]*href="\/?site-map\.html"/.test(header(home)), 'Home must link directly to the approved Site Map menu');
+assert(!sharedNav.includes('function installFullScreenMenu()'), 'Retired overlay menu must not be reactivated');
 assert(questions.includes('Search all 1,010 questions'),'Questions collection headline absent');
 console.log('Website 15 Questions navigation and form safeguards present.');
 
@@ -156,7 +157,7 @@ for(const page of productionPages){
  assert.equal((source.match(/id="tinoPanel"/g)||[]).length,1,page+' must include one Ask Tino panel');
  assert.equal((source.match(/class="tino-launcher"/g)||[]).length,1,page+' must include one Ask Tino launcher');
  const chooser=source.match(/<details class="tino-help-chooser"[^>]*>([\s\S]*?)<\/details>/)?.[1];
- assert(chooser && chooser.includes('Choose how we can help') && chooser.includes('href="/contact.html#tell-us-your-plans"'),page+' must retain personal contact inside the single help chooser');
+ assert(chooser && chooser.includes('Choose how we can help') && /\bhref="\/?contact\.html#tell-us-your-plans"/.test(chooser),page+' must retain personal contact inside the single help chooser');
  assert(!source.includes('class="tino-direct-contact"') && !source.includes('<div class="tino-options">'),page+' must not duplicate the help actions');
  assert(!/<aside\b[^>]*id="sideMenu"/.test(source),page+' retains the retired duplicate side menu');
  assert(source.includes('assets/language-dropdown.js'),page+' lacks shared navigation and Back to Top');
@@ -210,7 +211,26 @@ console.log('Site Map: '+mainLinks.length+' direct links and anchors verified.')
 // A working destination must provide editorial value, not only an existing URL.
 const buyerStages=['buyer-preparation.html','buyer-financing-preapproval.html','buyer-property-search.html','buyer-offers-contracts.html','buyer-inspections-appraisals.html','buyer-title-financing.html','buyer-closing-costs.html'];
 const stageImages=new Set();
-for(const page of buyerStages){const html=read(page),main=html.match(/<main\b[\s\S]*?<\/main>/i)?.[0];assert(main&&main.includes('fc-practical-guide'),page+' lacks practical guidance');assert(!main.includes('id="point0"'),page+' contains old generic repeated placeholder');assert(!html.includes('<nav class="fc-section-navigation fc-page-band"'),page+' contains duplicated generic navigation');const photo=html.match(/<style id="fc-local-hero-photo">[\s\S]*?url\(images\/([^)]+)\)/)?.[1];assert(photo&&!stageImages.has(photo),page+' missing or reused stage photo');stageImages.add(photo);assert((main.match(/<h2\b/g)||[]).length>=4,page+' must explain practical decisions');assert(main.includes('class="pg-next"'),page+' lacks a next action');}
+for(const page of buyerStages){
+ const html=read(page),main=html.match(/<main\b[\s\S]*?<\/main>/i)?.[0];assert(main,page+' main missing');
+ assert(!main.includes('id="point0"'),page+' contains old generic repeated placeholder');
+ assert(!html.includes('<nav class="fc-section-navigation fc-page-band"'),page+' contains duplicated generic navigation');
+ const photo=html.match(/<style id="fc-local-hero-photo">[\s\S]*?url\(images\/([^)]+)\)/)?.[1];
+ assert(photo&&!stageImages.has(photo),page+' missing or reused stage photo');stageImages.add(photo);
+ if(page==='buyer-preparation.html'){
+  assert(main.includes('id="bp-form"')&&main.includes('class="bp-next-panel"'),'Buyer planner and next-step panel missing');
+  for(const field of ['type','purpose','area','budget','timeline','financing','priorities'])assert(main.includes('name="'+field+'"'),'Buyer planner missing '+field);
+  assert(main.includes('id="bp-guide"')&&main.includes('Six things to know before buying'),'Buyer guide missing');
+  const topics=main.match(/<div class="bp-topics">[\s\S]*?<\/section>/)?.[0]||'';
+  assert.equal((topics.match(/<article>/g)||[]).length,6,'Six practical buyer topics required');
+  assert(main.includes('id="bp-summary"')&&main.includes('Nothing is sent automatically')&&main.includes('id="bp-email"'),'Reviewable private email draft missing');
+  assert(main.includes('class="bp-nav"')&&main.includes('href="buyer-financing-preapproval.html"'),'Planner next stage missing');
+ }else{
+  assert(main.includes('fc-practical-guide'),page+' lacks practical guidance');
+  assert((main.match(/<h2\b/g)||[]).length>=4,page+' must explain practical decisions');
+  assert(main.includes('class="pg-next"'),page+' lacks a next action');
+ }
+}
 const sellerGuide=read('sellers-guide.html');for(const term of ['Before you renovate','Living areas & bedrooms','Kitchen & bathrooms','Ready for professional photography','Before each showing'])assert(sellerGuide.includes(term),'Seller preparation missing '+term);assert(!read('sell.html').includes('7 Smart Moves to Help Your Home Sell Faster'),'Duplicate seller preparation block returned');console.log('Buyer stage content and practical seller preparation editorial safeguards passed.');
 
 // Focused home, search and community content safeguards.

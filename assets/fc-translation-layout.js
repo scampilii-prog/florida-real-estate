@@ -26,14 +26,23 @@
  }
  ensureHideStyle();
 
+ /* Avoid redundant inline writes: the root MutationObserver observes style changes.
+    Rewriting an already-hidden iframe can otherwise schedule another animation frame. */
+ function setImportant(style,key,value){
+  if(style.getPropertyValue(key)!==value||style.getPropertyPriority(key)!=='important'){
+   style.setProperty(key,value,'important');
+  }
+ }
  function hideFrame(el){
   if(!el||!el.style)return;
   if(el.closest&&el.closest('#google_translate_element'))return;
-  el.style.setProperty('display','none','important');
-  el.style.setProperty('visibility','hidden','important');
-  el.style.setProperty('height','0px','important');
-  el.style.setProperty('max-height','0px','important');
-  el.style.setProperty('border','0','important');
+  setImportant(el.style,'display','none');
+  setImportant(el.style,'visibility','hidden');
+  setImportant(el.style,'height','0px');
+  setImportant(el.style,'max-height','0px');
+  if(!/^0(?:px)?(?:\s|$)/.test(el.style.getPropertyValue('border'))||el.style.getPropertyPriority('border')!=='important'){
+   el.style.setProperty('border','0','important');
+  }
  }
 
  function schedule(){if(queued)return;queued=true;requestAnimationFrame(measure)}
@@ -75,6 +84,65 @@
  window.addEventListener('pageshow',schedule);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',measure,{once:true});else measure();
 
+ /* Google can replace its language selector asynchronously when restoring English.
+    Keep the user's last explicit selection authoritative, retry only a mismatched
+    provider control, and never reload, hide content, or dispatch a blank value. */
+ function createLanguageRecovery(env){
+  var generation=0,timer=null,requested=null;
+  var supported=['en','es','it','pt','fr'];
+  var delays=[250,450,750,1200];
+  function cancel(){
+   generation++;
+   if(timer!==null){env.clearTimer(timer);timer=null;}
+  }
+  function start(lang){
+   if(supported.indexOf(lang)<0)return;
+   cancel();requested=lang;
+   var token=generation,attempt=0;
+   function check(){
+    timer=null;
+    if(token!==generation||env.selected()!==requested)return;
+    var combo=env.combo(),translated=env.translated();
+    var correct=combo&&combo.value===requested;
+    if(requested==='en'&&!translated){env.setLanguage('en');return;}
+    if(correct&&translated&&requested!=='en'){env.setLanguage(requested);return;}
+    if(combo&&!correct&&env.hasOption(combo,requested)){
+     env.setLanguage(requested);
+     combo.value=requested;
+     env.change(combo);
+    }
+    if(++attempt<delays.length)timer=env.setTimer(check,delays[attempt]);
+   }
+   timer=env.setTimer(check,delays[0]);
+  }
+  return {start:start,cancel:cancel};
+ }
+ function initLanguageRecovery(){
+  if(!document.querySelector||typeof setTimeout!=='function')return;
+  var siteSelect=function(){return document.querySelector('header select#oc-lang-static,header select#lang');};
+  var recovery=createLanguageRecovery({
+   selected:function(){var sel=siteSelect();return sel?sel.value:'';},
+   combo:function(){return document.querySelector('.goog-te-combo');},
+   translated:function(){return root.classList&&root.classList.contains('translated-ltr');},
+   hasOption:function(combo,lang){return Array.from(combo.options||[]).some(function(option){return option.value===lang;});},
+   setLanguage:function(lang){if(root.lang!==lang)root.lang=lang;},
+   change:function(combo){combo.dispatchEvent(new Event('change',{bubbles:true}));},
+   setTimer:function(fn,delay){return setTimeout(fn,delay);},
+   clearTimer:function(id){clearTimeout(id);}
+  });
+  document.addEventListener('change',function(event){
+   var select=siteSelect();
+   if(select&&event.target===select)recovery.start(select.value);
+  },true);
+  window.addEventListener('pagehide',recovery.cancel);
+  // Do not independently start translation on load if optional translation was rejected.
+  var select=siteSelect(),allow=true;
+  try{var consent=JSON.parse(localStorage.getItem('fc_cookie_consent_v2')||'null');if(consent&&consent.translation===false)allow=false;}catch(e){}
+  if(allow&&select&&select.value!=='en')recovery.start(select.value);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLanguageRecovery,{once:true});
+ else initLanguageRecovery();
+
  /* Protect official Southwest Florida geographic names and corporate marks without losing spaces or punctuation. */
  var TERMS=[
   'Little Gasparilla Island','Warm Mineral Springs','FloridaCostiera.com','Tropical Gulf Acres',
@@ -100,7 +168,7 @@
  TERMS=TERMS.filter(function(t){var k=t.toLowerCase();if(seen[k])return false;seen[k]=1;return true;})
   .sort(function(a,b){return b.length-a.length;});
  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
- var PLACE_RE=new RegExp('(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])('+TERMS.map(esc).join('|')+')(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])','g');
+ var PLACE_RE=new RegExp('(^|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])('+TERMS.map(esc).join('|')+')(?=$|[^A-Za-zÀ-ÖØ-öø-ÿ0-9])','gi');
  var SKIP_TAGS={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,NOSCRIPT:1,CODE:1,PRE:1,SVG:1,TITLE:1,HEAD:1,FONT:1};
  var WS_RE=/\s/;
  var TRAILING_PUNCT_RE=/^[.,;:!?]/;
@@ -390,57 +458,130 @@
   }
  }
 
- function protectSubtree(container){
-  if(!container||protectBusy)return;
-   var el=container.nodeType===3?container.parentElement:container;
-   if(el&&el.closest&&el.closest('#tinoMessages'))return;
+ function protectBatch(containers){
+  if(protectBusy||!document.body)return;
   protectBusy=true;
   if(protectObserver)protectObserver.disconnect();
   try{
-   var nodes=[];
-   if(container.nodeType===3){
-    if(!shouldSkipNode(container))nodes.push(container);
-   }else if(container.nodeType===1||container.nodeType===9){
-    var target=container.nodeType===9?container.body:container;
-    if(target){
+   var nodes=new Set();
+   containers.forEach(function(container){
+    if(!container)return;
+    var el=container.nodeType===3?container.parentElement:container;
+    if(el&&el.closest&&el.closest('#tinoMessages'))return;
+    if(container.nodeType===3){
+     if(!shouldSkipNode(container))nodes.add(container);
+    }else if(container.nodeType===1||container.nodeType===9){
+     var target=container.nodeType===9?container.body:container;
+     if(!target)return;
      var walker=document.createTreeWalker(target,4,{
       acceptNode:function(n){return shouldSkipNode(n)?2:1;}
      });
      var cur;
-     while((cur=walker.nextNode()))nodes.push(cur);
+     while((cur=walker.nextNode()))nodes.add(cur);
     }
-   }
-   for(var i=0;i<nodes.length;i++)wrapTextNode(nodes[i]);
+   });
+   nodes.forEach(function(node){if(!shouldSkipNode(node))wrapTextNode(node);});
    repairSpaces(document.body);
   }finally{
    protectBusy=false;
-   if(protectObserver&&document.body){
-    protectObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-   }
+   if(protectObserver)protectObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
   }
  }
+ function protectSubtree(container){protectBatch([container]);}
 
  var pendingNodes=[];
  function flushProtect(){
   protectQueued=false;
   var list=pendingNodes.splice(0,pendingNodes.length);
-  if(!list.length){
-   if(!protectBusy&&document.body){
-    protectBusy=true;
-    if(protectObserver)protectObserver.disconnect();
-    try{repairSpaces(document.body);}finally{
-     protectBusy=false;
-     if(protectObserver)protectObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-    }
-   }
-   return;
-  }
-  if(list.length>60){protectSubtree(document.body);return;}
-  for(var i=0;i<list.length;i++)protectSubtree(list[i]);
+  // A single spacing pass per frame, even when translation rewrites many nodes.
+  protectBatch(list.length>60?[document.body]:list);
+ }
+
+ /* Stable local translations for the community hero and chapter headings.
+    Translate the original title once per language, not with a second engine.
+    Keys are deliberately restricted to the approved community templates. */
+ var COMMUNITY_NAMES=[
+  'Boca Grande','Boca Grande & Gasparilla Island','Cape Haze & Placida',
+  'Englewood & Manasota Key','Nokomis & Casey Key','Port Charlotte',
+  'Punta Gorda Isles','Rotonda West','Sarasota','Siesta Key & Longboat Key',
+  'Venice','Venice & Venice Island','Wellen Park'
+ ];
+ var COMMUNITY_TEMPLATES=[
+  ['Why buyers love {name}','Por qué les gusta {name} a los compradores','Perché gli acquirenti amano {name}','Por que os compradores adoram {name}','Pourquoi les acheteurs aiment {name}'],
+  ['Questions buyers ask about {name}','Preguntas de los compradores sobre {name}','Domande degli acquirenti su {name}','Perguntas dos compradores sobre {name}','Questions des acheteurs sur {name}'],
+  ['What to know about {name}','Lo que debes saber sobre {name}','Cosa sapere su {name}','O que saber sobre {name}','Ce qu’il faut savoir sur {name}'],
+  ['{name}, Florida','{name}, Florida','{name}, Florida','{name}, Flórida','{name}, Floride'],
+  ['{name}, Florida Homes for Sale','Casas en venta en {name}, Florida','Case in vendita a {name}, Florida','Casas à venda em {name}, Flórida','Maisons à vendre à {name}, Floride'],
+  ['{name}, Florida Real Estate & Homes for Sale','Bienes raíces y casas en venta en {name}, Florida','Immobili e case in vendita a {name}, Florida','Imóveis e casas à venda em {name}, Flórida','Immobilier et maisons à vendre à {name}, Floride'],
+  ['{name}, Florida Real Estate','Bienes raíces en {name}, Florida','Immobili a {name}, Florida','Imóveis em {name}, Flórida','Immobilier à {name}, Floride'],
+  ['{name} Homes for Sale','Casas en venta en {name}','Case in vendita a {name}','Casas à venda em {name}','Maisons à vendre à {name}'],
+  ['{name} Waterfront Homes for Sale','Casas frente al agua en venta en {name}','Case sul lungomare in vendita a {name}','Casas à beira d’água à venda em {name}','Maisons au bord de l’eau à vendre à {name}'],
+  ['Discover {name}','Descubre {name}','Scopri {name}','Descubra {name}','Découvrir {name}'],
+  ['Find Your Property in {name}','Encuentra tu propiedad en {name}','Trova il tuo immobile a {name}','Encontre seu imóvel em {name}','Trouvez votre bien à {name}'],
+  ['Life in {name}','La vida en {name}','Vivere a {name}','A vida em {name}','La vie à {name}'],
+  ['Living in {name}: questions buyers ask','Vivir en {name}: preguntas de los compradores','Vivere a {name}: domande degli acquirenti','Viver em {name}: perguntas dos compradores','Vivre à {name} : questions des acheteurs']
+ ];
+ var COMMUNITY_FIXED=[
+  ['More questions worth asking','Más preguntas que conviene hacer','Altre domande da porre','Mais perguntas que vale a pena fazer','Autres questions à poser'],
+  ['EXPLORE MORE · LOCAL INSIGHTS','EXPLORA MÁS · INFORMACIÓN LOCAL','SCOPRI DI PIÙ · INFORMAZIONI LOCALI','EXPLORE MAIS · INFORMAÇÕES LOCAIS','DÉCOUVREZ DAVANTAGE · INFORMATIONS LOCALES'],
+  ['More questions buyers ask','Más preguntas de los compradores','Altre domande degli acquirenti','Mais perguntas dos compradores','Autres questions des acheteurs'],
+  ['Local directory: schools, healthcare, shopping & recreation','Directorio local: escuelas, salud, compras y recreación','Guida locale: scuole, sanità, acquisti e tempo libero','Guia local: escolas, saúde, compras e lazer','Annuaire local : écoles, santé, commerces et loisirs'],
+  ['What to know before buying','Lo que debes saber antes de comprar','Cosa sapere prima di acquistare','O que saber antes de comprar','Ce qu’il faut savoir avant d’acheter'],
+  ['Official property research','Consulta de registros oficiales de propiedades','Consultazione dei registri immobiliari ufficiali','Consulta a registros oficiais de imóveis','Consultation des registres immobiliers officiels'],
+  ['Frequently asked questions','Preguntas frecuentes','Domande frequenti','Perguntas frequentes','Questions fréquentes'],
+  ['Neighborhoods, activities and moving essentials','Vecindarios, actividades y aspectos esenciales de la mudanza','Quartieri, attività e informazioni per trasferirsi','Bairros, atividades e informações para a mudança','Quartiers, activités et informations pour s’installer'],
+  ['DISCOVER THE LIFESTYLE','DESCUBRE EL ESTILO DE VIDA','SCOPRI LO STILE DI VITA','DESCUBRA O ESTILO DE VIDA','DÉCOUVREZ LE STYLE DE VIE'],
+  ['LOCAL BUYER Q&A','PREGUNTAS DE LOS COMPRADORES','DOMANDE DEGLI ACQUIRENTI','PERGUNTAS DOS COMPRADORES','QUESTIONS DES ACHETEURS'],
+  ['MORE LOCAL INSIGHTS','MÁS INFORMACIÓN LOCAL','ALTRE INFORMAZIONI LOCALI','MAIS INFORMAÇÕES LOCAIS','AUTRES INFORMATIONS LOCALES'],
+  ['LOCAL DIRECTORY · PLACES & RESOURCES','DIRECTORIO LOCAL · LUGARES Y RECURSOS','GUIDA LOCALE · LUOGHI E RISORSE','GUIA LOCAL · LUGARES E RECURSOS','ANNUAIRE LOCAL · LIEUX ET RESSOURCES'],
+  ['LOCAL DIRECTORY · NAMES & RESOURCES','DIRECTORIO LOCAL · NOMBRES Y RECURSOS','GUIDA LOCALE · NOMI E RISORSE','GUIA LOCAL · NOMES E RECURSOS','ANNUAIRE LOCAL · NOMS ET RESSOURCES'],
+  ['FLORIDA COSTIERA · COMMUNITY ESSENTIALS','FLORIDA COSTIERA · LO ESENCIAL DE LA COMUNIDAD','FLORIDA COSTIERA · INFORMAZIONI ESSENZIALI','FLORIDA COSTIERA · INFORMAÇÕES ESSENCIAIS','FLORIDA COSTIERA · L’ESSENTIEL DE LA COMMUNAUTÉ'],
+  ['SARASOTA · LOCAL BUYER Q&A','SARASOTA · PREGUNTAS DE LOS COMPRADORES','SARASOTA · DOMANDE DEGLI ACQUIRENTI','SARASOTA · PERGUNTAS DOS COMPRADORES','SARASOTA · QUESTIONS DES ACHETEURS'],
+  ['EXPLORE MORE · SARASOTA','EXPLORA MÁS · SARASOTA','SCOPRI DI PIÙ · SARASOTA','EXPLORE MAIS · SARASOTA','DÉCOUVREZ DAVANTAGE · SARASOTA']
+ ];
+ var communityHeadings=new Map(),communityElements=[];
+ var communityLanguages=['en','es','it','pt','fr'];
+ COMMUNITY_FIXED.forEach(function(row){communityHeadings.set(row[0],row);});
+ COMMUNITY_NAMES.forEach(function(name){
+  COMMUNITY_TEMPLATES.forEach(function(template){
+   var row=template.map(function(word,index){
+    return word.replace('{name}',name.replace(/ & /g,[' & ',' y ',' e ',' e ',' et '][index]));
+   });
+   communityHeadings.set(row[0],row);
+  });
+ });
+ function preferredCommunityLanguage(){
+  try{var lang=localStorage.getItem('sc_site_language')||localStorage.getItem('siteLanguage');if(communityLanguages.indexOf(lang)>=0)return lang;}catch(e){}
+  return 'en';
+ }
+ function applyCommunityHeadings(lang){
+  var index=communityLanguages.indexOf(lang);
+  if(index<0)return;
+  communityElements.forEach(function(item){
+   var value=item.row[index];
+   if(item.el.textContent!==value)item.el.textContent=value;
+  });
+ }
+ function initCommunityHeadings(){
+  if(!document.querySelector||!document.querySelector('.fc-block-heading'))return;
+  document.querySelectorAll('h1:not([data-i18n]),.fc-block-heading h2,.fc-block-heading .fc-block-eyebrow').forEach(function(el){
+   var original=(el.textContent||'').trim().replace(/\s+/g,' ');
+   var row=communityHeadings.get(original);
+   if(!row)return;
+   el.classList.add('notranslate');
+   el.setAttribute('translate','no');
+   communityElements.push({el:el,row:row});
+  });
+  applyCommunityHeadings(preferredCommunityLanguage());
+  document.addEventListener('change',function(event){
+   var el=event.target;
+   if(el&&el.id==='oc-lang-static')applyCommunityHeadings(el.value);
+  },true);
  }
 
  function startProtection(){
   if(!document.body||typeof document.createTreeWalker!=='function')return;
+  initCommunityHeadings();
   protectSubtree(document.body);
   if(typeof MutationObserver==='function'){
    protectObserver=new MutationObserver(function(mutations){
@@ -477,5 +618,6 @@
 
  // Native translations can replace text after the initial scan. Protect them before the next paint.
  window.fcProtectPlaceNames=function(el){protectSubtree(el||document.body);};
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startProtection,{once:true});else startProtection();
+ if(document.body&&document.readyState!=='loading')startProtection();
+ else document.addEventListener('DOMContentLoaded',startProtection,{once:true});
 })();

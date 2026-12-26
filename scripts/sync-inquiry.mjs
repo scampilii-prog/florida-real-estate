@@ -22,12 +22,18 @@ for(const [file,data] of Object.entries(config)){
  const values={...data,credit,photoMarkup};
  const rendered=template.replace(/{{(\w+)}}/g,(_,key)=>key==='credit'?credit:key==='photoMarkup'?photoMarkup:esc(values[key]??''));
  let next=original.replace(section,rendered).replace(scripts,'');
- next=next.replace(/<link\b[^>]*href="assets\/(?:inquiry-form|inquiry-layout)\.css[^"]*"[^>]*>/g,'');
- next=next.replace(/<script\b[^>]*src="assets\/inquiry-form\.js[^"]*"[^>]*>[\s\S]*?<\/script>/g,'');
- next=next.replace('</head>','<link rel="stylesheet" href="assets/inquiry-form.css?v=20261101-width1"><link rel="stylesheet" href="assets/inquiry-layout.css?v=20261101-width1"></head>');
- const bodyEnd=next.lastIndexOf('</body>');
- if(bodyEnd<0)throw Error('Missing closing body: '+file);
- next=next.slice(0,bodyEnd)+'<script src="assets/inquiry-form.js?v=20261108-research1" defer></script>'+next.slice(bodyEnd);
+ // Preserve the existing order of correctly installed assets. Reinstall only
+ // missing, duplicated or outdated assets, never downgrade the five-language handler.
+ function ensureAsset(pattern,markup,closing){
+  const installed=[...next.matchAll(pattern)];
+  if(installed.length===1&&installed[0][0]===markup)return;
+  next=next.replace(pattern,'');
+  const end=next.lastIndexOf(closing);if(end<0)throw Error('Missing '+closing+': '+file);
+  next=next.slice(0,end)+markup+next.slice(end);
+ }
+ ensureAsset(/<link\b[^>]*href="assets\/inquiry-form\.css[^"]*"[^>]*>/g,'<link rel="stylesheet" href="assets/inquiry-form.css?v=20261101-width1">','</head>');
+ ensureAsset(/<link\b[^>]*href="assets\/inquiry-layout\.css[^"]*"[^>]*>/g,'<link rel="stylesheet" href="assets/inquiry-layout.css?v=20261101-width1">','</head>');
+ ensureAsset(/<script\b[^>]*src="assets\/inquiry-form\.js[^"]*"[^>]*>[\s\S]*?<\/script>/g,'<script src="assets/inquiry-form.js?v=20261222-5lang" defer></script>','</body>');
  if(next!==original){changes++;if(!process.argv.includes('--check'))writeFileSync(path.join(root,file),next);}
 }
 if(process.argv.includes('--check')&&changes)throw Error(changes+' inquiry pages differ from the common template. Run node scripts/sync-inquiry.mjs.');
