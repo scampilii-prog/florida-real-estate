@@ -54,6 +54,12 @@ jobs:
                     await page.getByRole('tab').nth(1).click();if(!(await page.locator('#panel-1').isVisible()))throw Error('guide tab did not display');
                   }
                   if(await page.locator('.fc-dark-photo-hero').count()){const color=await page.locator('.fc-dark-photo-hero h1').evaluate(el=>getComputedStyle(el).color);if(color!=='rgb(255, 255, 255)')throw Error('Unreadable dark hero title: '+color);}
+                  if(['rotonda-west.html','port-charlotte.html','sarasota.html','boca-grande-florida-real-estate.html','cape-haze-placida-florida-real-estate.html','englewood-manasota-key-florida-real-estate.html','nokomis-casey-key-florida-real-estate.html','punta-gorda-isles-florida-real-estate.html','siesta-key-longboat-key-florida-real-estate.html','venice-florida-real-estate.html','wellen-park-florida-real-estate.html'].includes(file)){
+                    const group=page.locator('.fc-unified-community-hero > .fc-mls-hero-actions');
+                    await group.waitFor({state:'visible'});
+                    const info=await group.evaluate(g=>({buttons:g.querySelectorAll(':scope > a,:scope > button').length,margin:parseFloat(getComputedStyle(g).marginTop),url:g.querySelector('a')?.href,target:g.querySelector('a')?.target,within:[...g.children].every(e=>{const b=e.getBoundingClientRect();return b.left>=-2&&b.right<=innerWidth+2;})}));
+                    if(info.buttons!==2||info.margin<20||!info.within||info.target!=='_self'||new URL(info.url).searchParams.get('referrer')!=='278015732')throw Error('Community hero rule: '+JSON.stringify(info));
+                  }
                   await page.evaluate(()=>scrollTo(0,0));
                   if(['index.html','search-properties.html'].includes(file)){
                     const card=page.locator('.fc-location-search-card');const select=card.locator('[data-fc-search-field="city"] select');const zip=card.locator('[data-fc-search-field="zip"] select');
