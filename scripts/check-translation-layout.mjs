@@ -143,3 +143,23 @@ for(const name of ['Rotonda West','ROTONDA WEST','Port Charlotte','PUNTA GORDA I
 termRE.lastIndex=0;
 assert.equal(termRE.test('Veniceville'),false,'Do not protect partial words');
 console.log('Translation layout: all public controllers; global toolbar suppression, body reset, widget preservation, zero offset and notranslate terms verified.');
+
+// Native-dictionary headings must change directly without Google translating them again.
+const nativeSrc=read('assets/site.js');
+const dicStart=nativeSrc.indexOf('const SITE_TRANSLATIONS =');
+const dicEnd=nativeSrc.indexOf('function siteText(',dicStart);
+const headStart=nativeSrc.indexOf('function applyNativeHeadings(');
+const headEnd=nativeSrc.indexOf('// Capture the visible language selector',headStart);
+const heading={value:'Discover Rotonda West',writes:0,attrs:{},classList:{add(c){heading.attrs.class=c;}},getAttribute(k){return k==='data-i18n'?'rotondaTitle':this.attrs[k];},setAttribute(k,v){this.attrs[k]=v;},get textContent(){return this.value;},set textContent(v){this.value=v;this.writes++;}};
+const nativeContext=vm.createContext({document:{querySelectorAll(){return [heading];}}});
+vm.runInContext(nativeSrc.slice(dicStart,dicEnd)+nativeSrc.slice(headStart,headEnd),nativeContext);
+for(const [lang,expected] of Object.entries({en:'Discover Rotonda West',es:'Descubre Rotonda West',it:'Scopri Rotonda West',pt:'Descubra Rotonda West',fr:'Découvrir Rotonda West'})){
+ vm.runInContext('applyNativeHeadings('+JSON.stringify(lang)+')',nativeContext);
+ assert.equal(heading.textContent,expected);
+ assert.equal(heading.attrs.translate,'no');
+ assert.equal(heading.attrs.class,'notranslate');
+ const writes=heading.writes;
+ vm.runInContext('applyNativeHeadings('+JSON.stringify(lang)+')',nativeContext);
+ assert.equal(heading.writes,writes,'Native heading must not be rewritten for an unchanged language');
+}
+console.log('Native heading: five exact titles with no duplicate text write or automatic retranslation.');
