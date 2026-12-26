@@ -61,7 +61,12 @@ assert(html.includes('id="fc-nc-exact-navigation"'));
 for(const p of readdirSync(new URL('../',import.meta.url)).filter(p=>p.endsWith('.html')&&!/OFFLINE|calculators_seis|ask-tino-preview/.test(p))){
  const page=read(p);
  if(p==='new-construction.html')continue;
- assert(!/https?:\/\/[^"'\s<>]*(?:onehome\.com|showingnew\.com|matrix\.miami|matrix\.miamire|miamirealtors\.com)/i.test(page),p+' contains a legacy property search link');
+ const providerUrls=[...page.matchAll(/https?:\/\/[^"'\s<>]+/gi)].map(m=>m[0]).filter(u=>/onehome\.com|showingnew\.com|matrix\.miami|matrix\.miamire|miamirealtors\.com/i.test(u));
+ for(const url of providerUrls){
+  assert(p==='port-charlotte.html'&&url==='https://www.showingnew.com/sabatinocampilii/homes/florida/punta-gorda/city-port-charlotte'&&approved(url),p+' contains unapproved provider URL '+url);
+  const anchors=[...page.matchAll(/<a\b[^>]*>/g)].map(m=>m[0]).filter(a=>a.includes('href="'+url+'"'));
+  assert(anchors.length&&anchors.every(a=>a.includes('target="_self"')&&a.includes('data-fc-same-tab')),'Port Charlotte official new construction links must open same tab');
+ }
 }
 const shared=read('assets/language-dropdown.js');
 const fn=shared.match(/function qualifies\(a\)\{[\s\S]*?return \/\^https\?:\$\/[\s\S]*?;\}/)?.[0];assert(fn);
