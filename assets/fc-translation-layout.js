@@ -444,6 +444,7 @@
     for(var i=0;i<mutations.length;i++){
      var mut=mutations[i];
      if(mut.type==='characterData'){
+      if(!shouldSkipNode(mut.target))pendingNodes.push(mut.target);
       needsRepair=true;
       continue;
      }
@@ -455,6 +456,7 @@
        if(n.tagName==='FONT'){needsRepair=true;continue;}
        pendingNodes.push(n);
       }else if(n.nodeType===3){
+       if(!shouldSkipNode(n))pendingNodes.push(n);
        needsRepair=true;
       }
      }
@@ -468,5 +470,7 @@
   }
  }
 
+ // Native translations can replace text after the initial scan. Protect them before the next paint.
+ window.fcProtectPlaceNames=function(el){protectSubtree(el||document.body);};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startProtection,{once:true});else startProtection();
 })();
