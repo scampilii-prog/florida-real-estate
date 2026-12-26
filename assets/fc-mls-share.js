@@ -14,6 +14,16 @@
   const propertyLabels={en:"Share Property Search",es:"Compartir búsqueda de propiedades",it:"Condividi ricerca immobili",fr:"Partager la recherche immobilière",pt:"Compartilhar busca de imóveis"};
   const propertyLabel=()=>propertyLabels[(document.documentElement.lang||"en").toLowerCase().split("-")[0]]||propertyLabels.en;
   const lang=()=>strings[(document.documentElement.lang||"en").toLowerCase().split("-")[0]]||strings.en;
+  const heroLabels={
+    en:["Explore Available Properties →","Explore Siesta Key →"],es:["Explorar propiedades disponibles →","Explorar Siesta Key →"],it:["Esplora gli immobili disponibili →","Esplora Siesta Key →"],pt:["Explorar imóveis disponíveis →","Explorar Siesta Key →"],fr:["Explorer les biens disponibles →","Explorer Siesta Key →"]
+  };
+  function labelHeroLinks(){
+    const words=heroLabels[(document.documentElement.lang||"en").toLowerCase().split("-")[0]]||heroLabels.en;
+    document.querySelectorAll("[data-fc-hero-primary]").forEach(a=>{
+      const label=words[a.dataset.fcHeroPrimary==="siesta-key-fl"?1:0];
+      if(a.textContent!==label)a.textContent=label;
+    });
+  }
   function branded(value){
     try{
       const u=new URL(value);
@@ -124,6 +134,15 @@
       @media(max-width:520px){body .fc-mls-copy{font-size:10px!important;padding:6px 7px!important}}
       html body .fc-mls-link-group>.fc-mls-copy{min-height:44px;padding:9px 12px!important;font-size:13px!important;white-space:normal;text-align:center}
       html body .fc-mls-hero-actions{gap:10px}
+      html body section.fc-page-hero.fc-unified-community-hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;text-align:left!important;min-height:430px!important;height:auto!important;padding-block:72px!important}
+      html body section.fc-page-hero.fc-unified-community-hero>h1{font-family:Manrope,Arial,sans-serif!important;font-size:clamp(34px,4.25vw,58px)!important;font-weight:650!important;line-height:1.15!important;margin:12px 0 20px!important;text-align:left!important;color:#fff!important;-webkit-text-fill-color:#fff!important;max-width:950px!important}
+      html body section.fc-page-hero.fc-unified-community-hero>p{font-family:Manrope,Arial,sans-serif!important;font-size:clamp(17px,1.7vw,23px)!important;line-height:1.55!important;margin:0!important;max-width:830px!important;text-align:left!important;color:#fff!important}
+      html body section.fc-unified-community-hero>.fc-mls-hero-actions>a.fc-community-primary{background:#c9a66b!important;color:#102b43!important;border:1px solid #c9a66b!important;margin:0!important;box-shadow:none!important;white-space:normal}
+      html body section.fc-unified-community-hero>.fc-mls-hero-actions>.fc-mls-copy{background:rgba(16,43,67,.45)!important;color:#fff!important;border:1px solid #e5c895!important}
+      html body section.fc-unified-community-hero>.fc-mls-hero-actions>a.fc-community-primary:hover{background:#e5c895!important}
+      html body .fc-community-secondary-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:12px auto 0;padding:0 20px;max-width:1160px}
+      html body .fc-community-secondary-links a{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #c7a16c;border-radius:6px;color:#173249!important;background:#fff!important;font:700 13px/1.4 Manrope,Arial,sans-serif;text-decoration:none!important}
+      @media(max-width:620px){html body section.fc-page-hero.fc-unified-community-hero{min-height:340px!important;padding-block:56px!important}}
       /* Direct photo-hero action rows need breathing room; nested rows already carry their own margins. */
       html body :is(.hero,.community-hero,.area-hero)>.fc-mls-hero-actions{margin-block-start:clamp(20px,2.1vw,28px)!important;justify-content:flex-start}
       @media(max-width:520px){html body :is(.hero,.community-hero,.area-hero)>.fc-mls-hero-actions{margin-block-start:20px!important}}
@@ -132,12 +151,33 @@
       html body .fc-dark-photo-hero .fc-mls-hero-actions>.fc-mls-copy:hover,html body .area-actions .fc-mls-copy:hover{background:#102b43!important;color:#fff!important}
       @media(max-width:520px){html body .fc-mls-hero-actions{max-width:100%}html body .fc-mls-hero-actions>a,html body .fc-mls-hero-actions>.fc-mls-copy{max-width:100%;white-space:normal}}
     `;document.head.append(style);
+    // Keep the photo header to two actions; preserve supplementary links below it.
+    const community=document.querySelector("#fc-community-lifestyle");
+    const hero=community&&document.querySelector("section.hero.fc-page-hero,section.area-hero.fc-page-hero");
+    if(hero){
+      const primary=Array.from(hero.querySelectorAll("a[href]")).find(a=>branded(a.getAttribute("href")));
+      if(primary){
+        hero.classList.add("fc-unified-community-hero");
+        const row=primary.closest(".actions,.area-actions")||primary.parentElement;
+        const extras=Array.from(hero.querySelectorAll(".actions>a,.area-actions>a")).filter(a=>a!==primary);
+        if(extras.length){
+          const secondary=document.createElement("div");secondary.className="fc-community-secondary-links";
+          const next=hero.nextElementSibling;
+          if(next&&next.id==="fc-guides-shortcut")next.after(secondary);else hero.after(secondary);
+          extras.forEach(a=>secondary.append(a));
+        }
+        if(row!==hero){primary.remove();hero.append(primary);if(!row.children.length)row.remove();}
+        primary.classList.add("fc-community-primary","notranslate");primary.setAttribute("translate","no");
+        primary.dataset.fcHeroPrimary=areaOf(primary.href)||"";
+      }
+    }
+    labelHeroLinks();
     document.querySelectorAll("a[href]").forEach(a=>{
       const url=branded(a.getAttribute("href"));if(!url||a.closest(".fc-mls-link-group"))return;
       a.href=url;a.target="_self";a.dataset.fcSameTab="true";
       if(a.closest(".fc-location-links"))return;
       const group=document.createElement("span");group.className="fc-mls-link-group";
-      a.before(group);const button=makeButton(()=>url);if(group.closest(".area-actions,.actions,.pc-search-actions,.fc-dark-photo-hero")){group.classList.add("fc-mls-hero-actions");group.append(button,a);}else{group.append(a,button);}
+      a.before(group);const button=makeButton(()=>url);if(group.closest(".area-actions,.actions,.pc-search-actions,.fc-dark-photo-hero,.fc-unified-community-hero")){group.classList.add("fc-mls-hero-actions");group.append(button,a);}else{group.append(a,button);}
     });
     document.querySelectorAll("form[data-fc-location-search]:not([data-fc-new-construction])").forEach(form=>{
       const opts=Array.from(form.querySelectorAll("option[value]"));if(!opts.some(o=>branded(o.value)))return;
@@ -150,7 +190,7 @@
       window.addEventListener("pageshow",sync);
       sync();
     });
-    relabel();window.addEventListener("siteLanguageChanged",relabel);new MutationObserver(relabel).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    const refreshLabels=()=>{relabel();labelHeroLinks();};refreshLabels();window.addEventListener("siteLanguageChanged",refreshLabels);new MutationObserver(refreshLabels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
