@@ -58,3 +58,11 @@ iframe.goog-te-banner-frame,iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,.goog-te-banner-fra
 .goog-text-highlight{background-color:transparent!important;box-shadow:none!important}
 .fc-nt-run{display:inline!important;white-space:inherit!important}
 .fc-nt-place{display:inline!important}
+
+/* Reserve the same geometry in every language; render localized labels only after restoration. */
+@keyframes fc-header-label-fallback{from{visibility:hidden}to{visibility:visible}}
+.fc-site-header:not(.fc-language-ready) :is([data-fc-language-label],.fc-header-contact>span){animation:fc-header-label-fallback 1ms 1200ms both}
+.fc-site-header.fc-language-ready :is([data-fc-language-label],.fc-header-contact>span){animation:none!important;visibility:visible!important}
+html body .fc-site-header .fc-header-language,html body .fc-site-header .fc-header-language>summary{width:116px;min-width:116px}
+@media(min-width:961px){html body .fc-site-header .fc-header-contact{width:156px;min-width:156px;max-width:156px}}
+@media(max-width:720px){html body .fc-site-header .fc-header-language,html body .fc-site-header .fc-header-language>summary{width:104px;min-width:104px}}
