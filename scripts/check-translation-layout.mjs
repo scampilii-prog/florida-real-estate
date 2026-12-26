@@ -227,3 +227,30 @@ console.log('Chapter palette: 01 champagne, 02 sage, 03 muted lavender.');
 // Only the redundant divider immediately before the numbered buyer Q&A is hidden.
 assert(chaptersCSS.includes('.fc-new-visual-break:has(+ #fc-community-qa.fc-distinct-sections){display:none!important}'));
 console.log('Decorative separator: hidden only before community buyer Q&A.');
+
+// Google may asynchronously reset its selector after an English restoration.
+// Recovery is bounded, skips an already-working provider, never sends an unsupported
+// value, and cancels stale requests when a newer language is selected.
+const recoveryStart=source.indexOf(' function createLanguageRecovery(');
+const recoveryEnd=source.indexOf(' function initLanguageRecovery(',recoveryStart);
+const factory=vm.runInNewContext(source.slice(recoveryStart,recoveryEnd)+'\ncreateLanguageRecovery;');
+let requested='es',provider={value:'',options:['','en','es','it','pt','fr']},translated=false,language='auto';
+let timers=new Map(),timerId=0,dispatched=[];
+const recovery=factory({
+ selected:()=>requested,combo:()=>provider,translated:()=>translated,
+ hasOption:(combo,lang)=>combo.options.includes(lang),
+ setLanguage:lang=>{language=lang;},
+ change:combo=>dispatched.push(combo.value),
+ setTimer:fn=>{const id=++timerId;timers.set(id,fn);return id;},
+ clearTimer:id=>timers.delete(id)
+});
+function tick(){const first=timers.entries().next().value;if(first){timers.delete(first[0]);first[1]();}}
+recovery.start('es');tick();assert.deepEqual(dispatched,['es']);assert.equal(language,'es');
+provider.value='';language='auto';tick();assert.deepEqual(dispatched,['es','es'],'Provider reset should retry current language');
+translated=true;tick();assert.equal(timers.size,0,'Stop after correct provider translation');assert.equal(language,'es');
+requested='it';translated=false;provider.value='';recovery.start('it');
+requested='fr';recovery.start('fr');tick();assert.equal(dispatched.at(-1),'fr');assert(!dispatched.includes('it'));
+provider.value='';tick();provider.value='';tick();provider.value='';tick();assert.equal(timers.size,0,'Retry must stop after four checks');
+requested='en';translated=false;recovery.start('en');tick();assert.equal(language,'en');assert.equal(timers.size,0);
+requested='pt';provider={value:'',options:['','es']};recovery.start('pt');const writes=dispatched.length;while(timers.size)tick();assert.equal(dispatched.length,writes,'Never dispatch an unsupported or empty provider selection');
+console.log('Language recovery: provider reset, current request, successful stop, bounded timeout and English restoration verified.');
